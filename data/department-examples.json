@@ -1,0 +1,115 @@
+[
+  {
+    "title": "Accountant (Associate) - AI Trainer - Freelance",
+    "department": "Finance",
+    "team": "Finance",
+    "reason": "Applies accounting expertise to support financial work.",
+    "group": "finance-legal-strategy"
+  },
+  {
+    "title": "Senior Embedded Linux Engineer",
+    "department": "Engineering",
+    "team": "",
+    "reason": "Builds and maintains embedded Linux technology.",
+    "group": "engineering-technology"
+  },
+  {
+    "title": "Data Scientist",
+    "department": "Data",
+    "team": "",
+    "reason": "Uses data science to develop technical insights and solutions.",
+    "group": "engineering-technology"
+  },
+  {
+    "title": "Account Executive, Enterprise",
+    "department": "",
+    "team": "",
+    "reason": "Builds enterprise customer relationships and supports revenue growth.",
+    "group": "sales-gtm-partnerships"
+  },
+  {
+    "title": "Senior Product Designer",
+    "department": "",
+    "team": "",
+    "reason": "Shapes clear, useful product experiences through design.",
+    "group": "product-design"
+  },
+  {
+    "title": "Content Marketing Manager",
+    "department": "",
+    "team": "",
+    "reason": "Creates content that strengthens marketing and audience growth.",
+    "group": "marketing-growth"
+  },
+  {
+    "title": "Customer Support Specialist",
+    "department": "Support",
+    "team": "",
+    "reason": "Helps customers resolve issues and get value from the product.",
+    "group": "customer-success-support"
+  },
+  {
+    "title": "Technical Recruiter",
+    "department": "People",
+    "team": "Talent",
+    "reason": "Connects technical talent with opportunities across the organization.",
+    "group": "human-resources-people-admin"
+  },
+  {
+    "title": "Warehouse Operations Manager",
+    "department": "Operations",
+    "team": "",
+    "reason": "Coordinates warehouse work and supports reliable logistics.",
+    "group": "operations-supply-chain"
+  },
+  {
+    "title": "Registered Nurse",
+    "department": "",
+    "team": "",
+    "reason": "Provides skilled patient care using clinical expertise.",
+    "group": "clinical-healthcare-specialized"
+  },
+  {
+    "title": "Managing Director - AI Trainer - Freelance - 8-20 hrs/week - Remote",
+    "department": "Executive & Strategy",
+    "team": "Executive & Strategy",
+    "reason": "Provides executive leadership and guides organizational strategy.",
+    "group": "finance-legal-strategy"
+  },
+  {
+    "title": "Migration Consultant - AI Trainer - Freelance - 8-20 hrs/week - Remote",
+    "department": "Project & Change Management",
+    "team": "Project & Change Management",
+    "reason": "Guides migration projects and helps teams manage change effectively.",
+    "group": "operations-supply-chain"
+  },
+  {
+    "title": "Market Analyst - AI Trainer - Freelance - 8-20 hrs/week - Remote",
+    "department": "Technology & Product",
+    "team": "Technology & Product",
+    "reason": "Analyzes market trends to inform technology and product decisions.",
+    "group": "product-design"
+  },
+  {
+    "title": "Machine Learning Engineer - AI Trainer - Freelance - 8-20 hrs/week - Remote",
+    "department": "Technology & Product",
+    "team": "Technology & Product",
+    "reason": "Builds machine-learning systems and advances technical product capabilities.",
+    "group": "engineering-technology"
+  },
+  {
+    "title": "Associate",
+    "department": "",
+    "team": "",
+    "reason": "The title is too vague and there is no department or team.",
+    "group": "unclassified"
+  },
+  {
+    "title": "Specialist - Global Programs",
+    "department": "",
+    "team": "",
+    "reason": "Several groups are possible and there is no department or team, nothing decides between them.",
+    "group": "unclassified"
+  }
+]
+
