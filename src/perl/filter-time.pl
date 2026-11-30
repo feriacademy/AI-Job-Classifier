@@ -45,7 +45,7 @@ sub process_line {
 
     my @list = $csv->fields;
     my $str = $list[$col] // '';
-	print STDERR Dumper "time: $str";
+	#print STDERR Dumper "time: $str";
     my $time = DateTime::Format::ISO8601->parse_datetime($str);
 
     if (DateTime->compare($time, $cutoff) > 0) {
@@ -53,5 +53,4 @@ sub process_line {
     }
     return undef;
 }
-
 

@@ -28,10 +28,10 @@ $col = $col - 1 if defined $col; # convert 1-based CLI arg to 0-based Perl index
 my $data = decode_json($json);  # hash reference if the JSON root is an object
 
 my %Group = ();
-
+# Keys AND values normalized at load; caller's $filter is normalized too (see line ~42).
 for my $key (keys %$data) {
 	for my $mem (@{$$data{$key}}) {
-		$Group{$mem} = $key;
+		$Group{norm($mem)} = norm($key);
 	}
 }
 
@@ -65,8 +65,8 @@ sub process_line {
     $csv->parse($clean) or die "Invalid CSV line: $clean";
     my @list = $csv->fields;
     my $str = norm($list[$col] // '' );
-	print STDERR Dumper "dep: $str";
-    if (defined $filter && exists $Group->{$str} && norm($Group->{$str}) eq $filter) {
+	#print STDERR Dumper "dep: $str";
+    if (defined $filter && exists $Group->{$str} && $Group->{$str} eq $filter) {
         return "$clean\n";
     }
     elsif (! defined $filter && ! exists $Group->{$str}) {
@@ -79,8 +79,8 @@ sub norm {
 	my ($str) = @_;
     $str = lc $str;                       # normalize FIRST
     $str =~ s/[^a-z\s]/ /g;
-    $str =~ s/\s+/ /g;
     $str =~ s/^\s+|\s+$//g;
+    $str =~ s/\s+/-/g;
 	return $str;
 }
 
