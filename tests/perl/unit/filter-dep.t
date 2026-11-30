@@ -8,23 +8,31 @@ use JSON::PP qw(encode_json);
 my $dir = tempdir(CLEANUP => 1);
 my $script = "src/perl/filter-dep.pl";
 
-# department map: group -> arrayref of member names (as filterdep.pl expects).
+# Same shape as data/departments.json: display-name keys -> arrayref of members.
 my $map = {
-    'Engineering & Technology' => ['Engineering', 'Backend'],
-    'Sales'                    => ['Sales'],
+    'Engineering & Technology'  => ['Engineering', 'Backend'],
+    'Sales, GTM & Partnerships' => ['Sales'],
 };
 my $mapfile = "$dir/dep.json";
 open my $mh, '>', $mapfile or die $!;
 print $mh encode_json($map);
 close $mh;
 
-# 5 columns; col 5 is department.
+# 5 columns; col 5 is the value to filter on.
+#
+# Rows 1-5: branch-1 shape (raw member names, unknowns, empty).
+# Rows 6-8: branch-2 shape (already-normalized group slugs, as produced by
+#           guess-dep.pl in column 14). These catch the "slug not registered
+#           in %Group" bug.
 my @rows = (
-    ['1', 'Engineering'],  # in Eng&Tech
-    ['2', 'backend'],      # in Eng&Tech (case-insensitive via norm)
-    ['3', 'Sales'],        # in Sales
-    ['4', 'Mystery'],      # in no group
-    ['5', ''],             # empty -> in no group
+    ['1', 'Engineering'],               # member of Eng&Tech
+    ['2', 'backend'],                   # member, case-insensitive
+    ['3', 'Sales'],                     # member of Sales
+    ['4', 'Mystery'],                   # unknown
+    ['5', ''],                          # empty -> unknown
+    ['6', 'engineering-technology'],    # slug of Eng&Tech
+    ['7', 'sales-gtm-partnerships'],    # slug of Sales
+    ['8', 'mystery-slug'],              # unknown slug
 );
 my $in = join("\n", map {
     my ($id, $dep) = @$_;
@@ -34,16 +42,32 @@ my $in = join("\n", map {
 my $infile = "$dir/in.csv";
 open my $fh, '>', $infile or die $!; print $fh $in; close $fh;
 
-# Mode 1: keep members of "Engineering & Technology".
-my $out1 = qx{perl $script -dep $mapfile -g 'Engineering & Technology' -c 5 < $infile};
-is($? >> 8, 0, '-g group: exits 0');
-my @ids1 = map { (split /,/)[2] } grep { /\S/ } split /\n/, $out1;
-is_deeply(\@ids1, ['1', '2'], '-g group: kept Engineering + backend, dropped Sales/Mystery/empty');
+# Run filter-dep.pl, return (exit_code, surviving ids in order).
+sub run_filter {
+    my ($g) = @_;
+    my $quoted_g = "'" . $g . "'";
+    my $errfile = "$dir/err.txt";
+    my $cmd = "perl $script -dep $mapfile -g $quoted_g -c 5 < $infile 2>$errfile";
+    my $out = qx{$cmd};
+    my $rc  = $? >> 8;
+    if ($rc != 0) {
+        open my $eh, '<', $errfile or die $!;
+        local $/; diag("stderr from: $cmd\n" . <$eh>);
+        close $eh;
+    }
+    return ($rc, map { (split /,/)[2] } grep { /\S/ } split /\n/, $out);
+}
 
-# Mode 2: keep rows NOT in any group.
-my $out2 = qx{perl $script -dep $mapfile -g '' -c 5 < $infile};
-is($? >> 8, 0, "-g '': exits 0");
-my @ids2 = map { (split /,/)[2] } grep { /\S/ } split /\n/, $out2;
-is_deeply(\@ids2, ['4', '5'], "-g '': kept Mystery + empty, dropped known groups");
+# --- Mode 1: keep members AND slug of "Engineering & Technology" ----------
+my ($rc1, @ids1) = run_filter('Engineering & Technology');
+is($rc1, 0, '-g group: exits 0');
+is_deeply(\@ids1, [qw(1 2 6)],
+    '-g group: kept member Engineering, member backend, slug engineering-technology');
+
+# --- Mode 2: keep rows NOT in any known group -----------------------------
+my ($rc2, @ids2) = run_filter('');
+is($rc2, 0, "-g '': exits 0");
+is_deeply(\@ids2, [qw(4 5 8)],
+    "-g '': kept Mystery, empty, mystery-slug; dropped members AND slugs of known groups");
 
 done_testing;

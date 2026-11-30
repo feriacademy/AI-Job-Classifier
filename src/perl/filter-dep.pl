@@ -30,9 +30,11 @@ my $data = decode_json($json);  # hash reference if the JSON root is an object
 my %Group = ();
 # Keys AND values normalized at load; caller's $filter is normalized too (see line ~42).
 for my $key (keys %$data) {
+    my $gslug = norm($key);
 	for my $mem (@{$$data{$key}}) {
-		$Group{norm($mem)} = norm($key);
+		$Group{norm($mem)} = $gslug;
 	}
+	$Group{$gslug} = $gslug;
 }
 
 #print Dumper \%Group;
