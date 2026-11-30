@@ -44,7 +44,7 @@ sub process_line {
     my @list = $csv->fields;
     my $str = norm ($list[$col] // '');
 
-	print STDERR Dumper "loc: $str";
+	#print STDERR Dumper "loc: $str";
 
 	if ($str eq '' || $str =~ m/$match/i) {
 		return "$clean\n";
@@ -55,10 +55,10 @@ sub process_line {
 
 sub norm {
 	my ($str) = @_;
-    $str = lc $str;                       # normalize FIRST
+    $str = lc $str;
     $str =~ s/[^a-z\s]/ /g;
-    $str =~ s/\s+/ /g;
     $str =~ s/^\s+|\s+$//g;
+    $str =~ s/\s+/-/g;
 	return $str;
 }
 

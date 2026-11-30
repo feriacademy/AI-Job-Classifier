@@ -97,7 +97,7 @@ sub ai_classify {
             role    => 'user',
             content => job_text($title, $department, $team),
         };
-	print STDERR Dumper $finalMsg;
+	#print STDERR Dumper $finalMsg;
     my @requestMessages = (@$messages, $finalMsg);
     my $requestData = {
         model    => $model,
@@ -134,7 +134,7 @@ sub ai_classify {
     my $result = eval { decode_json($ollamaResult->{message}{content}) };
     die "Result JSON decode error: $@" if $@;
     die "Result is not a hash" unless ref $result eq 'HASH';
-	print STDERR Dumper $result;
+	#print STDERR Dumper $result;
     return ($result->{group} // '', $result->{reason} // '');
 }
 
@@ -220,11 +220,10 @@ sub read_json {
 }
 
 sub norm {
-    my ($str) = @_;
+	my ($str) = @_;
     $str = lc $str;
     $str =~ s/[^a-z\s]/ /g;
-    $str =~ s/\s+/ /g;
     $str =~ s/^\s+|\s+$//g;
-    $str =~ s/\s/-/g;
-    return $str;
+    $str =~ s/\s+/-/g;
+	return $str;
 }
