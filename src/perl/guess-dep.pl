@@ -3,6 +3,7 @@
 use strict;
 use warnings;
 use utf8;
+use Time::HiRes qw(sleep);
 
 use JSON::PP qw(decode_json encode_json);
 use Text::CSV_XS;
@@ -10,21 +11,24 @@ use LWP::UserAgent;
 use Data::Dumper;
 
 my ($model, $ollamaURL, $examplesPath, $departmentPath, $promptPath);
+my ($titleCol, $depCol, $teamCol) = (4, 5, 6); # 1-based defaults: title, department, team
 
 while (@ARGV) {
     my $arg = shift;
-    $model   = shift if $arg =~ /^-m$/;
-	$ollamaURL    = shift if $arg =~ /^-url$/;
+    $model          = shift if $arg =~ /^-m$/;
+    $ollamaURL      = shift if $arg =~ /^-url$/;
     $examplesPath   = shift if $arg =~ /^-e$/;
-	$departmentPath	=  shift if $arg =~ /^-d$/;
-	$promptPath	=  shift if $arg =~ /^-p$/;
+    $departmentPath = shift if $arg =~ /^-d$/;
+    $promptPath     = shift if $arg =~ /^-p$/;
+    $titleCol       = shift if $arg =~ /^-tc$/;
+    $depCol         = shift if $arg =~ /^-dc$/;
+    $teamCol        = shift if $arg =~ /^-rc$/;
 }
+# Convert 1-based CLI args to 0-based Perl indexes
+$titleCol--; $depCol--; $teamCol--;
 
 die "Usage: guess-dep.pl -url 'http://localhost:11434/api/chat' -m model -e examples.json -d departments.json -p prompt.md < jobs.csv\n"
     unless defined $model && defined $ollamaURL && defined $examplesPath && defined $departmentPath && defined $promptPath;
-
-# my $model = $ENV{OLLAMA_MODEL} // 'qwen3.5:0.8b';
-# my $ollamaURL = "http://localhost:11434/api/chat";
 
 my $examples   = read_json($examplesPath);
 my $departments = read_json($departmentPath);
@@ -44,44 +48,57 @@ push @$messages, @$exmeg;
 my $csv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 my $outCsv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 
-#print Dumper $messages;
-
+my $count = 0;
 while (my $line = <STDIN>) {
-    chomp $line;
-    next if $line eq '';
+    my $ok = eval {
+        my $output = process_line($line, $csv, $outCsv, $depSlugs);
+	    print $output if defined $output;
+        1;
+    };
+    if (!$ok) {
+        print STDERR "Error processing line: $@";
+        eval { print $line; 1 } or print STDERR "Failed to pass-through line: $!\n";
+        next;
+    }
 
-    if(! $csv->parse($line)){
-		print STDERR "Invalid CSV: $line\n";
-		next;
-	}
+    $count++;
+    if ($count % 10 == 0) {
+        sleep(60);
+    }
+}
+
+# Returns output CSV line (with trailing newline) with appended group & reason,
+# or empty string if line was empty/invalid (empty string indicates no output).
+sub process_line {
+    my ($line, $csv, $outCsv, $depSlugs) = @_;
+    my $clean = $line;
+    chomp $clean;
+    return undef if $clean eq '';
+
+    $csv->parse($clean) or die "Invalid CSV: $clean\n";
 
     my @list = $csv->fields;
+    my ($group, $reason) = ai_classify($list[$titleCol] // '', $list[$depCol] // '', $list[$teamCol] // '');
 
-    # These are zero-based column indexes, as in your example.
-    my ($group, $reason) = ai_classify($list[3] // '',$list[4] // '', $list[5] // '',);
-
-	if(! exists $$depSlugs{$group} || $reason eq '') {
-	    print STDERR "Model returned an unknown group: $group or empty reason: $reason\n"
-	}
+    if(! exists $$depSlugs{$group} || $reason eq '') {
+        die "Model returned an unknown group: $group or empty reason: $reason\n";
+    }
 
     my @output = (@list, $group, $reason);
-    $outCsv->print(*STDOUT, \@output);
-    print "\n";
+    $outCsv->combine(@output);
+    my $out = $outCsv->string() . "\n";
+    return $out;
 }
 
 sub ai_classify {
     my ($title, $department, $team) = @_;
-
-
-	my $finalMsg = {
+	
+    my $finalMsg = {
             role    => 'user',
             content => job_text($title, $department, $team),
         };
-
-	#print Dumper $finalMsg;
-
+	print STDERR Dumper $finalMsg;
     my @requestMessages = (@$messages, $finalMsg);
-
     my $requestData = {
         model    => $model,
         messages => \@requestMessages,
@@ -102,96 +119,84 @@ sub ai_classify {
         Content        => encode_json($requestData),
     );
 
-	if (! $response->is_success) {
-    	print STDERR "Ollama request failed: " . $response->status_line . "\n";
-		print STDERR Dumper $response;
-	    return ("", "");
-	}
+    if (! $response->is_success) {
+        die "Ollama request failed: " . $response->status_line . "\n";
+    }
 
-    my $ollamaResult = decode_json($response->decoded_content);
+    my $ollamaResult = eval { decode_json($response->decoded_content) };
+    die "Ollama JSON decode error: $@" if $@;
+    die "Ollama result is not a hash" unless ref $ollamaResult eq 'HASH';
 
-	if (! exists $ollamaResult->{message}{content}) {
-    	print STDERR "Ollama returned no message content: " . $response->status_line . "\n";
-		print STDERR Dumper $response;
-	    return ("", "");
-	}
+    if (! exists $ollamaResult->{message}{content}) {
+        die "Ollama returned no message content: " . $response->status_line . "\n";
+    }
 
-    my $result = decode_json($ollamaResult->{message}{content});
-	#print Dumper $result;
-
+    my $result = eval { decode_json($ollamaResult->{message}{content}) };
+    die "Result JSON decode error: $@" if $@;
+    die "Result is not a hash" unless ref $result eq 'HASH';
+	print STDERR Dumper $result;
     return ($result->{group} // '', $result->{reason} // '');
 }
 
 sub system_prompt {
-	my ($prompt, $departments) = @_;
-
-	my @groups = keys %$departments;
-
-	#my $groupsStr = join("\n", map { "- " . norm($_).": \"$_, ".substr(join(", ",@{$departments->{$_}}),0,150)." ...\"" } @groups);
-	my $groupsStr = join("\n", map { "- " . norm($_).": \"$_; ".$departments->{$_}."\"" } @groups);
-	#my $groupsStr = join("\n", map { "- " . norm($_) } @groups);
-
-	my $systemPrompt = $prompt . "\n\nGroups:\n" . $groupsStr; 
-
-	my $messages = [{
-		role    => 'system',
-		content => $systemPrompt,
-	}];
-	return $messages;
+    my ($prompt, $departments) = @_;
+    my @groups = keys %$departments;
+    my $groupsStr = join("\n", map { "- " . norm($_).": \"$_; ".$departments->{$_}."\"" } @groups);
+    my $systemPrompt = $prompt . "\n\nGroups:\n" . $groupsStr; 
+    my $messages = [{
+        role    => 'system',
+        content => $systemPrompt,
+    }];
+    return $messages;
 }
 
 sub create_examples {
-	my ($examples) = @_;
-	my $messages = [];
+    my ($examples) = @_;
+    my $messages = [];
 
-	for my $example (@$examples) {
-		next unless ref($example) eq 'HASH';
-
-		push @$messages,
-		    {
-		        role => 'user',
-		        content => job_text(
-		            $example->{title} // '',
-		            $example->{department} // '',
-		            $example->{team} // '',
-		        ),
-		    },
-		    {
-		        role => 'assistant',
-		        content => encode_json({
-		            reason => $example->{reason} // '',
-		            group  => $example->{group} // 'unclassified',
-		        }),
-		    };
-	}
-	return $messages;
+    for my $example (@$examples) {
+        next unless ref($example) eq 'HASH';
+        push @$messages,
+            {
+                role => 'user',
+                content => job_text(
+                    $example->{title} // '',
+                    $example->{department} // '',
+                    $example->{team} // '',
+                ),
+            },
+            {
+                role => 'assistant',
+                content => encode_json({
+                    reason => $example->{reason} // '',
+                    group  => $example->{group} // 'unclassified',
+                }),
+            };
+    }
+    return $messages;
 }
 
 sub create_schema {
-	my ($departments) = @_;
-
-	my @groups = map {norm($_)} keys %$departments;
-
-	my $schema = {
-		type       => 'object',
-		properties => {
-		    reason => { type => 'string' },
-		    group  => { type => 'string', enum => \@groups },
-		},
-		required => [qw(reason group)],
-	};
-
-	return $schema;
+    my ($departments) = @_;
+    my @groups = map {norm($_)} keys %$departments;
+    my $schema = {
+        type       => 'object',
+        properties => {
+            reason => { type => 'string' },
+            group  => { type => 'string', enum => \@groups },
+        },
+        required => [qw(reason group)],
+    };
+    return $schema;
 }
 
 sub create_slug {
-	my ($hash) = @_;
-	my $slugs = {};
-
-	for my $key (keys %$hash) {
-		$$slugs{norm($key)} = 1;
-	}
-	return $slugs;
+    my ($hash) = @_;
+    my $slugs = {};
+    for my $key (keys %$hash) {
+        $$slugs{norm($key)} = 1;
+    }
+    return $slugs;
 }
 
 sub job_text {
@@ -215,12 +220,11 @@ sub read_json {
 }
 
 sub norm {
-	my ($str) = @_;
-    $str = lc $str;                       # normalize FIRST
+    my ($str) = @_;
+    $str = lc $str;
     $str =~ s/[^a-z\s]/ /g;
     $str =~ s/\s+/ /g;
     $str =~ s/^\s+|\s+$//g;
     $str =~ s/\s/-/g;
-	return $str;
+    return $str;
 }
-

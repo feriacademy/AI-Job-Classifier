@@ -15,30 +15,43 @@ my ($days, $col);
 while (@ARGV) {
     my $arg = shift;
     $days   = shift if $arg =~ /^-d$/;
-	$col	=  shift if $arg =~ /^-c$/;
+    $col    = shift if $arg =~ /^-c$/;
 }
+$col = $col - 1 if defined $col; # convert 1-based CLI arg to 0-based Perl index
 
 my $csv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
 my $cutoff = DateTime->now(time_zone => "UTC")->subtract(days => $days);
 
 while (my $line = <STDIN>) {
-    $line =~ s/\r?\n\z//;
-    if(! $csv->parse($line)){
-		print STDERR "Invalid CSV: $line\n";
-		next;
-	}
-	my @list = $csv->fields;
-	my $str = $list[$col];
+    my $ok = eval {
+        my $output = process_line($line, $csv, $col, $cutoff);
+	    print $output if defined $output;
+        1;
+    };
+    if (!$ok) {
+        print STDERR "Error processing line: $@";
+        eval { print $line; 1 } or print STDERR "Failed to pass-through line: $!\n";
+        next;
+    }
+}
 
-	my $time = eval { DateTime::Format::ISO8601->parse_datetime($str) };
-	if ($@) {
-		print STDERR "Invalid time: $line\n";
-		next;
-	}
+# Returns output line (with trailing newline) if row is recent, empty string otherwise.
+sub process_line {
+    my ($line, $csv, $col, $cutoff) = @_;
+    my $clean = $line;
+    $clean =~ s/\r?\n\z//;
 
-	if (DateTime->compare($time, $cutoff) > 0) {
-		print "$line\n";
-	}
+    $csv->parse($clean) or die "Invalid CSV: $clean\n";
+
+    my @list = $csv->fields;
+    my $str = $list[$col] // '';
+	print STDERR Dumper "time: $str";
+    my $time = DateTime::Format::ISO8601->parse_datetime($str);
+
+    if (DateTime->compare($time, $cutoff) > 0) {
+        return "$clean\n";
+    }
+    return undef;
 }
 
 
