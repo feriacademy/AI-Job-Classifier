@@ -10,22 +10,29 @@ use Text::CSV_XS;
 use DateTime;
 use DateTime::Format::ISO8601;
 
-my ($days, $col);
+my ($days, $col, $skip_header);
 
 while (@ARGV) {
     my $arg = shift;
-    $days   = shift if $arg =~ /^-d$/;
-    $col    = shift if $arg =~ /^-c$/;
+    $days        = shift if $arg =~ /^-d$/;
+    $col         = shift if $arg =~ /^-c$/;
+    $skip_header = 1     if $arg =~ /^-h$/;
 }
+
 $col = $col - 1 if defined $col; # convert 1-based CLI arg to 0-based Perl index
 
 my $csv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
 my $cutoff = DateTime->now(time_zone => "UTC")->subtract(days => $days);
 
+my $first = 1;
 while (my $line = <STDIN>) {
+    if ($first) {
+        $first = 0;
+        next if $skip_header;
+    }
     my $ok = eval {
         my $output = process_line($line, $csv, $col, $cutoff);
-	    print $output if defined $output;
+        print $output if defined $output;
         1;
     };
     if (!$ok) {
