@@ -54,6 +54,7 @@ my @rows = (
 );
 
 open my $fh, '>', $infile or die "infile: $!";
+print $fh "ats,company,id,title,department,team,employmentType,location,isRemote,workplaceType,publishedAt,jobUrl,matched\n";
 for my $r (@rows) {
     my ($id, $dep, $loc, $ts) = @$r;
     print $fh join(',',
@@ -112,7 +113,7 @@ sub reap_with_timeout {
 }
 
 my $t0 = time;
-my $out = qx{DATA_DIR=$data_dir OLLAMA_URL=$ollama_url bash bin/filter.sh < $infile 2>$errout};
+my $out = qx{DATA_DIR=$data_dir OLLAMA_URL=$ollama_url bash bin/filter.sh --header < $infile 2>$errout};
 my $rc  = $? >> 8;
 my $elapsed = time - $t0;
 
