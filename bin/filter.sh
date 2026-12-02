@@ -66,42 +66,7 @@ if ! [[ "$DAYS" =~ ^[0-9]+$ ]]; then
     exit 2
 fi
 
-if [ ! -r "$DATA_DIR/departments.json" ]; then
-    echo "error: missing $DATA_DIR/departments.json" >&2
-    exit 2
-fi
-
-# DEPARTMENT must resolve to a real group. Same `norm` rule as the Perl
-# scripts: lowercase, non-alpha -> space, collapse, trim, space -> hyphen.
-DEP_SLUG=$(printf '%s' "$DEPARTMENT" \
-    | tr '[:upper:]' '[:lower:]' \
-    | sed -e 's/[^a-z ]/ /g' -e 's/  */ /g' -e 's/^ //' -e 's/ $//' -e 's/ /-/g')
-
-if ! perl -MJSON::PP -e '
-    my $f = shift;
-    open my $fh, "<:encoding(UTF-8)", $f or exit 2;
-    local $/; my $d = decode_json(<$fh>);
-    my $slug = shift;
-    for my $k (keys %$d) {
-        my $n = lc $k;
-        $n =~ s/[^a-z ]/ /g;
-        $n =~ s/^ +| +$//g;
-        $n =~ s/ +/ /g;
-        $n =~ s/ /-/g;
-        exit 0 if $n eq $slug;
-    }
-    exit 1;
-' "$DATA_DIR/departments.json" "$DEP_SLUG"; then
-    echo "error: --dep '$DEPARTMENT' (slug '$DEP_SLUG') not found in $DATA_DIR/departments.json" >&2
-    echo "available groups:" >&2
-    perl -MJSON::PP -e '
-        my $f = shift;
-        open my $fh, "<:encoding(UTF-8)", $f or exit 2;
-        local $/; my $d = decode_json(<$fh>);
-        print "  - $_\n" for sort keys %$d;
-    ' "$DATA_DIR/departments.json" >&2
-    exit 2
-fi
+"${PERL_SCRIPT}/validate-dep.pl" -dep "$DATA_DIR/departments.json" -g "$DEPARTMENT" || exit 2
 
 # Build optional -h argument for filter-time.pl
 HEADER_ARG=()
