@@ -3,12 +3,17 @@
 use strict;
 use warnings;
 use utf8;
-use Time::HiRes qw(sleep);
+use FindBin;
+use lib "$FindBin::Bin/lib";
 
+use Time::HiRes qw(sleep);
 use JSON::PP qw(decode_json encode_json);
 use Text::CSV_XS;
 use LWP::UserAgent;
 use Data::Dumper;
+use Digest::SHA qw(sha1_hex);
+
+use DepCache;
 
 my ($model, $ollamaURL, $examplesPath, $departmentPath, $promptPath);
 my ($titleCol, $depCol, $teamCol) = (4, 5, 6); # 1-based defaults: title, department, team
@@ -36,6 +41,15 @@ my $prompt     = read_text($promptPath);
 
 die "$examplesPath must contain a JSON array\n" unless ref($examples) eq 'ARRAY';
 die "$departmentPath must contain a JSON object\n" unless ref($departments) eq 'HASH';
+
+my $cache = DepCache->new(
+    path          => $ENV{GUESS_DEP_CACHE} // "$ENV{HOME}/.cache/guess-dep.db",
+    model         => $model,
+    prompt_path   => $promptPath,
+    prompt_hash   => sha1_hex(slurp_raw($promptPath)),
+    examples_path => $examplesPath,
+    examples_hash => sha1_hex(slurp_raw($examplesPath)),
+);
 
 $$departments{'unclassified'} = [];
 
@@ -91,6 +105,16 @@ sub process_line {
 }
 
 sub ai_classify {
+    my ($title, $department, $team) = @_;
+    if (my $hit = $cache->get($title, $department, $team)) {
+        return @$hit;
+    }
+    my ($group, $reason) = llm_classify($title, $department, $team);
+    $cache->set($title, $department, $team, $group, $reason);
+    return ($group, $reason);
+}
+
+sub llm_classify {
     my ($title, $department, $team) = @_;
 	
     my $finalMsg = {
@@ -217,6 +241,13 @@ sub read_text {
 sub read_json {
     my ($path) = @_;
     return decode_json(read_text($path));
+}
+
+sub slurp_raw {
+    my ($p) = @_;
+    open my $fh, '<:raw', $p or die "Cannot open $p: $!";
+    local $/; my $b = <$fh>; close $fh;
+    return $b;
 }
 
 sub norm {
