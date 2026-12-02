@@ -3,14 +3,20 @@
 use strict;
 use warnings;
 use utf8;
-use Time::HiRes qw(sleep);
+use FindBin;
+use lib "$FindBin::Bin/lib";
 
+use Time::HiRes qw(sleep);
 use JSON::PP qw(decode_json encode_json);
 use Text::CSV_XS;
 use LWP::UserAgent;
 use Data::Dumper;
+use Digest::SHA qw(sha1_hex);
+use Cwd qw(realpath);
 
-my ($model, $ollamaURL, $examplesPath, $departmentPath, $promptPath);
+use DepCache;
+
+my ($model, $ollamaURL, $examplesPath, $departmentPath, $promptPath,$dbPath);
 my ($titleCol, $depCol, $teamCol) = (4, 5, 6); # 1-based defaults: title, department, team
 
 while (@ARGV) {
@@ -23,11 +29,12 @@ while (@ARGV) {
     $titleCol       = shift if $arg =~ /^-tc$/;
     $depCol         = shift if $arg =~ /^-dc$/;
     $teamCol        = shift if $arg =~ /^-rc$/;
+	$dbPath			= shift if $arg =~ /^-db$/;
 }
 # Convert 1-based CLI args to 0-based Perl indexes
 $titleCol--; $depCol--; $teamCol--;
 
-die "Usage: guess-dep.pl -url 'http://localhost:11434/api/chat' -m model -e examples.json -d departments.json -p prompt.md < jobs.csv\n"
+die "Usage: guess-dep.pl -url 'http://localhost:11434/api/chat' -m model -e examples.json -d departments.json -p prompt.md [-db CACHE] < jobs.csv\n"
     unless defined $model && defined $ollamaURL && defined $examplesPath && defined $departmentPath && defined $promptPath;
 
 my $examples   = read_json($examplesPath);
@@ -36,6 +43,15 @@ my $prompt     = read_text($promptPath);
 
 die "$examplesPath must contain a JSON array\n" unless ref($examples) eq 'ARRAY';
 die "$departmentPath must contain a JSON object\n" unless ref($departments) eq 'HASH';
+
+my $cache = DepCache->new(
+    path          => $dbPath // '',
+    model         => $model,
+    prompt_path   => rel_to_root($promptPath),
+    prompt_hash   => sha1_hex(slurp_raw($promptPath)),
+    examples_path => rel_to_root($examplesPath),
+    examples_hash => sha1_hex(slurp_raw($examplesPath)),
+);
 
 $$departments{'unclassified'} = [];
 
@@ -48,7 +64,7 @@ push @$messages, @$exmeg;
 my $csv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 my $outCsv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 
-my $count = 0;
+my $count = 1;
 while (my $line = <STDIN>) {
     my $ok = eval {
         my $output = process_line($line, $csv, $outCsv, $depSlugs);
@@ -61,7 +77,6 @@ while (my $line = <STDIN>) {
         next;
     }
 
-    $count++;
     if ($count % 10 == 0) {
         sleep(60);
     }
@@ -91,6 +106,17 @@ sub process_line {
 }
 
 sub ai_classify {
+    my ($title, $department, $team) = @_;
+    if (my $hit = $cache->get($title, $department, $team)) {
+        return @$hit;
+    }
+    my ($group, $reason) = llm_classify($title, $department, $team);
+    $cache->set($title, $department, $team, $group, $reason);
+    $count++;
+    return ($group, $reason);
+}
+
+sub llm_classify {
     my ($title, $department, $team) = @_;
 	
     my $finalMsg = {
@@ -219,6 +245,13 @@ sub read_json {
     return decode_json(read_text($path));
 }
 
+sub slurp_raw {
+    my ($p) = @_;
+    open my $fh, '<:raw', $p or die "Cannot open $p: $!";
+    local $/; my $b = <$fh>; close $fh;
+    return $b;
+}
+
 sub norm {
 	my ($str) = @_;
     $str = lc $str;
@@ -226,4 +259,13 @@ sub norm {
     $str =~ s/^\s+|\s+$//g;
     $str =~ s/\s+/-/g;
 	return $str;
+}
+
+sub rel_to_root {
+    my ($p) = @_;
+    my $root = realpath("$FindBin::Bin/../..") or die "cannot resolve repo root: $!";
+    my $abs  = realpath($p)                    or die "cannot resolve $p: $!";
+    my $rel  = $abs;
+    $rel =~ s{^\Q$root\E/+}{};                 # strip "<root>/"
+    return $rel;
 }
