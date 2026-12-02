@@ -37,16 +37,17 @@ my $daemon = HTTP::Daemon->new(LocalAddr => '127.0.0.1', LocalPort => 0)
     or plan skip_all => 'cannot bind HTTP::Daemon';
 my $url = $daemon->url . 'api/chat';
 
+my $EXPECTED = 2;   # run 1 (miss) + run 3 (miss); run 2 is a cache hit
+
 my $pid = fork;
 die "fork: $!" unless defined $pid;
 if ($pid == 0) {
-    local $SIG{TERM} = sub { exit 0 };
-    local $SIG{ALRM} = sub { exit 0 };
-    alarm 120;
+    local $SIG{ALRM} = sub { exit 1 };
+    alarm 30;
     open my $log, '>>', $reqlog or exit 1;
-    while (1) {
-        my $conn = $daemon->accept or last;
-        my $req  = $conn->get_request or last;
+    for (1 .. $EXPECTED) {
+        my $conn = $daemon->accept or exit 1;
+        my $req  = $conn->get_request or exit 1;
         print $log "REQ\n"; $log->flush;
         my $body = encode_json({ message => { content => encode_json({
             group => 'engineering-technology', reason => 'mock',
@@ -57,7 +58,6 @@ if ($pid == 0) {
     }
     exit 0;
 }
-
 END { kill 'TERM', $pid if $pid && $pid > 0 }
 
 sub count_requests {
@@ -109,7 +109,10 @@ $after  = count_requests();
 is($rc3, 0,                         'run 3 (new model): exits 0');
 is($after - $before, 1,             'run 3 (new model): cache miss, LLM called once');
 
-kill 'TERM', $pid;
+# was: kill 'TERM', $pid; waitpid($pid, 0);
+my $deadline = time + 5;
+1 while waitpid($pid, WNOHANG) == 0 && time < $deadline;
+kill 'KILL', $pid;
 waitpid($pid, 0);
 
 done_testing;

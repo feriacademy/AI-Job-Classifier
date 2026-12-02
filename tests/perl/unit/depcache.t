@@ -83,19 +83,6 @@ sub mk {
        'content-based: paths differ, content matches -> same namespace');
 }
 
-# --- Label format ---------------------------------------------------
-{
-    my $db = fresh_db();
-    my $c = mk($db);
-    my $dbh = DBI->connect("dbi:SQLite:dbname=$db", '', '', { RaiseError => 1 });
-    my ($label) = $dbh->selectrow_array(
-        "SELECT label FROM namespaces WHERE namespace = ?", undef, $c->namespace);
-    $dbh->disconnect;
-    like($label,
-         qr/^test-model:1\.0-prompt-examples-\d{2}\/\d{2}\/\d{2}-\d{2}:\d{2}$/,
-         'label format: {model}-{prompt}-{examples}-{yy/mm/dd-hh:mm}');
-}
-
 # --- Namespace isolation (shared DB) -------------------------------
 {
     my $db = fresh_db();
@@ -108,25 +95,6 @@ sub mk {
               'isolation: B write did not touch A');
     is_deeply($b->get('T1', 'D1', 'R1'), ['grp-b', 'reason-b'],
               'isolation: B has its own value');
-}
-
-# --- Label collision (same model, same minute, different content) --
-{
-    my $db = fresh_db();
-    my $c1 = mk($db, model => 'qwen3.5:0.8b', prompt_hash => $H_PROMPT_A);
-    my $ns1 = $c1->namespace;
-    undef $c1;
-    my $c2 = mk($db, model => 'qwen3.5:0.8b', prompt_hash => $H_PROMPT_B);
-    my $ns2 = $c2->namespace;
-    isnt($ns1, $ns2, 'collision: distinct namespaces');
-
-    my $dbh = DBI->connect("dbi:SQLite:dbname=$db", '', '', { RaiseError => 1 });
-    my @labels = @{ $dbh->selectcol_arrayref(
-        "SELECT label FROM namespaces ORDER BY label") };
-    $dbh->disconnect;
-    is(scalar @labels, 2, 'collision: two namespace rows');
-    like($labels[1], qr/-[0-9a-f]{6}$/,
-         'collision: second label has 6-char hash suffix');
 }
 
 # --- Required-argument validation ----------------------------------

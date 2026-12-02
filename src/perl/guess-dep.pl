@@ -12,6 +12,7 @@ use Text::CSV_XS;
 use LWP::UserAgent;
 use Data::Dumper;
 use Digest::SHA qw(sha1_hex);
+use Cwd qw(realpath);
 
 use DepCache;
 
@@ -46,9 +47,9 @@ die "$departmentPath must contain a JSON object\n" unless ref($departments) eq '
 my $cache = DepCache->new(
     path          => $dbPath // '',
     model         => $model,
-    prompt_path   => $promptPath,
+    prompt_path   => rel_to_root($promptPath),
     prompt_hash   => sha1_hex(slurp_raw($promptPath)),
-    examples_path => $examplesPath,
+    examples_path => rel_to_root($examplesPath),
     examples_hash => sha1_hex(slurp_raw($examplesPath)),
 );
 
@@ -63,7 +64,7 @@ push @$messages, @$exmeg;
 my $csv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 my $outCsv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 
-my $count = 0;
+my $count = 1;
 while (my $line = <STDIN>) {
     my $ok = eval {
         my $output = process_line($line, $csv, $outCsv, $depSlugs);
@@ -76,7 +77,6 @@ while (my $line = <STDIN>) {
         next;
     }
 
-    $count++;
     if ($count % 10 == 0) {
         sleep(60);
     }
@@ -112,6 +112,7 @@ sub ai_classify {
     }
     my ($group, $reason) = llm_classify($title, $department, $team);
     $cache->set($title, $department, $team, $group, $reason);
+    $count++;
     return ($group, $reason);
 }
 
@@ -258,4 +259,13 @@ sub norm {
     $str =~ s/^\s+|\s+$//g;
     $str =~ s/\s+/-/g;
 	return $str;
+}
+
+sub rel_to_root {
+    my ($p) = @_;
+    my $root = realpath("$FindBin::Bin/../..") or die "cannot resolve repo root: $!";
+    my $abs  = realpath($p)                    or die "cannot resolve $p: $!";
+    my $rel  = $abs;
+    $rel =~ s{^\Q$root\E/+}{};                 # strip "<root>/"
+    return $rel;
 }

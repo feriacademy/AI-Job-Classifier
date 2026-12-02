@@ -34,7 +34,7 @@ sub new {
     $dbh->do(q{
         CREATE TABLE IF NOT EXISTS namespaces (
             namespace     TEXT PRIMARY KEY,
-            label         TEXT NOT NULL UNIQUE,
+            label         TEXT,
             model         TEXT NOT NULL,
             prompt_path   TEXT NOT NULL,
             prompt_hash   TEXT NOT NULL,
@@ -84,32 +84,17 @@ sub _ensure_namespace {
     $sth->execute($self->{ns});
     return if $sth->fetchrow_array;
 
-    my $base = $self->_make_label;
-    my $ins = $self->{dbh}->prepare(
-        "INSERT INTO namespaces
-         (namespace, label, model, prompt_path, prompt_hash,
-          examples_path, examples_hash, created_at)
-         VALUES (?,?,?,?,?,?,?,?)"
-    );
     my $now = strftime('%Y-%m-%dT%H:%M:%SZ', gmtime);
-    my @row = ($self->{ns}, $base, $self->{model},
-               $self->{prompt_path}, $self->{prompt_hash},
-               $self->{examples_path}, $self->{examples_hash}, $now);
-
-    eval { $ins->execute(@row); 1 } or do {
-        # Label collision (e.g. same model/files/minute, different content):
-        # append 6-char hash prefix to guarantee uniqueness.
-        $row[1] = $base . '-' . substr($self->{ns}, 0, 6);
-        $ins->execute(@row);
-    };
-}
-
-sub _make_label {
-    my $self = shift;
-    my $p = basename($self->{prompt_path});   $p =~ s/\.[^.]+$//;
-    my $e = basename($self->{examples_path}); $e =~ s/\.[^.]+$//;
-    my $ts = strftime('%y/%m/%d-%H:%M', localtime);
-    return "$self->{model}-$p-$e-$ts";
+    $self->{dbh}->prepare(
+        "INSERT INTO namespaces
+         (namespace, model, prompt_path, prompt_hash,
+          examples_path, examples_hash, created_at)
+         VALUES (?,?,?,?,?,?,?)"
+    )->execute(
+        $self->{ns}, $self->{model},
+        $self->{prompt_path}, $self->{prompt_hash},
+        $self->{examples_path}, $self->{examples_hash}, $now,
+    );
 }
 
 sub _load {
