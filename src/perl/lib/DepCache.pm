@@ -11,6 +11,12 @@ use POSIX qw(strftime);
 
 sub new {
     my ($class, %opt) = @_;
+
+    # No path -> disabled cache: get() is undef, set() is a no-op.
+    if (!defined $opt{path} || !length $opt{path}) {
+        return bless { disabled => 1, cache => {} }, $class;
+    }
+
     for my $k (qw(path model prompt_path prompt_hash examples_path examples_hash)) {
         die "DepCache: $k required\n" unless defined $opt{$k} && length $opt{$k};
     }
@@ -133,11 +139,13 @@ sub _row_hash {
 
 sub get {
     my ($self, $t, $d, $r) = @_;
+    return undef if $self->{disabled};
     return $self->{cache}{ $self->_row_hash($t, $d, $r) };
 }
 
 sub set {
     my ($self, $t, $d, $r, $grp, $reason) = @_;
+    return if $self->{disabled};
     my $h = $self->_row_hash($t, $d, $r);
     $self->{dbh}->prepare(
         "INSERT OR REPLACE INTO cache
@@ -149,6 +157,7 @@ sub set {
 
 sub DESTROY {
     my $self = shift;
+    return if $self->{disabled};
     $self->{dbh}->disconnect if $self->{dbh};
 }
 

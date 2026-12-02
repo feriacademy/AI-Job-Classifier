@@ -69,9 +69,9 @@ sub count_requests {
 sub run_script {
     my ($model) = @_;
     unlink $errfile;
-    my $cmd = "GUESS_DEP_CACHE=$cachedb perl src/perl/guess-dep.pl "
-            . "-url $url -m $model -e $examples -d $depdef -p $prompt "
-            . "-tc 4 -dc 5 -rc 6 < $infile 2>$errfile";
+	my $cmd = "perl src/perl/guess-dep.pl -db $cachedb "
+		    . "-url $url -m $model -e $examples -d $depdef -p $prompt "
+		    . "-tc 4 -dc 5 -rc 6 < $infile 2>$errfile";
     my $out = qx{$cmd};
     my $rc  = $? >> 8;
     if ($rc != 0 && -s $errfile) {

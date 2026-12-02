@@ -7,6 +7,7 @@
 #   --loc=REGEX   case-insensitive regex on location     (default: germany|remote)
 #   --dep=GROUP   department group (display name or slug) (default: Engineering & Technology)
 #   --header      drop the first input line (header)
+#   --db=FILE     SQLite cache for LLM results      (default: none = no cache)
 #
 # Env overrides (for tests/CI):
 #   DATA_DIR    path to data/    (default: <repo>/data)
@@ -24,12 +25,14 @@ DAYS=180
 LOCATION='germany|remote'
 DEPARTMENT='Engineering & Technology'
 HAS_HEADER=0
+DB=''
 
 for arg in "$@"; do
     case "$arg" in
         --days=*)   DAYS="${arg#*=}" ;;
         --loc=*)    LOCATION="${arg#*=}" ;;
         --dep=*)    DEPARTMENT="${arg#*=}" ;;
+        --db=*)     DB="${arg#*=}" ;;
         --header)   HAS_HEADER=1 ;;
         -h|--help)
             sed -n '3,17p' "$0" | sed 's/^# \{0,1\}//'
@@ -104,6 +107,8 @@ fi
 HEADER_ARG=()
 [ "$HAS_HEADER" -eq 1 ] && HEADER_ARG=(-h)
 
+DB_ARG=()
+[ -n "$DB" ] && DB_ARG=(-db "$DB")
 # ---------------------------------------------------------------------------
 # Branch 1: recent + location-matched rows already in $DEPARTMENT (col 5).
 # ---------------------------------------------------------------------------
@@ -116,7 +121,7 @@ HEADER_ARG=()
 # Branch 2: recent + location-matched with empty/unknown department (col 5) -> AI guess -> $DEPARTMENT (col 14).
 # ---------------------------------------------------------------------------
 "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "" -c 5 < "$TEMP_LOC" \
-  | "${PERL_SCRIPT}/guess-dep.pl" -url "$OLLAMA_URL" -m "qwen3.5:0.8b" \
+  | "${PERL_SCRIPT}/guess-dep.pl" -url "$OLLAMA_URL" -m "qwen3.5:0.8b" "${DB_ARG[@]}" \
       -e "$DATA_DIR/department-examples.json" \
       -d "$DATA_DIR/dep-defenition.json" \
       -p "$DATA_DIR/department-v2.md" \

@@ -15,7 +15,7 @@ use Digest::SHA qw(sha1_hex);
 
 use DepCache;
 
-my ($model, $ollamaURL, $examplesPath, $departmentPath, $promptPath);
+my ($model, $ollamaURL, $examplesPath, $departmentPath, $promptPath,$dbPath);
 my ($titleCol, $depCol, $teamCol) = (4, 5, 6); # 1-based defaults: title, department, team
 
 while (@ARGV) {
@@ -28,11 +28,12 @@ while (@ARGV) {
     $titleCol       = shift if $arg =~ /^-tc$/;
     $depCol         = shift if $arg =~ /^-dc$/;
     $teamCol        = shift if $arg =~ /^-rc$/;
+	$dbPath			= shift if $arg =~ /^-db$/;
 }
 # Convert 1-based CLI args to 0-based Perl indexes
 $titleCol--; $depCol--; $teamCol--;
 
-die "Usage: guess-dep.pl -url 'http://localhost:11434/api/chat' -m model -e examples.json -d departments.json -p prompt.md < jobs.csv\n"
+die "Usage: guess-dep.pl -url 'http://localhost:11434/api/chat' -m model -e examples.json -d departments.json -p prompt.md [-db CACHE] < jobs.csv\n"
     unless defined $model && defined $ollamaURL && defined $examplesPath && defined $departmentPath && defined $promptPath;
 
 my $examples   = read_json($examplesPath);
@@ -43,7 +44,7 @@ die "$examplesPath must contain a JSON array\n" unless ref($examples) eq 'ARRAY'
 die "$departmentPath must contain a JSON object\n" unless ref($departments) eq 'HASH';
 
 my $cache = DepCache->new(
-    path          => $ENV{GUESS_DEP_CACHE} // "$ENV{HOME}/.cache/guess-dep.db",
+    path          => $dbPath // '',
     model         => $model,
     prompt_path   => $promptPath,
     prompt_hash   => sha1_hex(slurp_raw($promptPath)),
