@@ -3,8 +3,9 @@
 # Usage:
 #   filter.sh [--days=N] [--loc=REGEX] [--dep=GROUP] [--header]
 #
-#   --days=N      lookback window in days                (default: 180)
-#   --loc=REGEX   case-insensitive regex on location     (default: germany|remote)
+#   --days=N      lookback window in days                (default: 90)
+#   --loc=REGEX   case-insensitive regex on location     (default: germany)
+#   --geo=FILE    geo location json file
 #   --dep=GROUP   department group (display name or slug) (default: Engineering & Technology)
 #   --header      drop the first input line (header)
 #   --db=FILE     SQLite cache for LLM results      (default: none = no cache)
@@ -21,8 +22,8 @@
 set -e
 set -o pipefail
 
-DAYS=180
-LOCATION='germany|remote'
+DAYS=90
+LOCATION='germany'
 DEPARTMENT='Engineering & Technology'
 HAS_HEADER=0
 DB=''
@@ -32,6 +33,7 @@ for arg in "$@"; do
         --days=*)   DAYS="${arg#*=}" ;;
         --loc=*)    LOCATION="${arg#*=}" ;;
         --dep=*)    DEPARTMENT="${arg#*=}" ;;
+        --geo=*)    GEODATA="${arg#*=}" ;;
         --db=*)     DB="${arg#*=}" ;;
         --header)   HAS_HEADER=1 ;;
         -h|--help)
@@ -78,7 +80,8 @@ DB_ARG=()
 # Branch 1: recent + location-matched rows already in $DEPARTMENT (col 5).
 # ---------------------------------------------------------------------------
 "${PERL_SCRIPT}/filter-time.pl" -c 11 -d "$DAYS" "${HEADER_ARG[@]}" \
-  | "${PERL_SCRIPT}/filter-loc.pl" -c 8 -m "$LOCATION" \
+  | "${PERL_SCRIPT}/parse-location.pl" -c 8 -f "$GEODATA" \
+  | "${PERL_SCRIPT}/filter-loc.pl" -c 17 -m "$LOCATION" \
   | tee "$TEMP_LOC" \
   | "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "$DEPARTMENT" -c 5
 
@@ -87,9 +90,9 @@ DB_ARG=()
 # ---------------------------------------------------------------------------
 "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "" -c 5 < "$TEMP_LOC" \
   | "${PERL_SCRIPT}/guess-dep.pl" -url "$OLLAMA_URL" -m "qwen3.5:0.8b" "${DB_ARG[@]}" \
-      -e "$DATA_DIR/department-examples.json" \
+      -e "$DATA_DIR/dep-examples-v1.json" \
       -d "$DATA_DIR/dep-defenition.json" \
-      -p "$DATA_DIR/department-v2.md" \
+      -p "$DATA_DIR/dep-prompt-v2.md" \
       -tc 4 -dc 5 -rc 6 \
   | "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "$DEPARTMENT" -c 14
 

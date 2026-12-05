@@ -1,0 +1,5082 @@
+{
+   "afghanistan" : {
+      "kandahar" : {
+         "slugs" : [
+            "kandahar"
+         ]
+      },
+      "slugs" : []
+   },
+   "albania" : {
+      "slugs" : [
+         "albania"
+      ],
+      "tirana" : {
+         "slugs" : []
+      }
+   },
+   "algeria" : {
+      "algiers" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "argentina" : {
+      "buenos-aires" : {
+         "slugs" : [
+            "buenos-aires",
+            "buenos-aires-office"
+         ]
+      },
+      "cordoba" : {
+         "slugs" : []
+      },
+      "mendoza" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "argentina",
+         "remote-argentina",
+         "argentina-remote"
+      ]
+   },
+   "armenia" : {
+      "slugs" : [
+         "armenia"
+      ],
+      "yerevan" : {
+         "slugs" : [
+            "yerevan"
+         ]
+      }
+   },
+   "australia" : {
+      "australian-capital-territory" : {
+         "slugs" : []
+      },
+      "new-south-wales" : {
+         "slugs" : [
+            "sydney",
+            "au-sydney",
+            "airtrunk-hq-north-sydney",
+            "sydney-new-south-wales",
+            "sydney-office",
+            "sydney-au"
+         ]
+      },
+      "queensland" : {
+         "slugs" : [
+            "brisbane",
+            "gold-coast",
+            "brisbane-queensland"
+         ]
+      },
+      "slugs" : [
+         "australia",
+         "remote-australia",
+         "australia-remote"
+      ],
+      "tasmania" : {
+         "slugs" : [
+            "hobart"
+         ]
+      },
+      "victoria" : {
+         "slugs" : [
+            "melbourne",
+            "geelong",
+            "melbourne-office",
+            "south-melbourne-victoria",
+            "au-melbourne",
+            "melbourne-victoria",
+            "truganina"
+         ]
+      },
+      "western-australia" : {
+         "slugs" : [
+            "perth",
+            "fremantle"
+         ]
+      }
+   },
+   "austria" : {
+      "slugs" : [
+         "austria"
+      ],
+      "vienna" : {
+         "slugs" : [
+            "vienna",
+            "wien"
+         ]
+      }
+   },
+   "azerbaijan" : {
+      "baku" : {
+         "slugs" : [
+            "baku"
+         ]
+      },
+      "slugs" : []
+   },
+   "bahamas" : {
+      "nassau" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "bahrain" : {
+      "manama" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "bangladesh" : {
+      "dhaka" : {
+         "slugs" : [
+            "dhaka-bangladesh",
+            "dhaka"
+         ]
+      },
+      "slugs" : []
+   },
+   "barbados" : {
+      "bridgetown" : {
+         "slugs" : [
+            "bridgetown-barbados"
+         ]
+      },
+      "slugs" : []
+   },
+   "belarus" : {
+      "minsk" : {
+         "slugs" : [
+            "minsk"
+         ]
+      },
+      "slugs" : []
+   },
+   "belgium" : {
+      "antwerp" : {
+         "slugs" : [
+            "antwerp"
+         ]
+      },
+      "brussels" : {
+         "slugs" : [
+            "brussels-belgium",
+            "brussels",
+            "belgium-brussels",
+            "brussels-capital-belgium"
+         ]
+      },
+      "east-flanders" : {
+         "slugs" : []
+      },
+      "flanders" : {
+         "slugs" : [
+            "ghent",
+            "vilvoorde"
+         ]
+      },
+      "leuven" : {
+         "slugs" : [
+            "leuven"
+         ]
+      },
+      "slugs" : [
+         "belgium",
+         "remote-belgium",
+         "anywhere-in-belgium",
+         "belgium-remote"
+      ]
+   },
+   "belize" : {
+      "belize-city" : {
+         "slugs" : [
+            "belize-city-belize"
+         ]
+      },
+      "slugs" : []
+   },
+   "bermuda" : {
+      "hamilton" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "bhutan" : {
+      "slugs" : [],
+      "thimphu" : {
+         "slugs" : [
+            "thimphu-bhutan"
+         ]
+      }
+   },
+   "bolivia" : {
+      "la-paz" : {
+         "slugs" : [
+            "la-paz-bolivia"
+         ]
+      },
+      "santa-cruz" : {
+         "slugs" : [
+            "santa-cruz-bolivia",
+            "santa-cruz-de-la-sierra-bolivia"
+         ]
+      },
+      "slugs" : [
+         "bolivia"
+      ]
+   },
+   "bosnia-and-herzegovina" : {
+      "slugs" : [
+         "bosnia-and-herzegovina"
+      ]
+   },
+   "botswana" : {
+      "gaborone" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "brazil" : {
+      "ceara" : {
+         "slugs" : []
+      },
+      "federal-district" : {
+         "slugs" : []
+      },
+      "goias" : {
+         "slugs" : []
+      },
+      "minas-gerais" : {
+         "slugs" : [
+            "belo-horizonte",
+            "belo-horizonte-mg"
+         ]
+      },
+      "parana" : {
+         "slugs" : [
+            "curitiba"
+         ]
+      },
+      "rio-de-janeiro" : {
+         "slugs" : [
+            "rio-de-janeiro",
+            "rio-de-janeiro-rio-de-janeiro-brasil",
+            "rio-de-janeiro-rio-de-janeiro"
+         ]
+      },
+      "rio-grande-do-sul" : {
+         "slugs" : []
+      },
+      "santa-catarina" : {
+         "slugs" : [
+            "florianopolis-santa-catarina-brasil"
+         ]
+      },
+      "sao-paulo" : {
+         "slugs" : [
+            "s-o-paulo",
+            "s-o-paulo-sp",
+            "sao-paulo",
+            "sao-paulo-sao-paulo-brasil",
+            "avenida-das-na-es-unidas-andar-s-o-paulo",
+            "campinas",
+            "sao-paulo-sp",
+            "avenida-das-nacoes-unidas-deg-andar-sao-paulo",
+            "san-paulo",
+            "campinas-sao-paulo",
+            "barueri-sao-paulo-brasil",
+            "sao-paulo-sp-brasil",
+            "sao-paulo-remote"
+         ]
+      },
+      "slugs" : [
+         "brazil",
+         "remote-brazil",
+         "brasil",
+         "brazil-remote"
+      ]
+   },
+   "brunei" : {
+      "bandar-seri-begawan" : {
+         "slugs" : [
+            "bandar-seri-begawan-brunei"
+         ]
+      },
+      "slugs" : []
+   },
+   "bulgaria" : {
+      "slugs" : [
+         "bulgaria",
+         "remote-bulgaria"
+      ],
+      "sofia" : {
+         "slugs" : [
+            "sofia"
+         ]
+      }
+   },
+   "cambodia" : {
+      "phnom-penh" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "cameroon" : {
+      "douala" : {
+         "slugs" : [
+            "douala-cameroon"
+         ]
+      },
+      "slugs" : []
+   },
+   "canada" : {
+      "alberta" : {
+         "slugs" : [
+            "calgary",
+            "edmonton",
+            "calgary-ab",
+            "calgary-alberta",
+            "edmonton-ab",
+            "edmonton-alberta"
+         ]
+      },
+      "british-columbia" : {
+         "slugs" : [
+            "vancouver",
+            "victoria",
+            "vancouver-bc",
+            "north-vancouver-bc-corporate",
+            "surrey",
+            "vancouver-british-columbia",
+            "surrey-bc",
+            "sparwood-bc",
+            "british-columbia",
+            "kelowna-bc",
+            "elkford-bc",
+            "new-westminster-british-columbia",
+            "burnaby-british-columbia",
+            "victoria-bc",
+            "burnaby-bc",
+            "port-coquitlam-british-columbia",
+            "abbotsford-bc",
+            "cliveden-place-delta-bc"
+         ]
+      },
+      "manitoba" : {
+         "slugs" : [
+            "winnipeg-mb"
+         ]
+      },
+      "nova-scotia" : {
+         "slugs" : [
+            "halifax-nova-scotia",
+            "tim-horton-children-s-camp-tatamagouche-ns",
+            "halifax-ns"
+         ]
+      },
+      "ontario" : {
+         "slugs" : [
+            "toronto",
+            "toronto-ontario",
+            "toronto-on",
+            "ottawa",
+            "ottawa-ontario",
+            "mississauga-on",
+            "ottawa-on",
+            "ontario",
+            "toronto-gta",
+            "mississauga-ontario",
+            "remote-ontario",
+            "mississauga",
+            "toronto-remote",
+            "toronto-office",
+            "kanata-on",
+            "london-ontario",
+            "ottawa-hq",
+            "hamilton-on",
+            "kitchener",
+            "ontario-remote",
+            "waterloo-ontario",
+            "burlington-on",
+            "london-on",
+            "movable-ink-toronto-remote",
+            "ottawa-office",
+            "kitchener-ontario",
+            "sudbury-on"
+         ]
+      },
+      "quebec" : {
+         "slugs" : [
+            "montreal",
+            "quebec-city",
+            "montreal-qc",
+            "montr-al-qc",
+            "montr-al",
+            "quebec",
+            "sherbrooke-qc",
+            "across-quebec",
+            "canc-n",
+            "montreal-quebec",
+            "quebec-qc",
+            "levis-qc",
+            "montreal-hq"
+         ]
+      },
+      "saskatchewan" : {
+         "slugs" : [
+            "saskatoon-sk"
+         ]
+      },
+      "slugs" : [
+         "canada",
+         "remote-canada",
+         "canada-remote",
+         "across-canada",
+         "canada-studios",
+         "remote-canada-select-locations",
+         "tim-horton-children-s-ranch"
+      ]
+   },
+   "cayman-islands" : {
+      "george-town" : {
+         "slugs" : []
+      },
+      "grand-cayman" : {
+         "slugs" : [
+            "indigo-grand-cayman"
+         ]
+      },
+      "slugs" : [
+         "cayman"
+      ]
+   },
+   "chile" : {
+      "santiago" : {
+         "slugs" : [
+            "santiago-chile",
+            "santiago",
+            "santiago-regi-n-metropolitana-chile",
+            "santiago-region-metropolitana-chile"
+         ]
+      },
+      "slugs" : [
+         "chile",
+         "chile-remote"
+      ]
+   },
+   "china" : {
+      "beijing" : {
+         "slugs" : [
+            "beijing"
+         ]
+      },
+      "guangdong" : {
+         "slugs" : [
+            "shenzhen",
+            "guangzhou",
+            "cn-shenzhen"
+         ]
+      },
+      "shanghai" : {
+         "slugs" : [
+            "shanghai",
+            "cn-shanghai"
+         ]
+      },
+      "sichuan" : {
+         "slugs" : [
+            "chengdu"
+         ]
+      },
+      "slugs" : [
+         "china",
+         "china-remote",
+         "rimotoqin-wu"
+      ]
+   },
+   "china-shanghai" : {
+      "slugs" : []
+   },
+   "colombia" : {
+      "antioquia" : {
+         "slugs" : [
+            "medellin-antioquia",
+            "medellin"
+         ]
+      },
+      "bogota" : {
+         "slugs" : [
+            "bogot",
+            "bogota-colombia",
+            "bogot-colombia",
+            "bogota",
+            "bogot-bogot-colombia",
+            "bogot-col",
+            "bogot-bogot-d-c",
+            "bogota-bogota-colombia",
+            "bogota-col",
+            "bogota-bogota-d-c"
+         ]
+      },
+      "slugs" : [
+         "colombia",
+         "remote-colombia",
+         "colombia-remote"
+      ]
+   },
+   "costa-rica" : {
+      "cartago" : {
+         "slugs" : [
+            "cartago-costa-rica"
+         ]
+      },
+      "heredia" : {
+         "slugs" : [
+            "heredia-costa-rica"
+         ]
+      },
+      "san-jose" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "costa-rica",
+         "remote-costa-rica"
+      ]
+   },
+   "cote-divoire" : {
+      "abidjan" : {
+         "slugs" : [
+            "abidjan",
+            "abidjan-cote-d-ivoire"
+         ]
+      },
+      "slugs" : []
+   },
+   "croatia" : {
+      "slugs" : [
+         "croatia"
+      ],
+      "zagreb" : {
+         "slugs" : [
+            "zagreb"
+         ]
+      }
+   },
+   "curacao" : {
+      "ebene" : {
+         "slugs" : [
+            "ebene"
+         ]
+      },
+      "slugs" : []
+   },
+   "cyprus" : {
+      "limassol" : {
+         "slugs" : [
+            "limassol"
+         ]
+      },
+      "nicosia" : {
+         "slugs" : [
+            "nicosia"
+         ]
+      },
+      "slugs" : [
+         "cyprus"
+      ]
+   },
+   "czech-republic" : {
+      "prague" : {
+         "slugs" : [
+            "prague",
+            "prague-office"
+         ]
+      },
+      "slugs" : [
+         "czech-republic",
+         "czechia",
+         "remote-czech-republic"
+      ],
+      "south-moravian" : {
+         "slugs" : [
+            "brno"
+         ]
+      }
+   },
+   "democratic-republic-of-the-congo" : {
+      "kinshasa" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "denmark" : {
+      "aarhus" : {
+         "slugs" : [
+            "aarhus-denmark"
+         ]
+      },
+      "copenhagen" : {
+         "slugs" : [
+            "copenhagen-denmark",
+            "copenhagen",
+            "copenhagen-office",
+            "denmark-copenhagen",
+            "kobenhavn-capital-region-of-denmark-denmark"
+         ]
+      },
+      "slugs" : [
+         "denmark",
+         "remote-denmark"
+      ],
+      "southern-denmark" : {
+         "slugs" : [
+            "vejle-denmark"
+         ]
+      }
+   },
+   "dominican-republic" : {
+      "santo-domingo" : {
+         "slugs" : [
+            "santo-domingo-dominican-republic",
+            "santo-domingo"
+         ]
+      },
+      "slugs" : [
+         "dominican-republic"
+      ]
+   },
+   "ecuador" : {
+      "guayas" : {
+         "slugs" : []
+      },
+      "quito" : {
+         "slugs" : [
+            "quito-ecuador"
+         ]
+      },
+      "slugs" : []
+   },
+   "egypt" : {
+      "cairo" : {
+         "slugs" : [
+            "cairo",
+            "cairo-office"
+         ]
+      },
+      "slugs" : [
+         "egypt"
+      ]
+   },
+   "el-salvador" : {
+      "san-salvador" : {
+         "slugs" : [
+            "san-salvador-el-salvador"
+         ]
+      },
+      "slugs" : [
+         "el-salvador"
+      ]
+   },
+   "estonia" : {
+      "slugs" : [
+         "estonia",
+         "estonia-remote"
+      ],
+      "tallinn" : {
+         "slugs" : [
+            "tallinn-estonia",
+            "tallinn"
+         ]
+      }
+   },
+   "ethiopia" : {
+      "addis-ababa" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "fiji" : {
+      "slugs" : [],
+      "suva" : {
+         "slugs" : [
+            "suva-fiji"
+         ]
+      }
+   },
+   "finland" : {
+      "espoo" : {
+         "slugs" : [
+            "espoo"
+         ]
+      },
+      "helsinki" : {
+         "slugs" : [
+            "helsinki",
+            "helsinki-finland",
+            "finland-helsinki"
+         ]
+      },
+      "slugs" : [
+         "finland",
+         "remote-finland"
+      ],
+      "tampere" : {
+         "slugs" : [
+            "tampere"
+         ]
+      },
+      "uusimaa" : {
+         "slugs" : []
+      }
+   },
+   "france" : {
+      "auvergne-rhone-alpes" : {
+         "slugs" : [
+            "lyon",
+            "grenoble-auvergne-rhone-alpes",
+            "annecy"
+         ]
+      },
+      "bourgogne-franche-comte" : {
+         "slugs" : [
+            "dijon",
+            "besancon"
+         ]
+      },
+      "brittany" : {
+         "slugs" : [
+            "rennes",
+            "brest"
+         ]
+      },
+      "grand-est" : {
+         "slugs" : [
+            "strasbourg",
+            "metz"
+         ]
+      },
+      "hauts-de-france" : {
+         "slugs" : [
+            "bourbourg-hauts-de-france",
+            "lille"
+         ]
+      },
+      "ile-de-france" : {
+         "slugs" : [
+            "paris",
+            "saint-denis",
+            "paris-office",
+            "paris-hq",
+            "paris-remote",
+            "paris-offices",
+            "orly",
+            "hybrid-paris",
+            "paris-ile-de-france"
+         ]
+      },
+      "normandy" : {
+         "slugs" : [
+            "rouen",
+            "caen"
+         ]
+      },
+      "nouvelle-aquitaine" : {
+         "slugs" : [
+            "bordeaux-france",
+            "bordeaux",
+            "la-rochelle",
+            "biarritz"
+         ]
+      },
+      "occitanie" : {
+         "slugs" : [
+            "toulouse",
+            "toulouse-occitanie",
+            "montpellier"
+         ]
+      },
+      "orleans" : {
+         "slugs" : [
+            "orleans"
+         ]
+      },
+      "pays-de-la-loire" : {
+         "slugs" : [
+            "nantes",
+            "saint-nazaire",
+            "la-roche-sur-yon",
+            "le-mans"
+         ]
+      },
+      "provence-alpes-cote-dazur" : {
+         "slugs" : [
+            "aix-en-provence",
+            "marseille",
+            "nice",
+            "biot"
+         ]
+      },
+      "slugs" : [
+         "france",
+         "remote-france",
+         "france-remote",
+         "aubervilliers",
+         "anywhere-in-france",
+         "montr-al-fr"
+      ]
+   },
+   "france-valence" : {
+      "slugs" : [
+         "valence"
+      ]
+   },
+   "georgia-country" : {
+      "slugs" : [
+         "remote-georgia"
+      ],
+      "tbilisi" : {
+         "slugs" : []
+      }
+   },
+   "germany" : {
+      "baden-wurttemberg" : {
+         "slugs" : [
+            "metzingen-riederich",
+            "stuttgart",
+            "stuttgart-schockenriedstr",
+            "karlsruhe",
+            "aalen",
+            "hinterm-hauptbahnhof-karlsruhe",
+            "heidelberg",
+            "freiburg-im-breisgau",
+            "heilbronn",
+            "pforzheim",
+            "reutlingen",
+            "ulm",
+            "baden-baden"
+         ]
+      },
+      "bavaria" : {
+         "slugs" : [
+            "munich",
+            "nuremberg",
+            "m-nchen",
+            "munich-hq",
+            "munich-office",
+            "augsburg",
+            "w-rzburg",
+            "munich-by",
+            "munchen",
+            "wurzburg",
+            "passau",
+            "bayreuth",
+            "ingolstadt",
+            "bamberg",
+            "nurnberg",
+            "regensburg",
+            "landshut"
+         ]
+      },
+      "berlin" : {
+         "slugs" : [
+            "berlin",
+            "berlin-germany",
+            "berlin-berlin-germany",
+            "berlin-office",
+            "berlin-hq",
+            "germany-berlin",
+            "berlin-remote",
+            "berlin-hybrid",
+            "berlin-germany-hybrid",
+            "revaler-strasse-berlin",
+            "onsite-berlin"
+         ]
+      },
+      "hamburg" : {
+         "slugs" : [
+            "hamburg",
+            "hamburg-hybrid"
+         ]
+      },
+      "hesse" : {
+         "slugs" : [
+            "frankfurt",
+            "marburg",
+            "kassel",
+            "frankfurt-am-main"
+         ]
+      },
+      "lower-saxony" : {
+         "slugs" : [
+            "hannover"
+         ]
+      },
+      "munich" : {
+         "slugs" : []
+      },
+      "north-rhine-westphalia" : {
+         "slugs" : [
+            "cologne",
+            "dusseldorf",
+            "d-sseldorf",
+            "aachen",
+            "koln",
+            "bochum",
+            "cologne-office"
+         ]
+      },
+      "rhineland-palatinate" : {
+         "slugs" : [
+            "mainz",
+            "kaiserslautern",
+            "koblenz"
+         ]
+      },
+      "saxony" : {
+         "slugs" : [
+            "leipzig"
+         ]
+      },
+      "schleswig-holstein" : {
+         "slugs" : [
+            "elmshorn-schleswig-holstein",
+            "elmshorn-schleswig-holstein-hybrid"
+         ]
+      },
+      "slugs" : [
+         "germany",
+         "remote-germany",
+         "germany-remote",
+         "deutschland-remote",
+         "deutschland",
+         "k-ln",
+         "deutschlandweit",
+         "bundesweit"
+      ],
+      "thuringia" : {
+         "slugs" : [
+            "erfurt"
+         ]
+      }
+   },
+   "ghana" : {
+      "accra" : {
+         "slugs" : [
+            "accra-ghana"
+         ]
+      },
+      "slugs" : [
+         "ghana"
+      ]
+   },
+   "gibraltar" : {
+      "slugs" : [
+         "gibraltar",
+         "gibraltar-office"
+      ]
+   },
+   "greece" : {
+      "athens" : {
+         "slugs" : [
+            "athens-greece",
+            "athens",
+            "athina-greece"
+         ]
+      },
+      "attica" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "greece"
+      ]
+   },
+   "guatemala" : {
+      "guatemala-city" : {
+         "slugs" : [
+            "guatemala-city-guatemala",
+            "guatemala-city"
+         ]
+      },
+      "slugs" : [
+         "guatemala"
+      ]
+   },
+   "guyana" : {
+      "georgetown" : {
+         "slugs" : [
+            "georgetown-guyana"
+         ]
+      },
+      "slugs" : []
+   },
+   "haiti" : {
+      "port-au-prince" : {
+         "slugs" : [
+            "port-au-prince-haiti"
+         ]
+      },
+      "slugs" : []
+   },
+   "honduras" : {
+      "slugs" : [],
+      "tegucigalpa" : {
+         "slugs" : [
+            "tegucigalpa-honduras"
+         ]
+      }
+   },
+   "hong-kong" : {
+      "kwun-tong" : {
+         "slugs" : [
+            "kwun-tong-hong-kong"
+         ]
+      },
+      "slugs" : [
+         "hong-kong",
+         "hong-kong-hong-kong"
+      ]
+   },
+   "hungary" : {
+      "budapest" : {
+         "slugs" : [
+            "budapest"
+         ]
+      },
+      "slugs" : [
+         "hungary",
+         "remote-hungary"
+      ]
+   },
+   "iceland" : {
+      "reykjavik" : {
+         "slugs" : [
+            "reykjavik"
+         ]
+      },
+      "slugs" : []
+   },
+   "india" : {
+      "andhra-pradesh" : {
+         "slugs" : [
+            "visakhapatnam-andhra-pradesh",
+            "vijayawada-andhra-pradesh"
+         ]
+      },
+      "bihar" : {
+         "slugs" : [
+            "patna-bihar"
+         ]
+      },
+      "delhi" : {
+         "slugs" : [
+            "new-delhi",
+            "delhi",
+            "delhi-hq"
+         ]
+      },
+      "gujarat" : {
+         "slugs" : [
+            "ahmedabad-gujarat",
+            "surat-gujarat",
+            "ahmedabad",
+            "vadodara-gujarat",
+            "rajkot-gujarat"
+         ]
+      },
+      "haryana" : {
+         "slugs" : [
+            "gurugram",
+            "gurgaon",
+            "gurugram-haryana",
+            "gurgaon-haryana"
+         ]
+      },
+      "karnataka" : {
+         "slugs" : [
+            "bangalore",
+            "bengaluru",
+            "mysore",
+            "bangalore-karnataka",
+            "bangalore-hq",
+            "bengaluru-karnataka",
+            "bengaluru-office",
+            "bengaluru-hq",
+            "bangalore-office",
+            "bangalore-hybrid",
+            "spotdraft-hq-bengaluru",
+            "hybrid-bangalore",
+            "mangaluru-office"
+         ]
+      },
+      "kerala" : {
+         "slugs" : [
+            "kochi-kerala"
+         ]
+      },
+      "madhya-pradesh" : {
+         "slugs" : [
+            "indore-madhya-pradesh"
+         ]
+      },
+      "maharashtra" : {
+         "slugs" : [
+            "mumbai",
+            "pune",
+            "pune-maharashtra",
+            "mumbai-maharashtra",
+            "mumbai-mh",
+            "pune-office",
+            "nagpur-maharashtra"
+         ]
+      },
+      "odisha" : {
+         "slugs" : [
+            "bhubaneswar-odisha"
+         ]
+      },
+      "punjab" : {
+         "slugs" : [
+            "ludhiana-punjab"
+         ]
+      },
+      "rajasthan" : {
+         "slugs" : [
+            "jaipur-rajasthan",
+            "udaipur-rajasthan"
+         ]
+      },
+      "slugs" : [
+         "india",
+         "india-remote",
+         "remote-india",
+         "india-remote-first"
+      ],
+      "tamil-nadu" : {
+         "slugs" : [
+            "chennai",
+            "coimbatore",
+            "chennai-tamil-nadu"
+         ]
+      },
+      "telangana" : {
+         "slugs" : [
+            "hyderabad",
+            "hyderabad-telangana",
+            "warangal-telangana"
+         ]
+      },
+      "uttar-pradesh" : {
+         "slugs" : [
+            "noida-uttar-pradesh",
+            "noida",
+            "lucknow-uttar-pradesh",
+            "varanasi-uttar-pradesh",
+            "kanpur-uttar-pradesh"
+         ]
+      },
+      "uttarakhand" : {
+         "slugs" : [
+            "dehradun-uttarakhand"
+         ]
+      },
+      "west-bengal" : {
+         "slugs" : [
+            "kolkata-west-bengal"
+         ]
+      }
+   },
+   "indonesia" : {
+      "east-java" : {
+         "slugs" : [
+            "surabaya"
+         ]
+      },
+      "jakarta" : {
+         "slugs" : [
+            "jakarta"
+         ]
+      },
+      "slugs" : [
+         "indonesia",
+         "indonesia-remote"
+      ]
+   },
+   "iraq" : {
+      "baghdad" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "ireland" : {
+      "cork" : {
+         "slugs" : [
+            "cork-ireland",
+            "county-cork-ireland",
+            "cork"
+         ]
+      },
+      "leinster" : {
+         "slugs" : [
+            "dublin",
+            "dublin-ie"
+         ]
+      },
+      "sligo" : {
+         "slugs" : [
+            "sligo-ireland"
+         ]
+      },
+      "slugs" : [
+         "ireland",
+         "remote-ireland",
+         "ireland-remote",
+         "ireland-remote-first"
+      ],
+      "waterford" : {
+         "slugs" : [
+            "waterford-ireland"
+         ]
+      }
+   },
+   "israel" : {
+      "haifa" : {
+         "slugs" : []
+      },
+      "herzliya" : {
+         "slugs" : [
+            "herzliya",
+            "herzliya-israel"
+         ]
+      },
+      "kfar-saba" : {
+         "slugs" : [
+            "kfar-saba"
+         ]
+      },
+      "raanana" : {
+         "slugs" : [
+            "israel-raanana"
+         ]
+      },
+      "ramat-gan" : {
+         "slugs" : [
+            "ramat-gan-israel"
+         ]
+      },
+      "slugs" : [
+         "israel"
+      ],
+      "tel-aviv" : {
+         "slugs" : [
+            "tel-aviv",
+            "tlv",
+            "tel-aviv-hq"
+         ]
+      }
+   },
+   "italy" : {
+      "abruzzo" : {
+         "slugs" : []
+      },
+      "campania" : {
+         "slugs" : [
+            "naples"
+         ]
+      },
+      "emilia-romagna" : {
+         "slugs" : [
+            "bologna"
+         ]
+      },
+      "lombardy" : {
+         "slugs" : []
+      },
+      "milan" : {
+         "slugs" : [
+            "milan-italy",
+            "milan",
+            "italy-milan",
+            "milano-milan-italy",
+            "milano"
+         ]
+      },
+      "piedmont" : {
+         "slugs" : [
+            "turin"
+         ]
+      },
+      "rome" : {
+         "slugs" : [
+            "rome",
+            "roma-rome-italy",
+            "rome-italy"
+         ]
+      },
+      "slugs" : [
+         "italy",
+         "italy-remote"
+      ],
+      "trentino-south-tyrol" : {
+         "slugs" : []
+      },
+      "veneto" : {
+         "slugs" : [
+            "verona"
+         ]
+      }
+   },
+   "jamaica" : {
+      "kingston" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "jamaica"
+      ]
+   },
+   "japan" : {
+      "aichi" : {
+         "slugs" : [
+            "aichi",
+            "toyoyama-aichi"
+         ]
+      },
+      "fukuoka" : {
+         "slugs" : [
+            "fukuoka"
+         ]
+      },
+      "ibaraki" : {
+         "slugs" : []
+      },
+      "kanagawa" : {
+         "slugs" : [
+            "yokohama"
+         ]
+      },
+      "kawasaki" : {
+         "slugs" : [
+            "japan-kawasaki"
+         ]
+      },
+      "kyoto" : {
+         "slugs" : []
+      },
+      "osaka" : {
+         "slugs" : [
+            "osaka"
+         ]
+      },
+      "shizuoka" : {
+         "slugs" : [
+            "susono-shizuoka"
+         ]
+      },
+      "slugs" : [
+         "japan",
+         "remote-japan",
+         "japan-remote",
+         "dong-jing-du-japan"
+      ],
+      "tokyo" : {
+         "slugs" : [
+            "tokyo",
+            "tokyo-jpn",
+            "tokyo-hanzomon",
+            "jp-tokyo",
+            "tokyo-remote-hybrid",
+            "tokyo-jp",
+            "tokyo-office"
+         ]
+      }
+   },
+   "jordan" : {
+      "amman" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "kazakhstan" : {
+      "almaty" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "kazakhstan"
+      ]
+   },
+   "kenya" : {
+      "nairobi" : {
+         "slugs" : [
+            "nairobi-kenya",
+            "nairobi"
+         ]
+      },
+      "slugs" : [
+         "kenya"
+      ]
+   },
+   "kuwait" : {
+      "kuwait-city" : {
+         "slugs" : [
+            "kuwait-city-kuwait"
+         ]
+      },
+      "slugs" : [
+         "kuwait"
+      ]
+   },
+   "kyrgyzstan" : {
+      "slugs" : [
+         "kyrgyzstan"
+      ]
+   },
+   "latvia" : {
+      "riga" : {
+         "slugs" : [
+            "riga"
+         ]
+      },
+      "slugs" : [
+         "latvia"
+      ]
+   },
+   "lebanon" : {
+      "beirut" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "lithuania" : {
+      "kaunas" : {
+         "slugs" : [
+            "kaunas-office",
+            "kaunas"
+         ]
+      },
+      "slugs" : [
+         "lithuania",
+         "remote-lithuania"
+      ],
+      "vilnius" : {
+         "slugs" : [
+            "vilnius"
+         ]
+      }
+   },
+   "louisiana" : {
+      "lafayette" : {
+         "slugs" : [
+            "lafayette-louisiana"
+         ]
+      },
+      "slugs" : []
+   },
+   "luxembourg" : {
+      "luxembourg-city" : {
+         "slugs" : [
+            "luxembourg-city-luxembourg",
+            "luxembourg-luxembourg"
+         ]
+      },
+      "slugs" : [
+         "luxembourg"
+      ]
+   },
+   "madrid" : {
+      "slugs" : [
+         "madrid-office"
+      ]
+   },
+   "malawi" : {
+      "lilongwe" : {
+         "slugs" : [
+            "lilongwe-malawi"
+         ]
+      },
+      "slugs" : [
+         "malawi"
+      ]
+   },
+   "malaysia" : {
+      "johor" : {
+         "slugs" : [
+            "johor-bahru"
+         ]
+      },
+      "kuala-lumpur" : {
+         "slugs" : [
+            "kuala-lumpur",
+            "kl-eco-city"
+         ]
+      },
+      "penang" : {
+         "slugs" : []
+      },
+      "selangor" : {
+         "slugs" : [
+            "kota-damansara-selangor"
+         ]
+      },
+      "slugs" : [
+         "malaysia"
+      ]
+   },
+   "maldives" : {
+      "mal" : {
+         "slugs" : [
+            "mal-maldives"
+         ]
+      },
+      "male" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "malta" : {
+      "sliema" : {
+         "slugs" : [
+            "sliema-malta"
+         ]
+      },
+      "slugs" : [
+         "malta"
+      ]
+   },
+   "mexico" : {
+      "baja-california" : {
+         "slugs" : []
+      },
+      "guanajuato" : {
+         "slugs" : []
+      },
+      "jalisco" : {
+         "slugs" : []
+      },
+      "mexico-city" : {
+         "slugs" : []
+      },
+      "nuevo-leon" : {
+         "slugs" : []
+      },
+      "quintana-roo" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "mexico",
+         "remote-mexico",
+         "mexico-remote",
+         "m-xico",
+         "remote-mx"
+      ],
+      "sonora" : {
+         "slugs" : []
+      }
+   },
+   "moldova" : {
+      "chisinau" : {
+         "slugs" : [
+            "chisinau"
+         ]
+      },
+      "slugs" : [
+         "moldova"
+      ]
+   },
+   "mongolia" : {
+      "slugs" : [],
+      "ulaanbaatar" : {
+         "slugs" : []
+      }
+   },
+   "morocco" : {
+      "casablanca" : {
+         "slugs" : [
+            "casablanca",
+            "casablanca-morocco"
+         ]
+      },
+      "rabat" : {
+         "slugs" : [
+            "rabat"
+         ]
+      },
+      "slugs" : []
+   },
+   "mozambique" : {
+      "maputo" : {
+         "slugs" : [
+            "maputo-mozambique"
+         ]
+      },
+      "slugs" : []
+   },
+   "namibia" : {
+      "slugs" : [],
+      "windhoek" : {
+         "slugs" : [
+            "windhoek-namibia"
+         ]
+      }
+   },
+   "nepal" : {
+      "kathmandu" : {
+         "slugs" : [
+            "kathmandu-nepal"
+         ]
+      },
+      "slugs" : [
+         "niural-nepal"
+      ]
+   },
+   "netherlands" : {
+      "delft" : {
+         "slugs" : [
+            "delft"
+         ]
+      },
+      "flevoland" : {
+         "slugs" : []
+      },
+      "north-brabant" : {
+         "slugs" : []
+      },
+      "north-holland" : {
+         "slugs" : [
+            "amsterdam",
+            "amsterdam-office"
+         ]
+      },
+      "north-holland-alkmaar" : {
+         "slugs" : [
+            "alkmaar"
+         ]
+      },
+      "rotterdam" : {
+         "slugs" : [
+            "rotterdam"
+         ]
+      },
+      "slugs" : [
+         "netherlands",
+         "remote-netherlands",
+         "netherlands-remote"
+      ],
+      "south-holland" : {
+         "slugs" : [
+            "the-hague",
+            "the-hague-hybrid",
+            "leiden"
+         ]
+      },
+      "utrecht" : {
+         "slugs" : [
+            "utrecht",
+            "amersfoort",
+            "stationsplein-ed-utrecht"
+         ]
+      }
+   },
+   "new-zealand" : {
+      "auckland" : {
+         "slugs" : [
+            "auckland",
+            "auckland-nz"
+         ]
+      },
+      "christchurch" : {
+         "slugs" : [
+            "christchurch"
+         ]
+      },
+      "slugs" : [
+         "new-zealand"
+      ],
+      "wellington" : {
+         "slugs" : [
+            "wellington"
+         ]
+      }
+   },
+   "nicaragua" : {
+      "managua" : {
+         "slugs" : [
+            "managua-nicaragua"
+         ]
+      },
+      "slugs" : [
+         "remote-nicaragua"
+      ]
+   },
+   "nigeria" : {
+      "lagos" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "nigeria",
+         "remote-nigeria"
+      ]
+   },
+   "north-macedonia" : {
+      "slugs" : [
+         "north-macedonia"
+      ]
+   },
+   "norway" : {
+      "oslo" : {
+         "slugs" : [
+            "oslo"
+         ]
+      },
+      "slugs" : [
+         "norway"
+      ]
+   },
+   "oklahoma" : {
+      "slugs" : [
+         "oklahoma-city-ok"
+      ]
+   },
+   "oman" : {
+      "muscat" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "pakistan" : {
+      "islamabad" : {
+         "slugs" : [
+            "islamabad"
+         ]
+      },
+      "karachi" : {
+         "slugs" : [
+            "karachi-pakistan",
+            "karachi"
+         ]
+      },
+      "lahore" : {
+         "slugs" : [
+            "lahore"
+         ]
+      },
+      "slugs" : [
+         "pakistan",
+         "pakistan-remote"
+      ]
+   },
+   "panama" : {
+      "panama-city" : {
+         "slugs" : [
+            "panama-city-panama"
+         ]
+      },
+      "slugs" : [
+         "panama"
+      ]
+   },
+   "papua-new-guinea" : {
+      "port-moresby" : {
+         "slugs" : [
+            "port-moresby-papua-new-guinea"
+         ]
+      },
+      "slugs" : []
+   },
+   "paraguay" : {
+      "asuncion" : {
+         "slugs" : [
+            "asunci-n-paraguay",
+            "asuncion-paraguay"
+         ]
+      },
+      "slugs" : []
+   },
+   "peru" : {
+      "arequipa" : {
+         "slugs" : []
+      },
+      "lima" : {
+         "slugs" : [
+            "lima-peru",
+            "lima",
+            "lima-office"
+         ]
+      },
+      "slugs" : [
+         "peru"
+      ]
+   },
+   "philippines" : {
+      "cebu" : {
+         "slugs" : [
+            "cebu-philippines",
+            "cebu-city"
+         ]
+      },
+      "makati" : {
+         "slugs" : [
+            "makati-city-philippines"
+         ]
+      },
+      "manila" : {
+         "slugs" : [
+            "manila-philippines",
+            "manila"
+         ]
+      },
+      "metro-manila" : {
+         "slugs" : [
+            "manila-manila-philippines",
+            "makati",
+            "pasig-office-hybrid"
+         ]
+      },
+      "pampanga" : {
+         "slugs" : []
+      },
+      "quezon-city" : {
+         "slugs" : [
+            "quezon-city-philippines"
+         ]
+      },
+      "slugs" : [
+         "philippines",
+         "remote-philippines",
+         "philippines-remote",
+         "remote-in-philippines",
+         "manila-philippines-remote"
+      ],
+      "taguig" : {
+         "slugs" : [
+            "taguig-philippines",
+            "taguig-city",
+            "taguig-national-capital-region",
+            "taguig-taguig-philippines"
+         ]
+      }
+   },
+   "poland" : {
+      "lesser-poland" : {
+         "slugs" : [
+            "krakow"
+         ]
+      },
+      "lower-silesian" : {
+         "slugs" : [
+            "wroc-aw",
+            "wroclaw"
+         ]
+      },
+      "masovia" : {
+         "slugs" : [
+            "warsaw",
+            "warsaw-poland",
+            "poland-warsaw",
+            "warszawa-masovian-voivodeship-poland",
+            "warsaw-mazowieckie-poland",
+            "warsaw-masovian-voivodeship-poland",
+            "warszawa"
+         ]
+      },
+      "pomeranian" : {
+         "slugs" : [
+            "gda-sk",
+            "gdansk-pomeranian-voivodeship-poland",
+            "gdansk"
+         ]
+      },
+      "silesian" : {
+         "slugs" : [
+            "katowice-poland",
+            "gliwice",
+            "zabrze"
+         ]
+      },
+      "slugs" : [
+         "poland",
+         "remote-poland",
+         "poland-remote",
+         "opatovice-nad-labem"
+      ]
+   },
+   "portugal" : {
+      "lisbon" : {
+         "slugs" : [
+            "lisbon",
+            "lisboa"
+         ]
+      },
+      "porto" : {
+         "slugs" : [
+            "porto"
+         ]
+      },
+      "slugs" : [
+         "portugal",
+         "portugal-remote",
+         "remote-portugal"
+      ]
+   },
+   "qatar" : {
+      "doha" : {
+         "slugs" : [
+            "doha-qatar",
+            "doha"
+         ]
+      },
+      "slugs" : []
+   },
+   "romania" : {
+      "bucharest" : {
+         "slugs" : [
+            "bucharest"
+         ]
+      },
+      "cluj" : {
+         "slugs" : [
+            "cluj-napoca"
+         ]
+      },
+      "slugs" : [
+         "romania",
+         "remote-romania"
+      ]
+   },
+   "rwanda" : {
+      "kigali" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "rwanda"
+      ]
+   },
+   "saint-lucia" : {
+      "castries" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "saudi-arabia" : {
+      "king-abdullah-economic-city" : {
+         "slugs" : [
+            "king-abdullah-economic-city"
+         ]
+      },
+      "riyadh" : {
+         "slugs" : [
+            "riyadh-saudi-arabia",
+            "riyadh",
+            "riyadh-ksa"
+         ]
+      },
+      "slugs" : [
+         "saudi-arabia",
+         "saudi-arabia-remote"
+      ]
+   },
+   "senegal" : {
+      "dakar" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "serbia" : {
+      "belgrade" : {
+         "slugs" : [
+            "belgrade-serbia",
+            "belgrade"
+         ]
+      },
+      "novi-sad" : {
+         "slugs" : []
+      },
+      "slugs" : [
+         "serbia",
+         "remote-serbia"
+      ]
+   },
+   "singapore" : {
+      "slugs" : [
+         "singapore",
+         "singapore-singapore",
+         "remote-singapore",
+         "singapore-remote",
+         "singapore-guoco-midtown",
+         "singapore-office",
+         "singapore-hq",
+         "bulim-square",
+         "singapore-sgp",
+         "singapore-hybrid",
+         "singapore-city-singapore"
+      ]
+   },
+   "slovakia" : {
+      "bratislava" : {
+         "slugs" : [
+            "bratislava-slovakia",
+            "bratislava",
+            "slovakia-bratislava"
+         ]
+      },
+      "kosice" : {
+         "slugs" : [
+            "slovakia-kosice"
+         ]
+      },
+      "slugs" : [
+         "slovakia",
+         "remote-slovakia"
+      ]
+   },
+   "slovenia" : {
+      "ljubljana" : {
+         "slugs" : [
+            "ljubljana"
+         ]
+      },
+      "slugs" : [
+         "slovenia"
+      ]
+   },
+   "somalia" : {
+      "mogadishu" : {
+         "slugs" : [
+            "mogadishu-somalia"
+         ]
+      },
+      "slugs" : []
+   },
+   "south-africa" : {
+      "cape-town" : {
+         "slugs" : [
+            "cape-town",
+            "cape-town-south-africa"
+         ]
+      },
+      "gauteng" : {
+         "slugs" : []
+      },
+      "johannesburg" : {
+         "slugs" : [
+            "johannesburg-south-africa",
+            "johannesburg"
+         ]
+      },
+      "slugs" : [
+         "south-africa",
+         "remote-south-africa"
+      ]
+   },
+   "south-carolina" : {
+      "slugs" : [
+         "greenville-south-carolina"
+      ]
+   },
+   "south-korea" : {
+      "cheonan" : {
+         "slugs" : [
+            "cheonan-south-korea"
+         ]
+      },
+      "hwaseong" : {
+         "slugs" : [
+            "south-korea-hwaseong"
+         ]
+      },
+      "seongnam" : {
+         "slugs" : []
+      },
+      "seoul" : {
+         "slugs" : [
+            "seoul",
+            "seoul-korea",
+            "gangnam-district-seoul",
+            "kr-seoul"
+         ]
+      },
+      "slugs" : [
+         "south-korea",
+         "korea",
+         "korea-remote",
+         "remote-south-korea"
+      ]
+   },
+   "spain" : {
+      "andalusia" : {
+         "slugs" : [
+            "m-laga",
+            "malaga",
+            "cordoba"
+         ]
+      },
+      "aragon" : {
+         "slugs" : [
+            "saragossa"
+         ]
+      },
+      "catalonia" : {
+         "slugs" : [
+            "barcelona",
+            "barcelona-office"
+         ]
+      },
+      "extremadura" : {
+         "slugs" : []
+      },
+      "madrid" : {
+         "slugs" : [
+            "madrid"
+         ]
+      },
+      "slugs" : [
+         "spain",
+         "remote-spain",
+         "spain-remote"
+      ],
+      "valencia" : {
+         "slugs" : [
+            "valencia"
+         ]
+      }
+   },
+   "sri-lanka" : {
+      "colombo" : {
+         "slugs" : [
+            "colombo-sri-lanka",
+            "colombo"
+         ]
+      },
+      "slugs" : [
+         "sri-lanka"
+      ]
+   },
+   "sudan" : {
+      "khartoum" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "suriname" : {
+      "paramaribo" : {
+         "slugs" : [
+            "paramaribo-suriname"
+         ]
+      },
+      "slugs" : []
+   },
+   "sweden" : {
+      "malmo" : {
+         "slugs" : [
+            "malm"
+         ]
+      },
+      "norrbotten" : {
+         "slugs" : []
+      },
+      "skane" : {
+         "slugs" : [
+            "malmo"
+         ]
+      },
+      "slugs" : [
+         "sweden",
+         "remote-sweden",
+         "sweden-remote"
+      ],
+      "stockholm" : {
+         "slugs" : [
+            "stockholm",
+            "stockholm-hq"
+         ]
+      },
+      "vastra-gotaland" : {
+         "slugs" : [
+            "gothenburg"
+         ]
+      }
+   },
+   "switzerland" : {
+      "basel" : {
+         "slugs" : [
+            "basel-switzerland"
+         ]
+      },
+      "bern" : {
+         "slugs" : [
+            "bern"
+         ]
+      },
+      "geneva" : {
+         "slugs" : [
+            "geneva"
+         ]
+      },
+      "lausanne" : {
+         "slugs" : [
+            "lausanne"
+         ]
+      },
+      "slugs" : [
+         "switzerland",
+         "remote-switzerland"
+      ],
+      "st-gallen" : {
+         "slugs" : [
+            "st-gallen"
+         ]
+      },
+      "ticino" : {
+         "slugs" : [
+            "lugano"
+         ]
+      },
+      "vaud" : {
+         "slugs" : []
+      },
+      "zug" : {
+         "slugs" : []
+      },
+      "zurich" : {
+         "slugs" : [
+            "zurich",
+            "furttal",
+            "winterthur",
+            "zurich-hq"
+         ]
+      }
+   },
+   "syria" : {
+      "damascus" : {
+         "slugs" : [
+            "damascus-syria"
+         ]
+      },
+      "slugs" : []
+   },
+   "taiwan" : {
+      "hsinchu" : {
+         "slugs" : [
+            "taiwan-hsinchu"
+         ]
+      },
+      "slugs" : [
+         "taiwan",
+         "taiwan-remote",
+         "office-based-taipei-taiwan"
+      ],
+      "taichung" : {
+         "slugs" : [
+            "taiwan-taichung",
+            "taichung"
+         ]
+      },
+      "taipei" : {
+         "slugs" : [
+            "taipei-taiwan",
+            "taipei",
+            "taipei-city-taiwan"
+         ]
+      },
+      "taoyuan" : {
+         "slugs" : [
+            "taoyuan-taiwan"
+         ]
+      }
+   },
+   "tanzania" : {
+      "dar-es-salaam" : {
+         "slugs" : [
+            "dar-es-salaam-tanzania"
+         ]
+      },
+      "slugs" : []
+   },
+   "thailand" : {
+      "bangkok" : {
+         "slugs" : [
+            "bangkok",
+            "bangkok-based"
+         ]
+      },
+      "chon-buri" : {
+         "slugs" : [
+            "chon-buri"
+         ]
+      },
+      "slugs" : [
+         "thailand"
+      ]
+   },
+   "trinidad-and-tobago" : {
+      "port-of-spain" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "tunisia" : {
+      "slugs" : [],
+      "tunis" : {
+         "slugs" : [
+            "tunis-tunisia",
+            "tunis"
+         ]
+      }
+   },
+   "turkey" : {
+      "istanbul" : {
+         "slugs" : [
+            "istanbul",
+            "istanbul-t-rkiye",
+            "i-stanbul",
+            "istanbul-maslak",
+            "sariyer-istanbul"
+         ]
+      },
+      "izmir" : {
+         "slugs" : [
+            "izmir-turkey"
+         ]
+      },
+      "slugs" : [
+         "turkey",
+         "t-rkiye",
+         "t-rkiye-remote",
+         "turkiye",
+         "turkiye-remote"
+      ]
+   },
+   "uganda" : {
+      "kampala" : {
+         "slugs" : [
+            "kampala-uganda"
+         ]
+      },
+      "slugs" : [
+         "uganda"
+      ]
+   },
+   "ukraine" : {
+      "kyiv" : {
+         "slugs" : [
+            "kyiv",
+            "kyiv-ukraine"
+         ]
+      },
+      "lviv" : {
+         "slugs" : [
+            "lviv"
+         ]
+      },
+      "slugs" : [
+         "ukraine",
+         "ukraine-remote",
+         "remote-ukraine"
+      ],
+      "zakarpattia" : {
+         "slugs" : [
+            "zakarpattia"
+         ]
+      }
+   },
+   "united-arab-emirates" : {
+      "abu-dhabi" : {
+         "slugs" : [
+            "abu-dhabi",
+            "abu-dhabi-uae",
+            "uae-abu-dhabi"
+         ]
+      },
+      "dubai" : {
+         "slugs" : [
+            "dubai",
+            "dubai-uae",
+            "dubai-office"
+         ]
+      },
+      "slugs" : [
+         "united-arab-emirates",
+         "uae"
+      ]
+   },
+   "united-kingdom" : {
+      "england" : {
+         "slugs" : [
+            "london",
+            "london-england",
+            "manchester",
+            "london-office",
+            "london-hybrid",
+            "bristol",
+            "london-greater-london",
+            "nottingham",
+            "leeds",
+            "northamptonshire",
+            "hertfordshire",
+            "cambridge",
+            "gloucestershire",
+            "hybrid-london",
+            "derbyshire",
+            "lancashire",
+            "london-commercial",
+            "nottinghamshire",
+            "dorset",
+            "milton-keynes",
+            "sheffield",
+            "newcastle",
+            "liverpool",
+            "wiltshire",
+            "wolverhampton",
+            "oxford",
+            "brighton",
+            "derby",
+            "swindon",
+            "shropshire",
+            "cambridgeshire",
+            "doncaster",
+            "peterborough",
+            "leicestershire",
+            "bolton",
+            "southampton",
+            "coventry",
+            "leicester",
+            "walsall",
+            "buckinghamshire",
+            "oxfordshire",
+            "oldham",
+            "middlesbrough",
+            "manchester-greater-manchester",
+            "winnersh",
+            "enfield",
+            "hackney",
+            "norwich",
+            "reading",
+            "havering",
+            "barnsley",
+            "staffordshire",
+            "preston",
+            "hull",
+            "blackpool",
+            "trafford",
+            "bedfordshire",
+            "remote-london",
+            "moorgate-london",
+            "portsmouth",
+            "bradford",
+            "dudley",
+            "liverpool-merseyside",
+            "berkshire",
+            "england",
+            "slough",
+            "northampton",
+            "london-shoreditch",
+            "croydon",
+            "worcestershire",
+            "greater-london",
+            "nottingham-nottinghamshire",
+            "warrington",
+            "herefordshire",
+            "romford",
+            "rochdale",
+            "haringey",
+            "gloucester",
+            "gloucester-gloucestershire",
+            "bromley",
+            "islington",
+            "wokingham",
+            "newham",
+            "gateshead",
+            "derby-derbyshire",
+            "birmingham",
+            "london-mayfair",
+            "stoke-on-trent",
+            "halton",
+            "wigan",
+            "right-formula-london",
+            "chesterfield",
+            "harrow",
+            "knowsley",
+            "luton",
+            "barnet",
+            "sutton",
+            "harrogate",
+            "exeter",
+            "kettering",
+            "iris-software-group-manchester",
+            "guildford",
+            "bristol-office",
+            "plymouth",
+            "wakefield",
+            "grimsby",
+            "rotherham",
+            "solihull",
+            "southwark",
+            "oxford-oxfordshire",
+            "leytonstone",
+            "worksop",
+            "bournemouth",
+            "chatham",
+            "watford",
+            "worcester"
+         ]
+      },
+      "north-yorkshire" : {
+         "slugs" : []
+      },
+      "northern-ireland" : {
+         "slugs" : [
+            "belfast"
+         ]
+      },
+      "scotland" : {
+         "slugs" : [
+            "edinburgh",
+            "glasgow",
+            "scotland"
+         ]
+      },
+      "slugs" : [
+         "united-kingdom",
+         "uk",
+         "remote-uk",
+         "united-kingdom-remote",
+         "remote-united-kingdom",
+         "uk-remote",
+         "zilch-uk",
+         "united-kingdom-hybrid",
+         "any-city-uk"
+      ],
+      "wales" : {
+         "slugs" : [
+            "wrexham",
+            "powys",
+            "swansea",
+            "rhondda-cynon-taf"
+         ]
+      }
+   },
+   "united-states" : {
+      "alabama" : {
+         "slugs" : [
+            "huntsville-al",
+            "birmingham-al",
+            "mobile-al",
+            "montgomery-al",
+            "alabama",
+            "bessemer-al",
+            "huntsville-alabama",
+            "dothan-al",
+            "montgomery-alabama",
+            "tuscaloosa-al",
+            "cullman-al",
+            "mobile-alabama",
+            "birmingham-alabama",
+            "ozark-al",
+            "hoover-al",
+            "hoover-alabama",
+            "vestavia-hills-alabama",
+            "decatur-alabama",
+            "prattville-alabama",
+            "dothan-alabama"
+         ]
+      },
+      "alaska" : {
+         "slugs" : [
+            "anchorage-ak",
+            "alaska",
+            "wasilla-alaska",
+            "homer-alaska",
+            "utqiagvik-alaska",
+            "juneau-alaska",
+            "palmer-alaska",
+            "ketchikan-alaska",
+            "unalaska-alaska",
+            "fairbanks-ak"
+         ]
+      },
+      "arizona" : {
+         "slugs" : [
+            "phoenix-az",
+            "tucson-az",
+            "phoenix-arizona",
+            "tempe-az",
+            "arizona",
+            "scottsdale-az",
+            "chandler-az",
+            "mesa-az",
+            "queen-creek-arizona",
+            "gilbert-az",
+            "tolleson-az",
+            "chandler-arizona",
+            "mesa",
+            "phoenix",
+            "mesa-arizona",
+            "gilbert-arizona",
+            "casa-grande-az",
+            "az-mesa-hq",
+            "glendale-az",
+            "peoria-az",
+            "tucson-arizona",
+            "tempe-arizona",
+            "az-phoenix-office",
+            "scottsdale-arizona",
+            "sierra-vista-az",
+            "fort-huachuca-az",
+            "glendale-arizona",
+            "flagstaff-az",
+            "peoria-arizona",
+            "phoenix-az-cactus-tatum",
+            "peoria-az-thunderbird",
+            "goodyear-arizona",
+            "prescott-az",
+            "mesa-az-baseline",
+            "scottsdale-az-northsight-raintree",
+            "splendido-tucson-az",
+            "surprise-arizona",
+            "avondale-arizona",
+            "scottsdale",
+            "higley-mesa-az"
+         ]
+      },
+      "arkansas" : {
+         "slugs" : [
+            "little-rock-ar",
+            "fayetteville-ar",
+            "lowell-ar",
+            "west-memphis-ar",
+            "little-rock-arkansas",
+            "bentonville-ar",
+            "jonesboro-ar",
+            "fort-smith-ar",
+            "arkansas",
+            "rogers-ar",
+            "rogers-arkansas",
+            "springdale-arkansas",
+            "clarksville-ar",
+            "hot-springs-arkansas",
+            "sherwood-arkansas",
+            "fayetteville-arkansas",
+            "north-little-rock-arkansas"
+         ]
+      },
+      "california" : {
+         "slugs" : [
+            "san-francisco",
+            "san-francisco-ca",
+            "san-francisco-california",
+            "san-francisco-office",
+            "san-francisco-hq",
+            "los-angeles",
+            "los-angeles-ca",
+            "san-diego-ca",
+            "hawthorne-ca",
+            "palo-alto",
+            "palo-alto-ca",
+            "mountain-view-ca",
+            "san-jose",
+            "san-jose-ca",
+            "el-segundo-ca",
+            "long-beach-ca",
+            "irvine-ca",
+            "sunnyvale",
+            "sunnyvale-ca",
+            "santa-clara-ca",
+            "foster-city-ca",
+            "redwood-city-ca",
+            "menlo-park-ca",
+            "redlands-ca",
+            "california",
+            "san-mateo-ca",
+            "san-mateo",
+            "palo-alto-california",
+            "irvine-california",
+            "sacramento-ca",
+            "berkeley-ca",
+            "san-carlos-ca",
+            "torrance-ca",
+            "santa-clara-california",
+            "los-angeles-california",
+            "san-diego-california",
+            "beverly-hills-california",
+            "oakland-ca",
+            "fremont-ca",
+            "newark-ca",
+            "beverly-hills-ca",
+            "mountain-view-california-hq",
+            "alameda-ca",
+            "redwood-city",
+            "south-san-francisco",
+            "south-san-francisco-ca",
+            "san-jose-california",
+            "mountain-view",
+            "long-beach-california",
+            "garden-grove-ca",
+            "santa-clara",
+            "sf",
+            "santa-monica-ca",
+            "mountain-view-california",
+            "el-segundo-california",
+            "emeryville-ca",
+            "san-leandro-ca",
+            "pasadena-ca",
+            "burlingame-california",
+            "san-diego",
+            "san-francisco-ca-hybrid",
+            "milpitas-california",
+            "san-carlos",
+            "hybrid-san-francisco-california",
+            "scotts-valley",
+            "milpitas-ca",
+            "sacramento-california",
+            "emeryville-california",
+            "fremont-california",
+            "santa-rosa-ca",
+            "el-segundo",
+            "hybrid-san-francisco",
+            "walnut-creek-ca",
+            "los-angeles-california-hybrid",
+            "hayward-ca",
+            "oakland-california",
+            "tustin-ca",
+            "ventura-ca",
+            "roseville-ca",
+            "california-remote",
+            "riverside-ca",
+            "los-altos-ca",
+            "huntington-beach-ca",
+            "alameda",
+            "costa-mesa-ca",
+            "fresno-ca",
+            "palo-alto-office",
+            "remote-california",
+            "carlsbad-ca",
+            "alameda-california",
+            "sf-office",
+            "saratoga-ca",
+            "rocklin-ca",
+            "fremont-office",
+            "orange-county-ca",
+            "sunnyvale-california",
+            "concord-ca",
+            "milpitas",
+            "newport-beach-ca",
+            "tracy-ca",
+            "santa-cruz-california",
+            "malibu-ca",
+            "berkeley",
+            "stockton-ca",
+            "pleasanton-ca",
+            "san-bernardino-ca",
+            "cupertino-ca",
+            "hq-san-francisco-ca",
+            "bakersfield-ca",
+            "palo-alto-hq",
+            "glendale-ca",
+            "carson-ca",
+            "culver-city-ca",
+            "santa-barbara-ca",
+            "folsom-ca",
+            "corona-ca",
+            "chatsworth-ca",
+            "modesto-ca",
+            "burbank-ca",
+            "vandenberg-ca",
+            "los-angeles-office",
+            "fremont",
+            "san-ramon-ca",
+            "san-leandro-california",
+            "oxnard",
+            "woodland-hills-ca",
+            "orange-ca",
+            "riverside-california",
+            "san-francisco-hybrid",
+            "san-mateo-california",
+            "sunnyvale-california-hq",
+            "cactus-spine-ca",
+            "pasadena",
+            "berkeley-california",
+            "hybrid-fremont-ca",
+            "irvine",
+            "san-rafael-ca",
+            "marina-del-rey-ca",
+            "thousand-oaks-ca",
+            "emeryville-hq",
+            "orange-county",
+            "temecula-ca",
+            "mission-viejo-ca",
+            "foster-city",
+            "napa-california",
+            "chico-ca",
+            "long-beach",
+            "burlingame-ca",
+            "santa-ana-ca",
+            "san-diego-hq",
+            "san-bruno-california",
+            "hq-san-francisco",
+            "el-cajon-ca",
+            "santa-rosa-california",
+            "escondido-ca",
+            "san-luis-obispo-california",
+            "canoga-park-ca",
+            "san-francisco-ca-remote",
+            "anaheim-ca",
+            "ontario-california",
+            "san-francisco-preferred",
+            "rancho-cucamonga-ca",
+            "daly-city-ca",
+            "santa-cruz-ca",
+            "redding-ca",
+            "visalia-ca",
+            "san-carlos-california",
+            "sacramento",
+            "chula-vista-california",
+            "alameda-hq",
+            "menlo-park",
+            "san-francisco-onsite",
+            "menlo-park-california",
+            "west-hollywood-ca",
+            "port-hueneme-ca",
+            "victorville-ca",
+            "la-jolla",
+            "encino-ca",
+            "rio-linda-ca",
+            "brentwood-ca",
+            "hq-sunnyvale-office",
+            "paso-robles-ca",
+            "san-carlos-hybrid",
+            "brea-ca",
+            "campbell-ca",
+            "fairfield-ca",
+            "dublin-ca",
+            "los-angeles-hq",
+            "san-francisco-owens",
+            "west-covina-ca",
+            "san-francisco-remote",
+            "strava-sf",
+            "merced-ca",
+            "redwood-city-california",
+            "arcadia-ca",
+            "santa-maria-ca",
+            "anaheim-california",
+            "los-gatos-ca",
+            "alhambra-ca",
+            "calabasas-ca",
+            "san-mateo-hybrid",
+            "hollywood-ca",
+            "monterey-ca",
+            "mira-loma-ca",
+            "downey-ca",
+            "salinas-ca",
+            "montebello-ca",
+            "temecula-ca-temecula-pkwy",
+            "hq-newark-ca",
+            "westlake-village-ca",
+            "valencia-ca",
+            "oceanside-ca",
+            "palm-desert-ca",
+            "roseville-california",
+            "northridge-ca",
+            "montclair-ca",
+            "ladera-ranch-ca-antonio-pkwy-windmill-ave",
+            "union-city-ca",
+            "hybrid-san-francisco-ca",
+            "richmond-california",
+            "la-jolla-ca",
+            "san-luis-obispo-ca",
+            "perris-ca",
+            "hollywood-cole-ave-santamonica-blvd",
+            "california-pleasanton",
+            "san-francisco-hq-office",
+            "binti-hq-san-francisco-ca",
+            "palisades-ca",
+            "palmdale-ca",
+            "santa-ana-california",
+            "san-luis-obispo",
+            "beverly-hills-land-beverly-hills-ca-hq-l",
+            "oakland",
+            "santa-clarita-california",
+            "san-mateo-hq",
+            "pismo-beach-ca",
+            "brea-california",
+            "mariner-ave-torrance",
+            "laguna-niguel-ca",
+            "san-leandro-hq",
+            "whittier-ca-whittier-blvd-sorenson-ave",
+            "san-rafael-california",
+            "venice-ca",
+            "el-centro-ca",
+            "chula-vista-ca",
+            "encinitas-ca",
+            "lakewood-ca",
+            "manhattan-beach-ca",
+            "santa-clara-office",
+            "claremont-ca",
+            "cerritos-ca",
+            "national-city-ca",
+            "berkeley-office",
+            "fresno-california",
+            "south-san-francisco-california",
+            "moreno-valley-ca",
+            "carlsbad-california",
+            "chatsworth-office",
+            "van-nuys-ca",
+            "orange-county-california",
+            "petaluma-california",
+            "remote-san-francisco",
+            "dublin-ca-hq",
+            "bakersfield-california",
+            "antioch-ca",
+            "temecula-california",
+            "walnut-creek-california",
+            "san-marcos-ca",
+            "thousand-oaks-california",
+            "redondo-beach-ca",
+            "milpitas-ca-hq",
+            "hybrid-remote-redwood-city-ca",
+            "century-city-ca",
+            "southern-california",
+            "mill-valley-ca",
+            "los-altos",
+            "costa-mesa-california",
+            "elk-grove-ca",
+            "oakland-ca-office",
+            "novato-california",
+            "santa-barbara",
+            "fullerton-ca",
+            "torrance-california",
+            "stockton",
+            "whittier-ca",
+            "ca-remote",
+            "redwood-city-ca-hybrid",
+            "san-jose-office-zanker",
+            "studio-city-ca",
+            "sonoma-california",
+            "escondido-california",
+            "salinas-california",
+            "foster-city-california",
+            "rancho-mirage-ca",
+            "cupertino",
+            "livermore-ca",
+            "encinitas-california",
+            "oxnard-california",
+            "san-francisco-dogpatch",
+            "antioch-california",
+            "camarillo-ca",
+            "venice-beach-ca",
+            "goleta-ca",
+            "santa-monica-ca-remote",
+            "davis-ca",
+            "capitola-ca",
+            "sausalito",
+            "santa-fe-springs-ca",
+            "san-fernando",
+            "santa-monica-california",
+            "santa-fe-springs-california"
+         ]
+      },
+      "colorado" : {
+         "slugs" : [
+            "denver",
+            "denver-co",
+            "westminster-co",
+            "colorado-springs-co",
+            "denver-colorado",
+            "berthoud-colorado",
+            "boulder-co",
+            "colorado",
+            "littleton-co",
+            "fort-collins-co",
+            "pueblo-co",
+            "aurora-co",
+            "hybrid-denver",
+            "broomfield-co",
+            "denver-co-office",
+            "grand-junction-co",
+            "golden-co",
+            "centennial-co",
+            "lakewood-co",
+            "colorado-springs-colorado",
+            "wheat-ridge-co",
+            "boulder-colorado",
+            "lone-tree-co",
+            "loveland-co",
+            "fort-collins-colorado",
+            "arvada-co",
+            "castle-rock-co",
+            "thornton-co",
+            "colorado-springs",
+            "longmont-co",
+            "englewood-co",
+            "s-vaughn-way-suite-aurora-co",
+            "aurora-colorado",
+            "pueblo-colorado",
+            "englewood-colorado",
+            "thornton-colorado",
+            "longmont-colorado",
+            "castle-rock-colorado",
+            "highlands-ranch-co",
+            "greeley-co",
+            "arvada-colorado",
+            "westminster-colorado",
+            "co-longmont-integrated-cable-systems",
+            "fort-lupton-co",
+            "broomfield-hq",
+            "aurora",
+            "canon-city-co"
+         ]
+      },
+      "connecticut" : {
+         "slugs" : [
+            "connecticut",
+            "stamford-ct",
+            "greenwich-ct",
+            "hartford-ct",
+            "westport-ct",
+            "stamford-connecticut",
+            "danbury-ct",
+            "manchester-ct",
+            "hartford-connecticut",
+            "norwalk-ct",
+            "norwalk-connecticut",
+            "glastonbury-ct",
+            "middletown-ct",
+            "west-hartford-ct",
+            "milford-ct",
+            "meriden-connecticut",
+            "new-haven-ct",
+            "new-haven-connecticut",
+            "new-britain-connecticut",
+            "bridgeport-ct",
+            "darien-ct",
+            "milford-connecticut",
+            "farmington-ct"
+         ]
+      },
+      "delaware" : {
+         "slugs" : [
+            "wilmington-de",
+            "dover-de",
+            "delaware",
+            "newark-de",
+            "new-castle-de",
+            "middletown-de",
+            "millsboro-de",
+            "milford-de",
+            "dover-delaware",
+            "middletown-delaware",
+            "elsmere-delaware",
+            "georgetown-delaware",
+            "seaford-de",
+            "wilmington-delaware"
+         ]
+      },
+      "district-of-columbia" : {
+         "slugs" : [
+            "washington-dc",
+            "washington-d-c",
+            "washington",
+            "washington-district-of-columbia",
+            "district-of-columbia",
+            "hybrid-dc",
+            "district-of-columbia-dc",
+            "washington-dc-onsite",
+            "hybrid-washington-d-c",
+            "washington-dc-remote"
+         ]
+      },
+      "florida" : {
+         "slugs" : [
+            "miami-fl",
+            "tampa-fl",
+            "orlando-fl",
+            "jacksonville-fl",
+            "miami",
+            "cape-canaveral-fl",
+            "florida",
+            "miami-florida",
+            "orlando-florida",
+            "boca-raton-fl",
+            "sarasota-fl",
+            "melbourne-fl",
+            "west-palm-beach-fl",
+            "pensacola-fl",
+            "panama-city-beach-fl",
+            "fort-lauderdale-fl",
+            "st-petersburg-florida",
+            "st-petersburg-fl",
+            "fort-myers-fl",
+            "tampa-florida",
+            "florida-remote",
+            "naples-fl",
+            "tallahassee-fl",
+            "hollywood-fl",
+            "jacksonville-florida",
+            "haines-city-fl",
+            "gainesville-fl",
+            "fort-lauderdale-florida",
+            "pembroke-pines-fl",
+            "lakeland-fl",
+            "tampa-fl-ehrlich",
+            "ellenton-florida-e-verify",
+            "palm-beach-gardens-fl",
+            "homestead-fl",
+            "stuart-fl",
+            "clearwater-fl",
+            "orlando-fl-hiawassee-clarcona",
+            "coral-springs-fl",
+            "wesley-chapel-fl",
+            "boca-raton-fl-fl",
+            "tampa-fl-midtown",
+            "brandon-fl",
+            "clearwater-florida",
+            "jupiter-fl",
+            "hialeah-florida",
+            "orlando",
+            "cape-canaveral-florida",
+            "daytona-beach-fl",
+            "boca-raton",
+            "doral-fl",
+            "bradenton-fl",
+            "palm-bay-florida",
+            "remote-florida",
+            "hollywood-florida",
+            "altamonte-springs-fl",
+            "w-sunrise-blvd-sunrise-fl",
+            "wellington-fl",
+            "vero-beach-florida",
+            "west-palm-beach-florida",
+            "ocala-fl",
+            "orange-park-fl",
+            "tampa",
+            "miami-fl-wynwood",
+            "miami-beach-fl",
+            "colonial-orlando",
+            "boynton-beach-fl",
+            "estero-fl",
+            "palm-beach-outlets",
+            "groveland-fl",
+            "sunrise-fl",
+            "boynton-beach",
+            "palm-beach-island",
+            "ellenton-fl",
+            "sanford-fl",
+            "jensen-beach-fl",
+            "dania-beach-florida",
+            "hialeah-fl",
+            "jetset-pilates-hq-miami-fl"
+         ]
+      },
+      "georgia" : {
+         "slugs" : [
+            "atlanta",
+            "atlanta-ga",
+            "atlanta-georgia",
+            "georgia",
+            "alpharetta-ga",
+            "marietta-ga",
+            "savannah-ga",
+            "roswell-ga",
+            "augusta-ga",
+            "duluth-georgia",
+            "macon-ga",
+            "gainesville-ga",
+            "columbus-ga",
+            "winder-ga",
+            "lawrenceville-ga",
+            "fairburn-ga",
+            "conyers-ga",
+            "kennesaw-ga",
+            "buford-ga",
+            "covington-ga",
+            "douglasville-ga",
+            "athens-ga",
+            "duluth-ga",
+            "cumming-ga",
+            "atlanta-ga-preferred-remote",
+            "atlanta-ga-hybrid",
+            "pooler-ga",
+            "covington-georgia",
+            "columbus-georgia",
+            "peachtree-corners-ga",
+            "sandy-springs-georgia",
+            "morrow-ga",
+            "augusta-georgia",
+            "rome-ga",
+            "savannah-georgia",
+            "albany-georgia",
+            "suwanee-ga",
+            "atlanta-hq",
+            "atlanta-corporate-office",
+            "sandy-springs-ga",
+            "warner-robins-georgia",
+            "mableton-georgia",
+            "snellville-ga",
+            "smyrna-ga",
+            "townpark-drive-suite-kennesaw-georgia",
+            "mcdonough-ga",
+            "dalton-ga",
+            "peachtree-city-ga",
+            "valdosta-ga"
+         ]
+      },
+      "hawaii" : {
+         "slugs" : [
+            "honolulu-hi",
+            "hilo-hi",
+            "hawaii",
+            "honolulu-hawaii",
+            "aiea-hi",
+            "hilo-hawaii",
+            "wailuku-hi",
+            "kahului-hi",
+            "kapolei-hi",
+            "waipahu-hi",
+            "kahului-hawaii",
+            "makakilo-hawaii",
+            "ewa-gentry-hawaii",
+            "east-honolulu-hawaii",
+            "kailua-hawaii",
+            "kapolei-hawaii"
+         ]
+      },
+      "idaho" : {
+         "slugs" : [
+            "boise-id",
+            "idaho-falls-id",
+            "moscow-id",
+            "boise-idaho",
+            "idaho",
+            "twin-falls-id",
+            "meridian-idaho",
+            "pocatello-idaho",
+            "moscow-idaho",
+            "eagle-idaho",
+            "caldwell-idaho",
+            "twin-falls-idaho",
+            "boise"
+         ]
+      },
+      "illinois" : {
+         "slugs" : [
+            "chicago",
+            "chicago-il",
+            "chicago-illinois",
+            "manteno-illinois",
+            "illinois",
+            "springfield-il",
+            "peoria-il",
+            "lombard-il",
+            "aurora-il",
+            "schaumburg-il",
+            "hoffman-estates-il",
+            "university-park-il",
+            "lisle-il",
+            "naperville-il",
+            "barrington-il",
+            "north-chicago-il",
+            "romeoville-il",
+            "northlake-il",
+            "waukegan-il",
+            "champaign-il",
+            "oak-brook-il",
+            "rockford-il",
+            "chicago-il-hybrid-workplace",
+            "carbondale-il",
+            "effingham-il",
+            "machesney-park-il",
+            "joliet-il",
+            "bourbonnais-il",
+            "highland-park-il",
+            "mt-vernon-il",
+            "fairview-heights-il",
+            "chicago-office",
+            "pekin-il",
+            "plainfield-il",
+            "technology-way-libertyville-illinois",
+            "evanston-illinois",
+            "belleville-il",
+            "orland-park-il",
+            "elmhurst-il",
+            "skokie-il",
+            "peoria-illinois",
+            "vernon-hills-il",
+            "bloomington-il",
+            "elgin-illinois",
+            "bolingbrook-il",
+            "gurnee-il",
+            "galesburg-il",
+            "aurora-illinois",
+            "chicago-il-hybrid",
+            "joliet-illinois",
+            "northbrook-il",
+            "naperville-illinois",
+            "normal-il",
+            "illinois-chicago",
+            "lincoln-il",
+            "park-ridge-il",
+            "decatur-il",
+            "st-charles-illinois",
+            "new-lenox-il",
+            "waukegan-illinois",
+            "bloomington-illinois",
+            "northbrook-illinois",
+            "libertyville-il",
+            "dekalb-il",
+            "norridge-il",
+            "maryville-il",
+            "morris-il",
+            "il-rock-island",
+            "chicago-il-remote"
+         ]
+      },
+      "indiana" : {
+         "slugs" : [
+            "indianapolis-in",
+            "plainfield-in",
+            "indianapolis-indiana",
+            "greenfield-in",
+            "indiana",
+            "fort-wayne-in",
+            "evansville-in",
+            "indianapolis",
+            "south-bend-in",
+            "greenwood-in",
+            "carmel-indiana",
+            "terre-haute-in",
+            "mishawaka-in",
+            "fort-wayne-indiana",
+            "lafayette-indiana",
+            "bloomington-in",
+            "muncie-indiana",
+            "franklin-indiana",
+            "south-bend-indiana",
+            "west-lafayette-in",
+            "merrillville-in",
+            "carmel-in",
+            "lafayette-in",
+            "westfield-in",
+            "gary-indiana",
+            "michigan-city-in",
+            "valparaiso-in",
+            "crown-point-in",
+            "noblesville-indiana",
+            "clarksville-in",
+            "fishers-in",
+            "kokomo-in"
+         ]
+      },
+      "iowa" : {
+         "slugs" : [
+            "des-moines-ia",
+            "cedar-rapids-ia",
+            "davenport-ia",
+            "cedar-rapids-iowa",
+            "sioux-center-ia",
+            "west-des-moines-ia",
+            "waterloo-ia",
+            "des-moines-iowa",
+            "iowa",
+            "iowa-city-ia",
+            "muscatine-ia",
+            "cedar-falls-ia",
+            "iowa-city-iowa",
+            "ankeny-ia",
+            "sioux-city-ia",
+            "des-moines",
+            "coralville-ia",
+            "sioux-city-iowa",
+            "cedar-falls-iowa",
+            "ames-iowa",
+            "urbandale-iowa",
+            "ames-ia",
+            "council-bluffs-iowa",
+            "grimes-ia"
+         ]
+      },
+      "kansas" : {
+         "slugs" : [
+            "overland-park-ks",
+            "wichita-ks",
+            "kansas-city-ks",
+            "topeka-ks",
+            "kansas",
+            "overland-park-kansas",
+            "manhattan-ks",
+            "lenexa-kansas",
+            "leavenworth-kansas",
+            "wichita-kansas",
+            "olathe-ks",
+            "lawrence-ks",
+            "olathe-kansas",
+            "lenexa-ks",
+            "dodge-city-kansas",
+            "salina-kansas",
+            "lawrence-kansas",
+            "kansas-city-kansas"
+         ]
+      },
+      "kentucky" : {
+         "slugs" : [
+            "louisville-ky",
+            "lexington-ky",
+            "lexington-kentucky",
+            "paducah-ky",
+            "erlanger-ky",
+            "bowling-green-ky",
+            "kentucky",
+            "frankfort-ky",
+            "erlanger-kentucky",
+            "princeton-ky",
+            "kuttawa-ky",
+            "louisville",
+            "florence-ky",
+            "ky-paducah",
+            "frankfort-kentucky",
+            "shepherdsville-ky",
+            "louisville-kentucky",
+            "elizabethtown-kentucky",
+            "florence-kentucky",
+            "georgetown-ky",
+            "owensboro-kentucky",
+            "nicholasville-kentucky",
+            "georgetown-kentucky"
+         ]
+      },
+      "louisiana" : {
+         "slugs" : [
+            "new-orleans-la",
+            "baton-rouge-la",
+            "pineville-louisiana",
+            "franklin-la",
+            "alexandria-louisiana",
+            "shreveport-la",
+            "alexandria-la",
+            "baton-rouge-louisiana",
+            "lake-charles-la",
+            "louisiana",
+            "lafayette-la",
+            "pecan-island-la",
+            "new-orleans-louisiana",
+            "metairie-la",
+            "monroe-la",
+            "new-iberia-louisiana",
+            "shreveport-louisiana",
+            "bossier-city-louisiana",
+            "central-louisiana"
+         ]
+      },
+      "maine" : {
+         "slugs" : [
+            "portland-me",
+            "south-portland-me",
+            "maine",
+            "bangor-me",
+            "south-portland-maine",
+            "lewiston-maine",
+            "portland-maine",
+            "bath-maine",
+            "augusta-maine",
+            "brewer-maine",
+            "westbrook-maine",
+            "sanford-maine"
+         ]
+      },
+      "maryland" : {
+         "slugs" : [
+            "baltimore-md",
+            "annapolis-md",
+            "lanham-md",
+            "maryland",
+            "bethesda-md",
+            "rockville-md",
+            "bethesda-maryland",
+            "columbia-md",
+            "north-bethesda-md",
+            "fort-meade-md",
+            "baltimore-maryland",
+            "ft-meade-maryland",
+            "hanover-md",
+            "ft-meade-md",
+            "frederick-md",
+            "middle-river-md",
+            "silver-spring-md",
+            "rockville-maryland",
+            "hagerstown-md",
+            "towson-md",
+            "gaithersburg-md",
+            "fort-meade-maryland",
+            "laurel-maryland",
+            "suitland-md",
+            "frederick-maryland",
+            "columbia-maryland",
+            "linthicum-heights-maryland",
+            "bel-air-md",
+            "aberdeen-proving-ground-maryland",
+            "indian-head-md",
+            "edgewater-md",
+            "aberdeen-md",
+            "linthicum-heights-md",
+            "westminster-md",
+            "hanover-maryland",
+            "salisbury-md",
+            "chevy-chase-md",
+            "baltimore",
+            "germantown-md",
+            "laurel-md",
+            "frostburg-md",
+            "glen-burnie-md",
+            "st-inigoes-md",
+            "davidsonville-md",
+            "bowie-md",
+            "college-park-md",
+            "hagerstown-maryland",
+            "nih-bethesda",
+            "towson-maryland",
+            "cumberland-maryland",
+            "taneytown-md",
+            "college-park-maryland",
+            "stevensville-md",
+            "waldorf-md",
+            "hyattsville-maryland",
+            "jessup-md",
+            "capitol-heights-md",
+            "beltsville-md"
+         ]
+      },
+      "massachusetts" : {
+         "slugs" : [
+            "boston",
+            "boston-ma",
+            "cambridge-ma",
+            "somerville-ma",
+            "massachusetts-boston",
+            "boston-massachusetts",
+            "watertown-ma",
+            "waltham-ma",
+            "devens-ma",
+            "woburn-ma",
+            "framingham-ma",
+            "massachusetts",
+            "billerica-ma",
+            "wilmington-ma",
+            "burlington-ma",
+            "quincy-ma",
+            "norwood-ma",
+            "braintree-ma",
+            "worcester-ma",
+            "plymouth-ma",
+            "natick-ma",
+            "lexington-ma",
+            "woburn",
+            "andover-ma",
+            "weymouth-ma",
+            "newton-ma",
+            "springfield-ma",
+            "danvers-ma",
+            "bedford-ma",
+            "wellesley-ma",
+            "holyoke-ma",
+            "boston-office",
+            "needham-ma",
+            "charlestown-ma",
+            "hybrid-boston-ma",
+            "lowell-ma",
+            "boston-ma-remote",
+            "cambridge-massachusetts",
+            "wakefield-ma",
+            "leominster-ma",
+            "marlborough-ma",
+            "dedham-ma",
+            "massachusetts-hybrid",
+            "hanscom-afb",
+            "norwell-ma",
+            "milford-ma",
+            "fall-river-ma",
+            "stoneham-ma",
+            "medford-ma",
+            "peabody-ma",
+            "boston-ma-hybrid",
+            "randolph-ma",
+            "chestnut-hill-ma",
+            "cambridge-ma-hybrid",
+            "lynnfield-ma",
+            "north-reading-ma",
+            "taunton-ma",
+            "beverly-ma",
+            "hyannis-ma",
+            "greenfield-ma",
+            "northborough-ma",
+            "auburn-ma",
+            "greater-boston",
+            "north-andover-ma"
+         ]
+      },
+      "michigan" : {
+         "slugs" : [
+            "detroit-mi",
+            "lansing-mi",
+            "grand-rapids-mi",
+            "michigan",
+            "detroit-michigan",
+            "southfield-mi",
+            "ann-arbor-mi",
+            "detroit",
+            "grand-rapids-michigan",
+            "kalamazoo-mi",
+            "taylor-mi",
+            "portage-mi",
+            "flint-mi",
+            "troy-mi",
+            "traverse-city-mi",
+            "jackson-mi",
+            "novi-mi",
+            "ann-arbor",
+            "okemos-mi",
+            "lansing-michigan",
+            "rochester-hills-mi",
+            "dearborn-mi",
+            "clinton-township-mi",
+            "warren-mi",
+            "rochester-hills-michigan",
+            "sterling-heights-michigan",
+            "auburn-hills-mi",
+            "bay-city-mi",
+            "ann-arbor-mi-hybrid",
+            "holland-mi",
+            "east-lansing-mi",
+            "grandville-mi",
+            "livonia-mi",
+            "saginaw-mi",
+            "flint-michigan",
+            "farmington-hills-michigan",
+            "livonia-michigan",
+            "battle-creek-mi",
+            "farmington-hills-mi",
+            "white-lake-mi",
+            "benton-harbor-mi",
+            "plymouth-mi",
+            "comstock-park-mi"
+         ]
+      },
+      "minnesota" : {
+         "slugs" : [
+            "minneapolis-mn",
+            "bloomington-minnesota",
+            "rochester-mn",
+            "duluth-mn",
+            "minneapolis-minnesota",
+            "minnesota",
+            "minneapolis",
+            "st-paul-mn",
+            "brooklyn-park-mn",
+            "mankato-mn",
+            "saint-paul-mn",
+            "minnetonka-mn",
+            "bloomington-mn",
+            "st-cloud-mn",
+            "worthington-mn",
+            "sleepy-eye-mn",
+            "marshall-mn",
+            "willmar-mn",
+            "duluth-minnesota",
+            "wanamingo-minnesota",
+            "st-paul-minnesota",
+            "hawley-mn",
+            "lakeville-minnesota",
+            "brooklyn-park-minnesota",
+            "st-cloud-minnesota",
+            "burnsville-minnesota",
+            "blaine-minnesota",
+            "cottage-grove-mn",
+            "maple-grove-mn"
+         ]
+      },
+      "mississippi" : {
+         "slugs" : [
+            "jackson-ms",
+            "jackson-mississippi",
+            "mississippi",
+            "gulfport-ms",
+            "gulfport-mississippi",
+            "southaven-ms",
+            "hattiesburg-ms",
+            "horn-lake-mississippi",
+            "hattiesburg-mississippi",
+            "olive-branch-mississippi",
+            "biloxi-ms",
+            "madison-mississippi",
+            "greenville-mississippi",
+            "columbus-ms"
+         ]
+      },
+      "missouri" : {
+         "slugs" : [
+            "st-louis-mo",
+            "kansas-city-mo",
+            "springfield-mo",
+            "st-louis-missouri",
+            "belton-mo",
+            "columbia-mo",
+            "missouri",
+            "kansas-city-missouri",
+            "chesterfield-mo",
+            "st-louis",
+            "kansas-city",
+            "joplin-mo",
+            "wildwood-mo",
+            "branson-mo",
+            "lee-s-summit-missouri",
+            "columbia-missouri",
+            "springfield-missouri",
+            "lebanon-mo",
+            "affton-missouri",
+            "macon-mo",
+            "saint-louis-mo",
+            "hazelwood-mo",
+            "st-charles-mo",
+            "cape-girardeau-mo",
+            "joplin-missouri",
+            "liberty-mo",
+            "lake-saint-louis-mo",
+            "des-peres-mo",
+            "blue-springs-missouri",
+            "st-charles-missouri",
+            "wentzville-missouri",
+            "jefferson-city-mo"
+         ]
+      },
+      "montana" : {
+         "slugs" : [
+            "billings-mt",
+            "great-falls-mt",
+            "bozeman-mt",
+            "missoula-mt",
+            "montana",
+            "helena-montana",
+            "bozeman-montana",
+            "helena-mt",
+            "whitefish-montana",
+            "laurel-montana",
+            "havre-montana",
+            "belgrade-montana",
+            "missoula-montana"
+         ]
+      },
+      "nebraska" : {
+         "slugs" : [
+            "omaha-ne",
+            "lincoln-ne",
+            "omaha-nebraska",
+            "nebraska",
+            "lincoln-nebraska",
+            "omaha",
+            "seward-ne",
+            "grand-island-ne",
+            "fremont-nebraska",
+            "hastings-nebraska",
+            "la-vista-nebraska",
+            "south-sioux-city-nebraska",
+            "grand-island-nebraska",
+            "columbus-nebraska"
+         ]
+      },
+      "nevada" : {
+         "slugs" : [
+            "las-vegas-nv",
+            "las-vegas-nevada",
+            "reno-nv",
+            "mccarran-nv",
+            "nevada",
+            "las-vegas",
+            "henderson-nevada",
+            "henderson-nv",
+            "reno-nevada",
+            "las-vegas-nv-southeast-stephanie",
+            "las-vegas-nv-sahara-cimarron",
+            "carson-city-nv",
+            "sparks-nv",
+            "las-vegas-nv-s-rainbow-blvd-w-windmill-ln",
+            "elko-nv",
+            "carson-city-nevada",
+            "mesquite-nevada",
+            "winnemucca-nevada",
+            "boulder-city-nevada",
+            "nevada-office"
+         ]
+      },
+      "new-hampshire" : {
+         "slugs" : [
+            "portsmouth-nh",
+            "nashua-nh",
+            "manchester-nh",
+            "concord-nh",
+            "salem-nh",
+            "new-hampshire",
+            "merrimack-nh",
+            "exeter-nh",
+            "nashua-new-hampshire",
+            "dover-nh",
+            "merrimack-new-hampshire",
+            "rochester-new-hampshire",
+            "hudson-new-hampshire",
+            "lebanon-nh",
+            "keene-new-hampshire",
+            "goffstown-new-hampshire",
+            "hanover-nh",
+            "dover-new-hampshire",
+            "bedford-nh"
+         ]
+      },
+      "new-jersey" : {
+         "slugs" : [
+            "new-jersey",
+            "newark-nj",
+            "elizabeth-nj",
+            "jersey-city-nj",
+            "kearny-nj",
+            "parsippany-nj",
+            "princeton-nj",
+            "manville-nj",
+            "camden-nj",
+            "cherry-hill-nj",
+            "toms-river-nj",
+            "trenton-nj",
+            "delanco-nj",
+            "hammonton-nj",
+            "somerset-nj",
+            "edison-nj",
+            "vineland-nj",
+            "englewood-cliffs-nj",
+            "passaic-new-jersey",
+            "paramus-nj",
+            "freehold-nj",
+            "jersey-city",
+            "mount-laurel-nj",
+            "elizabeth-new-jersey",
+            "secaucus-nj",
+            "jersey-city-new-jersey",
+            "union-nj",
+            "bridgewater-nj",
+            "woodbridge-nj",
+            "pennsauken-nj",
+            "asbury-park-nj",
+            "wayne-nj",
+            "boonton-nj",
+            "newark-new-jersey",
+            "mahwah-nj",
+            "moorestown-nj",
+            "cranford-nj",
+            "hoboken-nj",
+            "industrial-way-eatontown-nj",
+            "east-rutherford-nj",
+            "field-new-jersey",
+            "new-brunswick-nj",
+            "hackensack-nj",
+            "livingston-nj",
+            "clifton-new-jersey",
+            "clifton-nj",
+            "hoboken-new-jersey",
+            "marlton-nj",
+            "route-woodbridge-nj",
+            "piscataway-nj",
+            "montclair-nj",
+            "willingboro-nj",
+            "south-plainfield-nj",
+            "tinton-falls-nj",
+            "princeton-new-jersey",
+            "vineland-new-jersey",
+            "eatontown-nj",
+            "north-bergen-nj",
+            "new-jersey-lyndhurst",
+            "morristown-nj",
+            "florham-park-nj",
+            "plainfield-new-jersey",
+            "bellmawr-nj",
+            "bayonne",
+            "east-orange-new-jersey",
+            "glassboro-nj",
+            "paterson-nj",
+            "perth-amboy-nj",
+            "voorhees-nj",
+            "glen-rock-nj",
+            "robbinsville-nj",
+            "englewood-nj",
+            "bridgewater-new-jersey",
+            "millville-nj",
+            "brick-nj"
+         ]
+      },
+      "new-mexico" : {
+         "slugs" : [
+            "albuquerque-nm",
+            "new-mexico",
+            "albuquerque-new-mexico",
+            "farmington-nm",
+            "santa-fe-nm",
+            "santa-fe-new-mexico",
+            "espanola-nm",
+            "las-cruces-nm",
+            "los-alamos-nm-lanl",
+            "carlsbad-nm",
+            "las-cruces-new-mexico",
+            "alamogordo-new-mexico",
+            "gallup-new-mexico",
+            "clovis-new-mexico",
+            "deming-new-mexico",
+            "farmington-new-mexico"
+         ]
+      },
+      "new-york" : {
+         "slugs" : [
+            "new-york",
+            "new-york-ny",
+            "new-york-city",
+            "new-york-city-ny",
+            "new-york-new-york",
+            "new-york-city-new-york",
+            "new-york-office",
+            "nyc",
+            "brooklyn-ny",
+            "new-york-ny-hq",
+            "rochester-ny",
+            "nyc-office",
+            "new-york-city-office",
+            "albany-ny",
+            "bronx-ny",
+            "syracuse-ny",
+            "brooklyn-new-york",
+            "buffalo-ny",
+            "new-york-new-york-city",
+            "new-york-ny-hybrid",
+            "new-york-hybrid",
+            "manhattan-ny",
+            "long-island-ny",
+            "white-plains-ny",
+            "hybrid-new-york-ny",
+            "new-york-metropolitan-hybrid",
+            "new-york-remote",
+            "utica-ny",
+            "nyc-hybrid",
+            "new-york-ny-multi-site",
+            "new-york-n-y",
+            "new-york-hq",
+            "queens-new-york",
+            "betterment-hq-new-york-city",
+            "new-york-ny-remote",
+            "yonkers-ny",
+            "manhattan-new-york",
+            "queens-ny",
+            "brooklyn",
+            "rome-ny",
+            "new-york-city-hybrid",
+            "new-york-city-hq",
+            "ithaca-ny",
+            "remote-new-york",
+            "staten-island-ny",
+            "middletown-ny",
+            "garden-city-ny",
+            "manhattan",
+            "nyc-hq",
+            "new-york-office-hq",
+            "williamsville-ny",
+            "nyc-ny",
+            "canandaigua-ny",
+            "lake-grove-ny",
+            "yaphank-ny",
+            "cooperstown-ny",
+            "saratoga-springs-ny",
+            "clifton-park-new-york",
+            "oswego-ny",
+            "cortland-ny",
+            "rye-brook-ny",
+            "buffalo-new-york",
+            "campus-nyc",
+            "batavia-ny",
+            "cicero-ny",
+            "geneseo-ny",
+            "bronx-new-york",
+            "white-plains-new-york",
+            "rochester-new-york",
+            "schenectady-ny",
+            "ny",
+            "sapien-hq-nyc",
+            "nyc-head-office",
+            "ny-sf-or-remote",
+            "rhinebeck-ny",
+            "first-new-york",
+            "strella-hq-new-york-city",
+            "syracuse-new-york",
+            "williamsburg-ny",
+            "albany-new-york",
+            "hq-nyc",
+            "glen-cove-ny",
+            "kingston-ny",
+            "hybrid-new-york-city",
+            "poughkeepsie-ny",
+            "ny-office",
+            "long-island-city-new-york",
+            "new-rochelle-ny",
+            "new-york-office-hybrid",
+            "west-village-ny",
+            "binghamton-ny"
+         ]
+      },
+      "north-carolina" : {
+         "slugs" : [
+            "charlotte-nc",
+            "raleigh-nc",
+            "durham-nc",
+            "north-carolina",
+            "greensboro-nc",
+            "charlotte-north-carolina",
+            "greenville-nc",
+            "winston-salem-nc",
+            "raleigh-north-carolina",
+            "fayetteville-nc",
+            "concord-nc",
+            "raleigh",
+            "jacksonville-nc",
+            "asheville-nc",
+            "wilmington-nc",
+            "durham-north-carolina",
+            "hickory-nc",
+            "charlotte-nc-ballantyne",
+            "greensboro-north-carolina",
+            "pinehurst-nc",
+            "mooresville-nc",
+            "pineville-nc",
+            "north-carolina-raleigh",
+            "fort-liberty-nc",
+            "sanford-nc",
+            "salisbury-nc",
+            "smithfield-nc",
+            "fayetteville-north-carolina",
+            "charlotte",
+            "chapel-hill-nc",
+            "winston-salem-north-carolina",
+            "durham",
+            "cary-nc",
+            "apex-north-carolina",
+            "hendersonville-nc",
+            "fletcher-nc",
+            "high-point-nc",
+            "monroe-nc",
+            "asheville-north-carolina",
+            "new-bern-nc",
+            "oxford-north-carolina",
+            "rocky-mount-nc",
+            "garner-nc",
+            "fort-bragg-north-carolina",
+            "charlotte-nc-arboretum",
+            "burlington-nc",
+            "boone-nc",
+            "gastonia-nc",
+            "matthews-nc",
+            "goldsboro-nc",
+            "fort-bragg-nc",
+            "concord-north-carolina",
+            "apex-nc",
+            "pittsboro-nc",
+            "mount-airy-nc",
+            "morrisville-nc",
+            "metropolitan-avenue-suite-charlotte-north-carolina",
+            "huntersville-nc",
+            "wilmington-north-carolina",
+            "kinston-nc",
+            "kernersville-nc",
+            "north-carolina-usa",
+            "brevard-nc"
+         ]
+      },
+      "north-dakota" : {
+         "slugs" : [
+            "fargo-nd",
+            "minot-nd",
+            "bismarck-nd",
+            "north-dakota",
+            "williston-north-dakota",
+            "bismarck-north-dakota",
+            "mandan-nd",
+            "grand-forks-nd",
+            "mandan-north-dakota",
+            "watford-city-north-dakota",
+            "minot-north-dakota",
+            "horace-north-dakota",
+            "wahpeton-north-dakota",
+            "fargo-north-dakota"
+         ]
+      },
+      "ohio" : {
+         "slugs" : [
+            "columbus-oh",
+            "cincinnati-oh",
+            "cleveland-oh",
+            "columbus-ohio",
+            "ohio",
+            "mentor-oh",
+            "dayton-oh",
+            "cincinnati-ohio",
+            "heath-oh",
+            "cleveland-ohio",
+            "elyria-oh",
+            "toledo-oh",
+            "new-albany-ohio",
+            "dayton-ohio",
+            "dublin-oh",
+            "trenton-oh",
+            "akron-oh",
+            "cincinnati",
+            "toledo-ohio",
+            "beavercreek-oh",
+            "columbus",
+            "lebanon-ohio",
+            "canton-oh",
+            "cleveland",
+            "sandusky-oh",
+            "strongsville-oh",
+            "youngstown-oh",
+            "akron-ohio",
+            "obetz-ohio",
+            "avon-oh",
+            "niles-oh",
+            "liberty-township-oh",
+            "mason-oh",
+            "canton-ohio",
+            "cortland-ohio",
+            "lima-oh",
+            "perrysburg-oh",
+            "fairlawn-oh",
+            "maumee-oh",
+            "solon-oh",
+            "elyria-ohio",
+            "n-olmsted-oh",
+            "remote-ohio",
+            "springfield-ohio",
+            "hamilton-ohio",
+            "gahanna-ohio",
+            "westlake-oh",
+            "pemberville-ohio",
+            "tipp-city-ohio",
+            "independence-oh"
+         ]
+      },
+      "oklahoma" : {
+         "slugs" : [
+            "tulsa-ok",
+            "tulsa-oklahoma",
+            "edmond-ok",
+            "broken-arrow-oklahoma",
+            "oklahoma",
+            "oklahoma-city-oklahoma",
+            "muskogee-ok",
+            "norman-ok",
+            "jenks-ok",
+            "norman-oklahoma",
+            "bartlesville-oklahoma",
+            "oklahoma-city",
+            "bixby-oklahoma",
+            "lawton-oklahoma",
+            "stillwater-oklahoma",
+            "midwest-city-oklahoma",
+            "shawnee-ok"
+         ]
+      },
+      "oregon" : {
+         "slugs" : [
+            "portland-or",
+            "portland-oregon",
+            "eugene-or",
+            "eugene-oregon",
+            "bend-oregon",
+            "salem-or",
+            "oregon",
+            "medford-or",
+            "drain-or",
+            "bend-or",
+            "portland",
+            "beaverton-or",
+            "gresham-oregon",
+            "happy-valley-or",
+            "hillsboro-or",
+            "tualatin-or",
+            "salem-oregon",
+            "hillsboro-oregon",
+            "springfield-or",
+            "grants-pass-oregon",
+            "medford-oregon",
+            "onsite-salem-or",
+            "redmond-or",
+            "springfield-oregon",
+            "gresham-or",
+            "albany-oregon",
+            "wood-village-or",
+            "tigard-or",
+            "beaverton-oregon",
+            "grants-pass-or",
+            "milwaukie-or"
+         ]
+      },
+      "pennsylvania" : {
+         "slugs" : [
+            "philadelphia-pa",
+            "pittsburgh-pa",
+            "philadelphia-pennsylvania",
+            "king-of-prussia-pa",
+            "harrisburg-pa",
+            "pennsylvania",
+            "philadelphia",
+            "erie-pa",
+            "lancaster-pa",
+            "york-pa",
+            "pennsylvania-philadelphia",
+            "pittsburgh-pennsylvania",
+            "bethlehem-pa",
+            "pittsburgh",
+            "west-chester-pa",
+            "havertown-pa",
+            "williamsport-pa",
+            "state-college-pa",
+            "willow-grove-pa",
+            "radnor-pa",
+            "allentown-pa",
+            "scranton-pa",
+            "bloomsburg-pa",
+            "canonsburg-pa",
+            "middletown-pennsylvania",
+            "camp-hill-pa",
+            "doylestown-pa",
+            "wilkes-barre-pa",
+            "schwenksville-pa",
+            "carlisle-pa",
+            "wyomissing-pa",
+            "chester-pa",
+            "exton-pa",
+            "reading-pa",
+            "lansdale-pa",
+            "media-pa",
+            "greensburg-pa",
+            "monroeville-pa",
+            "altoona-pa",
+            "selinsgrove-pa",
+            "lancaster-pennsylvania",
+            "whitehall-pa",
+            "springfield-pa",
+            "php-henry-avenue-philadelphia-pa",
+            "chambersburg-pa",
+            "easton-pa",
+            "pottstown-pa",
+            "middletown-pa",
+            "new-kensington-pa",
+            "yardley-pennsylvania",
+            "reading-pennsylvania",
+            "pottsville-pa",
+            "washington-pa",
+            "lebanon-pa",
+            "ardmore-pa",
+            "bethlehem-pennsylvania",
+            "jeannette-pa",
+            "bellefonte-pa",
+            "remote-pennsylvania",
+            "harrisburg-pennsylvania",
+            "conshohocken-pennsylvania",
+            "gettysburg-pa",
+            "allentown-pennsylvania",
+            "bensalem-pa",
+            "butler-pa",
+            "penn-hills-pennsylvania",
+            "muncy-pa",
+            "haverford-pa",
+            "ephrata-pa",
+            "norristown-pa",
+            "blairsville-pa",
+            "hanover-pa",
+            "waterfall-pa",
+            "lansdale-pennsylvania",
+            "trevose-pa",
+            "hershey-pa",
+            "tannersville-pa"
+         ]
+      },
+      "puerto-rico" : {
+         "slugs" : []
+      },
+      "rhode-island" : {
+         "slugs" : [
+            "providence-ri",
+            "rhode-island",
+            "warwick-ri",
+            "north-kingstown-ri",
+            "providence-rhode-island",
+            "newport-rhode-island",
+            "cranston-rhode-island",
+            "south-kingstown-ri",
+            "pawtucket-rhode-island",
+            "coventry-rhode-island",
+            "woonsocket-rhode-island",
+            "johnston-rhode-island",
+            "cranston-ri",
+            "east-greenwich-ri"
+         ]
+      },
+      "slugs" : [
+         "united-states",
+         "remote-us",
+         "remote-united-states",
+         "united-states-remote",
+         "remote-usa",
+         "us",
+         "us-remote",
+         "usa",
+         "usa-remote",
+         "united-states-of-america",
+         "u-s-remote",
+         "remote-u-s",
+         "united-states-studios",
+         "nationwide",
+         "us-us-remote",
+         "remote-us-only",
+         "anywhere-usa",
+         "any-location-united-states",
+         "remote-us-based",
+         "u-s",
+         "office-location-or-remote-usa",
+         "nerdwallet-us",
+         "remote-friendly-united-states",
+         "remote-us-select-locations",
+         "texas-remote",
+         "remote-in-us",
+         "remote-eligible-us",
+         "united-states-remote-flexibility",
+         "remote-remote-united-states",
+         "flexible-usa",
+         "select-usa-remote-locations",
+         "ny-sf-or-remote-us",
+         "remote-anywhere",
+         "illinois-united-states",
+         "united-states-santa-monica-ca",
+         "remote-u-s-a",
+         "us-united-states",
+         "flexible-any-spacex-site",
+         "remote-illinois",
+         "washington-dc-usa",
+         "remote-us-nationwide",
+         "remote-washington-d-c",
+         "remote-nationwide",
+         "any",
+         "other",
+         "lockhart",
+         "onsite",
+         "united-states-international-remote",
+         "namer",
+         "various-locations-united-states",
+         "remote-hq",
+         "library",
+         "remote-flexible",
+         "lsa-remote",
+         "remote-multiple-locations",
+         "anywhere-in-us",
+         "nationwide-remote",
+         "corporate-office-central-park",
+         "remote-washington-united-states",
+         "your-remote-us-home-office",
+         "international-remote",
+         "open",
+         "parameter-hq",
+         "sterling"
+      ],
+      "south-carolina" : {
+         "slugs" : [
+            "charleston-sc",
+            "columbia-sc",
+            "greenville-sc",
+            "rock-hill-sc",
+            "myrtle-beach-sc",
+            "columbia-south-carolina",
+            "south-carolina",
+            "charleston-south-carolina",
+            "fort-mill-south-carolina",
+            "anderson-sc",
+            "summerville-sc",
+            "myrtle-beach-south-carolina",
+            "fort-mill-sc",
+            "mount-pleasant-south-carolina",
+            "charleston",
+            "mt-pleasant-sc",
+            "south-carolina-columbia",
+            "sumter-south-carolina",
+            "spartanburg-sc",
+            "goose-creek-south-carolina",
+            "n-charleston-sc",
+            "florence-sc",
+            "north-charleston-sc",
+            "north-charleston-south-carolina",
+            "greer-sc"
+         ]
+      },
+      "south-dakota" : {
+         "slugs" : [
+            "sioux-falls-sd",
+            "rapid-city-south-dakota",
+            "rapid-city-sd",
+            "sioux-falls-south-dakota",
+            "brookings-south-dakota",
+            "brookings-sd",
+            "aberdeen-sd",
+            "vermillion-south-dakota",
+            "yankton-south-dakota",
+            "box-elder-south-dakota",
+            "harrisburg-south-dakota",
+            "huron-south-dakota"
+         ]
+      },
+      "tennessee" : {
+         "slugs" : [
+            "nashville-tn",
+            "memphis-tn",
+            "nashville-tennessee",
+            "knoxville-tn",
+            "franklin-tn",
+            "clarksville-tn",
+            "chattanooga-tn",
+            "tennessee",
+            "nashville",
+            "germantown-tn",
+            "murfreesboro-tn",
+            "oak-ridge-tn",
+            "memphis-tennessee",
+            "bolt-farm-whitwell-tn",
+            "johnson-city-tn",
+            "jackson-tn",
+            "chattanooga-tennessee",
+            "cookeville-tn",
+            "brentwood-tn",
+            "covington-tn",
+            "morristown-tn",
+            "oak-ridge-tn-y",
+            "murfreesboro-tennessee",
+            "sevierville-tn",
+            "smyrna-tn",
+            "spring-hill-tennessee",
+            "franklin-tennessee",
+            "smyrna-tn-core-solutions",
+            "dickson-tn",
+            "chattanooga",
+            "bartlett-tennessee",
+            "hendersonville-tennessee",
+            "memphis",
+            "knoxville",
+            "johnson-city-tennessee",
+            "columbia-tn",
+            "bristol-tn",
+            "springfield-tn"
+         ]
+      },
+      "texas" : {
+         "slugs" : [
+            "austin",
+            "austin-tx",
+            "austin-texas",
+            "houston-tx",
+            "dallas-tx",
+            "bastrop-tx",
+            "starbase-tx",
+            "san-antonio-tx",
+            "texas",
+            "dallas-texas",
+            "fort-worth-tx",
+            "houston",
+            "houston-texas",
+            "el-paso-tx",
+            "dallas",
+            "arlington-tx",
+            "mcgregor-tx",
+            "lubbock-tx",
+            "waco-tx",
+            "san-antonio-texas",
+            "corpus-christi-tx",
+            "college-station-tx",
+            "fort-worth-texas",
+            "midland-tx",
+            "plano-tx",
+            "frisco-tx",
+            "brownsville-tx",
+            "amarillo-tx",
+            "irving-tx",
+            "robot-ranch-austin-tx",
+            "mcallen-tx",
+            "beaumont-tx",
+            "laredo-tx",
+            "westheimer-road-suite-houston-texas",
+            "harlingen-tx",
+            "tyler-tx",
+            "san-angelo-tx",
+            "remote-texas",
+            "addison-tx",
+            "abilene-tx",
+            "el-paso-texas",
+            "arlington-texas",
+            "temple-tx",
+            "hutchins-tx",
+            "w-louis-henna-blvd-suite-austin-texas",
+            "lubbock-texas",
+            "richardson-tx",
+            "irving-texas",
+            "cypress-tx-grand-pkwy-fm-elyson",
+            "rockdale-tx",
+            "the-woodlands-tx",
+            "fort-worth-tx-altamesa-blvd-mccart-ave",
+            "odessa-tx",
+            "victoria-tx",
+            "round-rock-tx",
+            "killeen-tx",
+            "katy-tx",
+            "allen-tx",
+            "grapevine-tx",
+            "cedar-park-tx",
+            "denton-tx",
+            "spring-tx",
+            "corpus-christi-texas",
+            "garland-tx",
+            "fredericksburg-tx",
+            "friendswood-tx",
+            "austin-hq",
+            "austin-office",
+            "amarillo-texas",
+            "southlake-tx",
+            "lufkin-tx",
+            "mckinney-tx",
+            "uvalde-tx",
+            "beeville-tx",
+            "texarkana-tx",
+            "jasper-tx",
+            "san-marcos-tx",
+            "brownwood-tx",
+            "tx-carrollton",
+            "humble-tx",
+            "lancaster-tx",
+            "frisco-texas",
+            "mesquite-tx",
+            "pflugerville-tx",
+            "sugar-land-tx",
+            "baytown-tx",
+            "vernon-tx",
+            "san-antonio",
+            "grand-prairie-tx",
+            "taylor-tx",
+            "plano-texas",
+            "san-marcos",
+            "hybrid-dallas-tx",
+            "college-station-texas",
+            "sherman-tx",
+            "southlake-texas",
+            "georgetown-tx",
+            "hurst-tx",
+            "flower-mound-tx",
+            "wichita-falls-tx",
+            "greater-houston",
+            "lackland-afb-tx",
+            "weatherford-tx",
+            "spring-texas",
+            "leander-tx",
+            "conroe-tx",
+            "longview-tx",
+            "austin-texas-remote",
+            "mansfield-tx",
+            "pearland-texas",
+            "tx-austin",
+            "katy-texas"
+         ]
+      },
+      "utah" : {
+         "slugs" : [
+            "salt-lake-city-ut",
+            "salt-lake-city-utah",
+            "lehi-utah",
+            "salt-lake-city",
+            "lehi-ut",
+            "tooele-ut",
+            "utah",
+            "moab-ut",
+            "ogden-ut",
+            "murray-ut",
+            "springville-ut-s-w",
+            "orem-ut",
+            "salt-lake-city-ut-s-e-s",
+            "sandy-ut-s-e",
+            "south-jordan-utah",
+            "sandy-ut",
+            "syracuse-ut-s-w-w-s-relocation",
+            "provo-utah",
+            "st-george-ut",
+            "american-fork-ut-hq",
+            "layton-ut",
+            "roy-ut-w",
+            "layton-ut-n-fort-ln",
+            "utah-hybrid",
+            "ogden-ut-kiesel-ave",
+            "riverton-ut",
+            "utah-remote",
+            "provo-ut",
+            "west-valley-city-ut",
+            "west-valley-city-utah",
+            "utah-salt-lake-city",
+            "draper-ut",
+            "cottonwood-heights-ut",
+            "murray-ut-s-e-s",
+            "herriman-utah",
+            "eagle-mountain-utah",
+            "sandy-utah",
+            "north-salt-lake-ut",
+            "logan-ut"
+         ]
+      },
+      "utah-sandy" : {
+         "slugs" : []
+      },
+      "vermont" : {
+         "slugs" : [
+            "burlington-vt",
+            "colchester-vt",
+            "south-burlington-vt",
+            "montpelier-vt",
+            "vermont",
+            "barre-vermont",
+            "essex-junction-vermont",
+            "barre-vt",
+            "rutland-vt"
+         ]
+      },
+      "virginia" : {
+         "slugs" : [
+            "arlington-va",
+            "chantilly-va",
+            "richmond-va",
+            "mclean-va",
+            "mclean-virginia",
+            "reston-va",
+            "springfield-va",
+            "fairfax-va",
+            "arlington-virginia",
+            "virginia",
+            "herndon-va",
+            "ashburn-va",
+            "charlottesville-va",
+            "alexandria-va",
+            "virginia-beach-va",
+            "manassas-va",
+            "tysons-virginia",
+            "norfolk-va",
+            "vienna-va",
+            "herndon-virginia",
+            "sterling-va",
+            "newport-news-va",
+            "tysons-va",
+            "quantico-va",
+            "leesburg-va",
+            "richmond-virginia",
+            "rosslyn-va",
+            "chesapeake-va",
+            "roanoke-va",
+            "tysons-corner-va",
+            "alexandria-virginia",
+            "falls-church-va",
+            "blacksburg-va",
+            "sterling-virginia",
+            "fort-belvoir-va",
+            "wallops-island-va",
+            "norfolk-virginia",
+            "ashland-va",
+            "midlothian-va",
+            "fredericksburg-va",
+            "harrisonburg-va",
+            "virginia-beach-virginia",
+            "williamsburg-va",
+            "chesapeake-virginia",
+            "richmond",
+            "lynchburg-va",
+            "tyson-s-corner-va",
+            "danville-va",
+            "abingdon-va",
+            "wytheville-va",
+            "portsmouth-virginia",
+            "winchester-va",
+            "chantilly-virginia",
+            "glen-allen-va",
+            "lorton-va",
+            "dulles-va",
+            "falls-church",
+            "harrisonburg-virginia",
+            "blacksburg-virginia",
+            "suffolk-virginia",
+            "remote-virginia",
+            "henrico-va",
+            "ashburn-virginia",
+            "mechanicsville-va"
+         ]
+      },
+      "washington" : {
+         "slugs" : [
+            "seattle",
+            "seattle-wa",
+            "redmond-wa",
+            "seattle-washington",
+            "bellevue-wa",
+            "kent-washington",
+            "everett-wa",
+            "kirkland-wa",
+            "woodinville-wa",
+            "spokane-wa",
+            "bellevue-washington",
+            "bothell-wa",
+            "vancouver-wa",
+            "tacoma-wa",
+            "kennewick-wa",
+            "issaquah-wa",
+            "bellevue",
+            "tukwila-wa",
+            "bellingham-wa",
+            "washington-state",
+            "olympia-wa",
+            "spokane-washington",
+            "bellevue-office",
+            "yakima-wa",
+            "renton-wa",
+            "seattle-office",
+            "auburn-wa",
+            "moses-lake-wa",
+            "kennewick-washington",
+            "redmond-washington",
+            "liberty-lake-washington",
+            "federal-way-washington",
+            "silverdale-wa",
+            "richland-wa",
+            "tacoma-washington",
+            "lynnwood-wa",
+            "puyallup-wa",
+            "seattle-hybrid",
+            "vancouver-washington",
+            "kirkland-washington",
+            "federal-way-wa",
+            "tukwila-washington",
+            "gig-harbor-wa",
+            "moses-lake-washington",
+            "edmonds-wa",
+            "tulalip-wa",
+            "lakewood-wa",
+            "wenatchee-wa"
+         ]
+      },
+      "west-virginia" : {
+         "slugs" : [
+            "weirton-wv",
+            "charleston-wv",
+            "morgantown-wv",
+            "martinsburg-wv",
+            "parkersburg-wv",
+            "culloden-wv",
+            "parkersburg-west-virginia",
+            "clarksburg-west-virginia",
+            "bridgeport-wv",
+            "huntington-west-virginia",
+            "barboursville-wv",
+            "bridgeport-west-virginia",
+            "martinsburg-west-virginia",
+            "fairmont-west-virginia",
+            "vienna-west-virginia",
+            "morgantown-west-virginia"
+         ]
+      },
+      "wisconsin" : {
+         "slugs" : [
+            "milwaukee-wi",
+            "madison-wi",
+            "green-bay-wi",
+            "green-bay-wisconsin",
+            "milwaukee-wisconsin",
+            "oshkosh-wi",
+            "eau-claire-wi",
+            "wisconsin",
+            "appleton-wi",
+            "madison-wisconsin",
+            "wausau-wi",
+            "brookfield-wi",
+            "sturgeon-bay-wi",
+            "la-crosse-wi",
+            "sheboygan-wi",
+            "nekoosa-wi",
+            "tomah-wi",
+            "kenosha-wisconsin",
+            "wisconsin-madison",
+            "appleton-wisconsin",
+            "wauwatosa-wi",
+            "west-bend-wi",
+            "wauwatosa-wisconsin",
+            "waukesha-wisconsin",
+            "glendale-wisconsin",
+            "la-crosse-wisconsin",
+            "janesville-wisconsin",
+            "greendale-wi",
+            "richfield-wi",
+            "hartland-wi"
+         ]
+      },
+      "wyoming" : {
+         "slugs" : [
+            "cheyenne-wy",
+            "wyoming",
+            "casper-wyoming",
+            "laramie-wyoming",
+            "rawlins-wyoming",
+            "powell-wyoming",
+            "sheridan-wyoming",
+            "jackson-wyoming",
+            "green-river-wyoming"
+         ]
+      }
+   },
+   "uruguay" : {
+      "montevideo" : {
+         "slugs" : [
+            "montevideo-uruguay",
+            "montevideo"
+         ]
+      },
+      "slugs" : [
+         "uruguay"
+      ]
+   },
+   "us-virgin-islands" : {
+      "charlotte-amalie" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   },
+   "uzbekistan" : {
+      "slugs" : [
+         "uzbekistan"
+      ],
+      "tashkent" : {
+         "slugs" : [
+            "tashkent"
+         ]
+      }
+   },
+   "vietnam" : {
+      "da-nang" : {
+         "slugs" : [
+            "da-nang-city-vietnam"
+         ]
+      },
+      "hanoi" : {
+         "slugs" : [
+            "hanoi"
+         ]
+      },
+      "ho-chi-minh-city" : {
+         "slugs" : [
+            "ho-chi-minh-city-vietnam",
+            "ho-chi-minh-city-ho-chi-minh-city-vietnam",
+            "ho-chi-minh-city",
+            "ho-chi-minh",
+            "ho-chi-minh-vietnam"
+         ]
+      },
+      "slugs" : [
+         "vietnam",
+         "vietnam-remote"
+      ]
+   },
+   "world" : {
+      "africa" : {
+         "slugs" : [
+            "africa"
+         ]
+      },
+      "amer" : {
+         "slugs" : [
+            "amer",
+            "americas"
+         ]
+      },
+      "antarctica" : {
+         "slugs" : [
+            "antarctica"
+         ]
+      },
+      "anz" : {
+         "slugs" : [
+            "anz",
+            "australia-and-new-zealand"
+         ]
+      },
+      "apac" : {
+         "slugs" : [
+            "apac",
+            "asia-pacific",
+            "apac-c"
+         ]
+      },
+      "asia" : {
+         "slugs" : [
+            "asia"
+         ]
+      },
+      "benelux" : {
+         "slugs" : [
+            "benelux"
+         ]
+      },
+      "caribbean" : {
+         "slugs" : [
+            "caribbean"
+         ]
+      },
+      "central-america" : {
+         "slugs" : [
+            "central-america"
+         ]
+      },
+      "central-and-eastern-europe" : {
+         "slugs" : [
+            "cee",
+            "central-and-eastern-europe"
+         ]
+      },
+      "central-asia" : {
+         "slugs" : [
+            "central-asia"
+         ]
+      },
+      "cis" : {
+         "slugs" : [
+            "cis"
+         ]
+      },
+      "dach" : {
+         "slugs" : [
+            "dach"
+         ]
+      },
+      "east-asia" : {
+         "slugs" : [
+            "east-asia"
+         ]
+      },
+      "emea" : {
+         "slugs" : [
+            "emea"
+         ]
+      },
+      "europe" : {
+         "slugs" : [
+            "europe", "european-union", "eu"
+         ]
+      },
+      "gcc" : {
+         "slugs" : [
+            "gcc",
+            "gulf-cooperation-council"
+         ]
+      },
+      "latam" : {
+         "slugs" : [
+            "latam",
+            "latin-america"
+         ]
+      },
+      "melanesia" : {
+         "slugs" : [
+            "melanesia"
+         ]
+      },
+      "micronesia" : {
+         "slugs" : [
+            "micronesia",
+            "federated-states-of-micronesia"
+         ]
+      },
+      "middle-east" : {
+         "slugs" : [
+            "middle-east"
+         ]
+      },
+      "nordics" : {
+         "slugs" : [
+            "nordics",
+            "nordic-countries"
+         ]
+      },
+      "north-africa" : {
+         "slugs" : [
+            "north-africa"
+         ]
+      },
+      "north-america" : {
+         "slugs" : [
+            "north-america",
+            "n-a"
+         ]
+      },
+      "oceania" : {
+         "slugs" : [
+            "oceania"
+         ]
+      },
+      "polynesia" : {
+         "slugs" : [
+            "polynesia"
+         ]
+      },
+      "slugs" : [
+         "world",
+         "global",
+         "world-wide",
+         "worldwide",
+         "international",
+         "anywhere",
+         "anywhere-open-globally"
+      ],
+      "south-america" : {
+         "slugs" : [
+            "south-america"
+         ]
+      },
+      "south-asia" : {
+         "slugs" : [
+            "south-asia", "southeast-asia"
+         ]
+      },
+      "sub-saharan-africa" : {
+         "slugs" : [
+            "ssa",
+            "sub-saharan-africa"
+         ]
+      },
+      "uki" : {
+         "slugs" : [
+            "uki",
+            "uk-ireland"
+         ]
+      },
+      "west-asia" : {
+         "slugs" : [
+            "west-asia"
+         ]
+      }
+   },
+   "zambia" : {
+      "lusaka" : {
+         "slugs" : [
+            "lusaka-zambia"
+         ]
+      },
+      "slugs" : []
+   },
+   "zimbabwe" : {
+      "harare" : {
+         "slugs" : []
+      },
+      "slugs" : []
+   }
+}
