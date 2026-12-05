@@ -1,6 +1,18 @@
 package DepCache;
 use strict;
 use warnings;
+use Cache;
+
+sub new {
+    my ($class, %opt) = @_;
+    $opt{kind}  = 'dep';
+    $opt{nkeys} = 3;
+    $opt{nvals} = 2;
+    return Cache->new(%opt);
+}
+
+
+=pod
 
 use DBI;
 use Digest::SHA qw(sha1_hex);
@@ -145,5 +157,6 @@ sub DESTROY {
     return if $self->{disabled};
     $self->{dbh}->disconnect if $self->{dbh};
 }
+=cut
 
 1;

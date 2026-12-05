@@ -1,0 +1,145 @@
+[
+  {
+    "title": "Gameplay Engineer",
+    "location": "United States - Remote (EST - PST)",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "Remote in the United States; the time zones are just a range.",
+    "arrangement": "remote",
+    "scope": "countries",
+    "countries": ["US"],
+    "regions": []
+  },
+  {
+    "title": "Embedded Engineer",
+    "location": "Pune (Hybrid) (Remote- case to case) in India Only",
+    "isRemote": "True",
+    "workplaceType": "",
+    "reason": "Hybrid in Pune, India only.",
+    "arrangement": "hybrid",
+    "scope": "countries",
+    "countries": ["IN"],
+    "regions": []
+  },
+  {
+    "title": "Senior Software Engineer",
+    "location": "Novi Sad, South Bačka, Serbia, EMEA",
+    "isRemote": "False",
+    "workplaceType": "",
+    "reason": "Office in Serbia; EMEA is only a label.",
+    "arrangement": "onsite",
+    "scope": "countries",
+    "countries": ["RS"],
+    "regions": []
+  },
+  {
+    "title": "Backend Engineer",
+    "location": "Remote - EMEA",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "Remote limited to EMEA, no countries named.",
+    "arrangement": "remote",
+    "scope": "region",
+    "countries": [],
+    "regions": ["EMEA"]
+  },
+  {
+    "title": "Backend Engineer",
+    "location": "Remote",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "Remote but no geography given.",
+    "arrangement": "remote",
+    "scope": "unknown",
+    "countries": [],
+    "regions": []
+  },
+  {
+    "title": "Platform Engineer",
+    "location": "Remote - Worldwide",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "Explicitly open worldwide.",
+    "arrangement": "remote",
+    "scope": "worldwide",
+    "countries": [],
+    "regions": ["Global"]
+  },
+  {
+    "title": "Software Engineer",
+    "location": "Berlin",
+    "isRemote": "False",
+    "workplaceType": "Onsite",
+    "reason": "Onsite in Berlin, Germany.",
+    "arrangement": "onsite",
+    "scope": "countries",
+    "countries": ["DE"],
+    "regions": []
+  },
+  {
+    "title": "Developer",
+    "location": "Remote - California",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "California is in the United States.",
+    "arrangement": "remote",
+    "scope": "countries",
+    "countries": ["US"],
+    "regions": []
+  },
+  {
+    "title": "Developer",
+    "location": "Remote - EST/CST time zones",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "Only time zones are given, no country.",
+    "arrangement": "remote",
+    "scope": "unknown",
+    "countries": [],
+    "regions": []
+  },
+  {
+    "title": "Senior Software Engineer (Germany Remote)",
+    "location": "",
+    "isRemote": "True",
+    "workplaceType": "",
+    "reason": "Location is empty, the title says Germany remote.",
+    "arrangement": "remote",
+    "scope": "countries",
+    "countries": ["DE"],
+    "regions": []
+  },
+  {
+    "title": "Engineer",
+    "location": "Remote - US, Canada, UK",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "Remote in three listed countries.",
+    "arrangement": "remote",
+    "scope": "countries",
+    "countries": ["US", "CA", "GB"],
+    "regions": []
+  },
+  {
+    "title": "Fractional Chief Information Security Officer (CISO)",
+    "location": "The Netherlands",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "The location is explicitly stated as 'The Netherlands', So it's one country.",
+    "arrangement": "remote",
+    "scope": "countries",
+    "countries": ["NL"],
+    "regions": []
+  },
+  {
+    "title": "Competition Law Consultant - AI Trainer - Freelance - 8-20 hrs/week - Remote",
+    "location": "Ireland",
+    "isRemote": "True",
+    "workplaceType": "Remote",
+    "reason": "The location is explicitly stated as 'Ireland', So it's one country.",
+    "arrangement": "remote",
+    "scope": "countries",
+    "countries": ["IE"],
+    "regions": []
+  }
+]
