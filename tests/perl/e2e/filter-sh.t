@@ -7,9 +7,13 @@ use FindBin;
 use Cwd qw(abs_path);
 use JSON::PP qw(encode_json);
 use Time::HiRes qw(time);
-use POSIX qw(WNOHANG);                 # <-- fixes "Bareword WNOHANG not allowed"
+use POSIX qw(WNOHANG);
 use HTTP::Daemon;
 use HTTP::Response;
+use Text::CSV_XS;
+
+# Number of columns parse-location.pl appends. Adjust if that changes.
+my $LOC_COLS = 2;
 
 my $root = abs_path("$FindBin::Bin/../../..");
 chdir $root or die "chdir $root: $!";
@@ -21,15 +25,6 @@ my $errout   = "$dir/stderr.txt";
 my $reqlog   = "$dir/requests.log";
 mkdir $data_dir or die "mkdir $data_dir: $!";
 
-my %departments = (
-    'Engineering & Technology'  => [ 'Engineering', 'Backend' ],
-    'Sales, GTM & Partnerships' => [ 'Sales' ],
-);
-my %depdef = (
-    'Engineering & Technology'  => 'software, data, platform',
-    'Sales, GTM & Partnerships' => 'revenue',
-);
-
 sub _write {
     my ($path, $content) = @_;
     open my $fh, '>', $path or die "$path: $!";
@@ -37,10 +32,23 @@ sub _write {
     close $fh;
 }
 
-_write("$data_dir/departments.json",         encode_json(\%departments));
-_write("$data_dir/dep-defenition.json",      encode_json(\%depdef));
-_write("$data_dir/department-examples.json", encode_json([]));
-_write("$data_dir/department-v2.md",         "Classify the job.\n");
+_write("$data_dir/departments.json",   encode_json({
+    'Engineering & Technology'  => [ 'Engineering', 'Backend' ],
+    'Sales, GTM & Partnerships' => [ 'Sales' ],
+}));
+_write("$data_dir/dep-defenition.json", encode_json({
+    'Engineering & Technology'  => 'software, data, platform',
+    'Sales, GTM & Partnerships' => 'revenue',
+}));
+_write("$data_dir/dep-examples-v1.json", encode_json([]));
+_write("$data_dir/dep-prompt-v2.md",     "Classify the job.\n");
+
+# Minimal wp-world.json for parse-location.pl.
+_write("$data_dir/wp-world.json", encode_json({
+    'world'   => { slugs => [ 'world'   ] },
+    'germany' => { slugs => [ 'germany' ] },
+    'united-states'  => { slugs => [ 'united-states' ] }
+}));
 
 my @rows = (
     [ 'A1', 'Engineering', 'Germany',       '2026-11-01T00:00:00+00:00' ],
@@ -78,7 +86,6 @@ my @responses = (
 
 my $pid = fork;
 die "fork: $!" unless defined $pid;
-
 if ($pid == 0) {
     local $SIG{ALRM} = sub { exit 1 };
     alarm 15;
@@ -96,14 +103,13 @@ if ($pid == 0) {
     close $log;
     exit 0;
 }
-
 END { kill 'TERM', $pid if $pid && $pid > 0 }
 
 sub reap_with_timeout {
     my ($pid, $seconds) = @_;
     my $deadline = time + $seconds;
     while (time < $deadline) {
-        my $got = waitpid($pid, WNOHANG);        # works now thanks to use POSIX
+        my $got = waitpid($pid, WNOHANG);
         return $got if $got == $pid || $got == -1;
         select undef, undef, undef, 0.2;
     }
@@ -149,16 +155,27 @@ my @ids = map { (split /,/, $_)[2] } @lines;
 is_deeply(\@ids, [qw(A1 A3 B1 B2)],
     'branch1 rows first (A1, A3), then branch2 rows (B1, B2)');
 
-my %by_id = map { (split /,/, $_)[2] => $_ } @lines;
+# Parse each row with Text::CSV_XS so quoting doesn't confuse us.
+my %row;
+my $csv = Text::CSV_XS->new({ binary => 1 });
+for my $l (@lines) {
+    $csv->parse($l) or die "parse: " . $csv->error_diag;
+    my @f = $csv->fields;
+    $row{ $f[2] } = \@f;
+}
 
-is(scalar(split /,/, $by_id{A1}), 13, 'A1: 13 cols (branch 1 output)');
-is(scalar(split /,/, $by_id{A3}), 13, 'A3: 13 cols (branch 1 output)');
-is(scalar(split /,/, $by_id{B1}), 15, 'B1: 15 cols (branch 2, group+reason appended)');
-is(scalar(split /,/, $by_id{B2}), 15, 'B2: 15 cols (branch 2, group+reason appended)');
+diag("A1 cols=" . scalar(@{ $row{A1} }) . " B1 cols=" . scalar(@{ $row{B1} })) unless $row{B1};
 
+is(scalar @{ $row{A1} }, 13 + $LOC_COLS, 'A1: input cols + loc cols (branch 1)');
+is(scalar @{ $row{A3} }, 13 + $LOC_COLS, 'A3: input cols + loc cols (branch 1)');
+is(scalar @{ $row{B1} }, 13 + $LOC_COLS + 2, 'B1: + loc cols + group+reason (branch 2)');
+is(scalar @{ $row{B2} }, 13 + $LOC_COLS + 2, 'B2: + loc cols + group+reason (branch 2)');
+
+# Group is appended just before the last column (reason).
+my $grp_idx = 13 + $LOC_COLS;
 for my $id (qw(B1 B2)) {
-    my @f = split /,/, $by_id{$id};
-    is($f[13], 'engineering-technology', "$id: group = engineering-technology");
+    is($row{$id}[$grp_idx], 'engineering-technology',
+       "$id: group = engineering-technology");
 }
 
 unlike($out, qr/^[^\n]*,\Q$_\E,/m, "no stray row $_") for qw(A2 B3 C1 D1);

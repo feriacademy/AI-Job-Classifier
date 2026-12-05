@@ -5,7 +5,6 @@
 #
 #   --days=N      lookback window in days                (default: 90)
 #   --loc=REGEX   case-insensitive regex on location     (default: germany)
-#   --geo=FILE    geo location json file
 #   --dep=GROUP   department group (display name or slug) (default: Engineering & Technology)
 #   --header      drop the first input line (header)
 #   --db=FILE     SQLite cache for LLM results      (default: none = no cache)
@@ -33,7 +32,6 @@ for arg in "$@"; do
         --days=*)   DAYS="${arg#*=}" ;;
         --loc=*)    LOCATION="${arg#*=}" ;;
         --dep=*)    DEPARTMENT="${arg#*=}" ;;
-        --geo=*)    GEODATA="${arg#*=}" ;;
         --db=*)     DB="${arg#*=}" ;;
         --header)   HAS_HEADER=1 ;;
         -h|--help)
@@ -80,8 +78,8 @@ DB_ARG=()
 # Branch 1: recent + location-matched rows already in $DEPARTMENT (col 5).
 # ---------------------------------------------------------------------------
 "${PERL_SCRIPT}/filter-time.pl" -c 11 -d "$DAYS" "${HEADER_ARG[@]}" \
-  | "${PERL_SCRIPT}/parse-location.pl" -c 8 -f "$GEODATA" \
-  | "${PERL_SCRIPT}/filter-loc.pl" -c 17 -m "$LOCATION" \
+  | "${PERL_SCRIPT}/parse-location.pl" -c 8 -f "$DATA_DIR/wp-world.json" \
+  | "${PERL_SCRIPT}/filter-loc.pl" -c 14 -m "$LOCATION" \
   | tee "$TEMP_LOC" \
   | "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "$DEPARTMENT" -c 5
 
@@ -94,5 +92,5 @@ DB_ARG=()
       -d "$DATA_DIR/dep-defenition.json" \
       -p "$DATA_DIR/dep-prompt-v2.md" \
       -tc 4 -dc 5 -rc 6 \
-  | "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "$DEPARTMENT" -c 14
+  | "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "$DEPARTMENT" -c 16
 

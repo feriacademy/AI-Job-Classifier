@@ -49,9 +49,9 @@ while (my $line = <STDIN>) {
 
 		$csv->parse($line) or die "Invalid CSV: $line\n";
 		my @list = $csv->fields;
-		$list[16] = parse_location($list[$col] // '');
-		$list[17] = parse_arrangment($list[$col] // '',$list[$col+1] // '',$list[$col+2] // '');
-    	$outCsv->combine(@list);
+		my $location = parse_location($list[$col] // '');
+		my $arrangment = parse_arrangment($list[$col] // '',$list[$col+1] // '',$list[$col+2] // '');
+    	$outCsv->combine(@list, $location // '', $arrangment // '');
     	print $outCsv->string() . "\n";
         1;
     };
