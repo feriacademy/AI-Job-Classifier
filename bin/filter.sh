@@ -78,7 +78,7 @@ DB_ARG=()
 # Branch 1: recent + location-matched rows already in $DEPARTMENT (col 5).
 # ---------------------------------------------------------------------------
 "${PERL_SCRIPT}/filter-time.pl" -c 11 -d "$DAYS" "${HEADER_ARG[@]}" \
-  | "${PERL_SCRIPT}/parse-location.pl" -c 8 -f "$DATA_DIR/wp-world.json" \
+  | "${PERL_SCRIPT}/parse-location.pl" -c 8 -f "$DATA_DIR/wp-base-world-53.json" \
   | "${PERL_SCRIPT}/filter-loc.pl" -c 14 -m "$LOCATION" \
   | tee "$TEMP_LOC" \
   | "${PERL_SCRIPT}/filter-dep.pl" -dep "$DATA_DIR/departments.json" -g "$DEPARTMENT" -c 5
