@@ -15,6 +15,9 @@ use Cwd qw(realpath);
 use Data::Dumper;
 use Cache;
 
+binmode STDIN,  ':encoding(UTF-8)';
+binmode STDOUT, ':encoding(UTF-8)';
+
 # Inputs (1-based CLI): title, location, isRemote, workplaceType
 # Outputs (cols 14..18): arrangement, scope, countries, regions, reason
 # Classification only. Filtering happens in the shell via filter-loc.pl.

@@ -1,7 +1,11 @@
 #!/usr/bin/perl -w
 use strict;
 use warnings;
+use utf8;
 use JSON::PP qw(decode_json);
+
+binmode STDIN,  ':encoding(UTF-8)';
+binmode STDOUT, ':encoding(UTF-8)';
 
 my ($depfile, $department);
 while (@ARGV) {

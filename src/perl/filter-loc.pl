@@ -2,10 +2,14 @@
 
 use strict;
 use warnings;
+use utf8;
 
 use JSON::PP qw(encode_json decode_json);
 use Data::Dumper;
 use Text::CSV_XS;
+
+binmode STDIN,  ':encoding(UTF-8)';
+binmode STDOUT, ':encoding(UTF-8)';
 
 my ($match, $col);
 

@@ -16,6 +16,9 @@ use Cwd qw(realpath);
 
 use DepCache;
 
+binmode STDIN,  ':encoding(UTF-8)';
+binmode STDOUT, ':encoding(UTF-8)';
+
 my ($model, $ollamaURL, $examplesPath, $departmentPath, $promptPath,$dbPath);
 my ($titleCol, $depCol, $teamCol) = (4, 5, 6); # 1-based defaults: title, department, team
 
