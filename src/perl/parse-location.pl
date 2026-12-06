@@ -71,6 +71,11 @@ sub parse_location {
 		for my $loc (@{$$result{'locations'}}) {
 			push @locList, $$loc{'country'} . (exists $$loc{'state'}? ':' . $$loc{'state'}: '');
 		}
+		for my $eqvocal (@{$$result{'equivocals'}}) {
+			for my $loc (@$eqvocal) {
+				push @locList, $$loc{'country'} . (exists $$loc{'state'}? ':' . $$loc{'state'}: '');
+			}
+		}
 		$output = join('|', @locList);
 	}
 	else {
