@@ -4954,7 +4954,7 @@
       },
       "san-jose" : {
          "slugs" : [
-            "san-jose-cr",
+            "san-jose",
             "cr-08"
          ]
       },
@@ -24658,6 +24658,7 @@
             "palo-alto",
             "palo-alto-ca",
             "mountain-view-ca",
+            "san-jose",
             "san-jose-ca",
             "el-segundo-ca",
             "long-beach-ca",

@@ -1,489 +1,826 @@
 package LocationSlugParser;
 
+=pod
+# LocationSlugParser
+
+`LocationSlugParser` parses concatenated location slugs against a hierarchical
+location dictionary. It supports aliases at every hierarchy level, multi-place
+strings, country and parent context, and ambiguous aliases.
+
+## Usage
+
+```perl
+use LocationSlugParser;
+
+my $parser = LocationSlugParser->new(
+    file   => 'locations.json',
+    levels => {
+        1 => 'country',
+        2 => 'state',
+        3 => 'city',
+    },
+);
+
+my $result = $parser->parse('san-francisco-ca-new-york-city-ny');
+```
+
+A hash reference can be passed instead of a file:
+
+```perl
+my $parser = LocationSlugParser->new(
+    data   => $location_data,
+    levels => { 1 => 'country', 2 => 'state', 3 => 'city' },
+);
+```
+
+Only values in explicit `slugs` arrays are searchable. JSON object keys define
+the canonical hierarchy returned in each result; they are not added as aliases.
+
+## Matching behaviour
+
+The parser builds two tries from the dictionary:
+
+- A top-down trie for ancestor-to-descendant sequences.
+- A bottom-up trie for descendant-to-ancestor sequences.
+
+Each trie contains single-node aliases and hierarchy sequences beginning at any
+level. It includes contiguous path sequences (for example,
+`country-state-city` and `city-state-country`) and direct ancestor/descendant
+pairs. The latter preserve qualified forms such as `city-country` when an
+intermediate state or region exists in the hierarchy.
+
+Input is scanned from left to right. At each unmatched token, both tries are
+checked and the longest match is selected. The scanner then advances past the
+entire matched span. **A token consumed by one match is never reused in a later
+match.** This prevents suffixes such as `ca`, `ms`, and `tn` from being
+misinterpreted as separate country aliases after they have already been used as
+part of a city/state sequence.
+
+The `matched-slug` result field contains the complete normalized input sequence
+that was consumed, not just one of the component aliases.
+
+## Results
+
+The parser returns:
+
+```perl
+{
+    status     => 'resolved', # resolved, partial, unresolved, or empty
+    locations  => [ ... ],
+    equivocals => [ ... ],
+    unresolved => [ ... ],
+}
+```
+
+A match with multiple valid interpretations is kept in one `equivocals` group.
+A known match plus unrecognised tokens produces `partial`; unrecognised-only
+input produces `unresolved`. Workplace qualifiers such as `remote` are ignored
+when they are not part of a recognised slug.
+
+Parent locations are collapsed when a more specific child location is also
+matched. Explicit country and parent aliases can provide context to disambiguate
+nearby matches without creating duplicate parent results.
+
+## Tests
+
+Run the test suite from this directory:
+
+```sh
+prove -v t/LocationSlugParser.t
+```
+=cut
+
 use strict;
 use warnings;
 use utf8;
+
 use JSON::PP qw(decode_json);
 use Unicode::Normalize qw(NFD);
 
-our $VERSION = '0.1.0';
+our $VERSION = '0.5.0';
+
+# These words are ignored only when they are not part of a recognised slug.
+my %IGNORED_TOKEN = map { $_ => 1 } qw(
+    and any anywhere at from home hybrid in locations multiple office
+    on remote site onsite or work within
+);
 
 sub new {
     my ($class, %args) = @_;
 
-    my $data = $args{data};
-    if (!$data && $args{file}) {
-        open my $fh, '<:encoding(UTF-8)', $args{file}
-            or die "Cannot open $args{file}: $!";
-        local $/;
-        $data = decode_json(<$fh>);
-        close $fh;
-    }
-    die "Pass either data => HASH or file => PATH" unless ref($data) eq 'HASH';
+    my $data = _load_dictionary(%args);
+    my $levels = $args{levels} || { 1 => 'country', 2 => 'state' };
+
+    die "levels must be a HASH reference\n" unless ref($levels) eq 'HASH';
 
     my $self = bless {
-        exact       => {},
-        country_trie => {},
-        area_trie    => {},
-        area_by_alias => {},
+        levels          => { %$levels },
+        top_down_trie   => {},
+        bottom_up_trie  => {},
     }, $class;
 
-    $self->_build_indexes($data);
+    $self->_index_dictionary($data);
     return $self;
 }
 
-# Public API:
-#   my $result = $parser->parse($raw_slug);
-# Returns:
-#   { status => resolved|partial|unresolved|empty,
-#     locations => [{ country => 'germany', state => 'hesse' }, ...],
-#     unresolved => ['unknown-token', ...] }
 sub parse {
     my ($self, $raw) = @_;
-    my $slug = _normalize($raw // '');
 
-    return { status => 'empty', locations => [], unresolved => [] }
-        unless length $slug;
+    my $normalized = _normalize($raw // '');
+    return _empty_result() unless length $normalized;
 
-    # Fast path: known complete slug. Preserve collisions as multiple candidates;
-    # never let a later JSON entry overwrite an earlier one.
-    if (my $known = $self->{exact}{$slug}) {
-        my @countries = _unique(map { $_->{country} } @$known);
-        if (@countries > 1) {
-            return {
-                status     => 'unresolved',
-                locations  => [],
-                unresolved => [$slug],
-            };
+    my @tokens = split /-+/, $normalized;
+    return _empty_result() unless @tokens;
+
+    # Each input token can belong to at most one match. At every unmatched
+    # position, compare both directional tries and take the longest match.
+    my @matches = $self->_scan_tokens(\@tokens);
+
+    # Context is applied after matching. It can narrow ambiguous candidates,
+    # but it never changes which input tokens were consumed by a match.
+    my $used_country_anchors = _apply_country_context(\@matches);
+    _apply_area_hierarchy_contexts(\@matches);
+
+    my @unresolved = _unmatched_tokens(\@tokens, \@matches);
+
+    # Explicit parent aliases remain recognised, but a more specific child
+    # result replaces a redundant parent result in the public output.
+    _remove_redundant_parents(\@matches);
+
+    @matches = grep {
+        my $match_id = _match_id($_);
+        !($used_country_anchors->{$match_id} && _is_country_only_match($_));
+    } @matches;
+
+    @matches = sort {
+        $a->{start} <=> $b->{start}
+            || $a->{end} <=> $b->{end}
+            || $a->{alias} cmp $b->{alias}
+    } @matches;
+
+    return _build_result(\@matches, \@unresolved);
+}
+
+# ---------------------------------------------------------------------------
+# Dictionary loading and indexing
+# ---------------------------------------------------------------------------
+
+sub _load_dictionary {
+    my (%args) = @_;
+
+    return $args{data} if ref($args{data}) eq 'HASH';
+
+    die "Pass either data => HASH or file => PATH\n" unless $args{file};
+
+    open my $fh, '<:encoding(UTF-8)', $args{file}
+        or die "Cannot open $args{file}: $!\n";
+
+    local $/;
+    my $data = decode_json(<$fh>);
+    close $fh;
+
+    die "The location dictionary must have a HASH at its root\n"
+        unless ref($data) eq 'HASH';
+
+    return $data;
+}
+
+sub _index_dictionary {
+    my ($self, $data) = @_;
+
+    for my $country_key (sort keys %$data) {
+        my $country_node = $data->{$country_key};
+        next unless ref($country_node) eq 'HASH';
+
+        my $country_record = $self->_make_record([ [ 1, $country_key ] ]);
+        my $country_node_info = {
+            depth  => 1,
+            key    => $country_key,
+            record => $country_record,
+            slugs  => _node_slugs($country_node),
+        };
+
+        my @path = ($country_node_info);
+        $self->_index_path_sequences(\@path);
+        $self->_walk_areas($country_node, \@path, 2);
+    }
+}
+
+sub _walk_areas {
+    my ($self, $node, $path, $depth) = @_;
+
+    for my $key (sort keys %$node) {
+        next if $key eq 'slugs';
+
+        my $child = $node->{$key};
+        next unless ref($child) eq 'HASH';
+
+        my @record_path = map {
+            [ $_->{depth}, $_->{key} ]
+        } @$path;
+        push @record_path, [ $depth, $key ];
+
+        my $child_info = {
+            depth  => $depth,
+            key    => $key,
+            record => $self->_make_record(\@record_path),
+            slugs  => _node_slugs($child),
+        };
+
+        my @child_path = (@$path, $child_info);
+        $self->_index_path_sequences(\@child_path);
+        $self->_walk_areas($child, \@child_path, $depth + 1);
+    }
+}
+
+sub _node_slugs {
+    my ($node) = @_;
+    my %seen;
+
+    return [ grep { length($_) && !$seen{$_}++ }
+        map { _normalize($_) }
+        @{ _as_array($node->{slugs}) }
+    ];
+}
+
+sub _index_path_sequences {
+    my ($self, $path) = @_;
+    my $last = $#$path;
+
+    # Every explicit slug can match on its own at any hierarchy level.
+    my $current = $path->[$last];
+    _insert_sequence($self->{top_down_trie},  [ $current ], $current->{record});
+    _insert_sequence($self->{bottom_up_trie}, [ $current ], $current->{record});
+
+    # Add every contiguous ancestor-to-descendant sequence in both orders.
+    # For example: country-state-city and city-state-country.
+    for my $start (0 .. $last - 1) {
+        my @top_down = @$path[$start .. $last];
+        my @bottom_up = reverse @top_down;
+
+        _insert_sequence(
+            $self->{top_down_trie},
+            \@top_down,
+            $current->{record},
+        );
+        _insert_sequence(
+            $self->{bottom_up_trie},
+            \@bottom_up,
+            $current->{record},
+        );
+
+        # Preserve qualified aliases such as city-country when the hierarchy
+        # has intermediate levels (for example city -> state -> country).
+        # These endpoint pairs are also indexed in both directions.
+        if ($last - $start > 1) {
+            my @endpoints = ($path->[$start], $current);
+            _insert_sequence(
+                $self->{top_down_trie},
+                \@endpoints,
+                $current->{record},
+            );
+            _insert_sequence(
+                $self->{bottom_up_trie},
+                [ reverse @endpoints ],
+                $current->{record},
+            );
         }
-        return {
-            status     => 'resolved',
-            locations  => _dedupe_locations($known),
-            unresolved => [],
+    }
+}
+
+sub _insert_sequence {
+    my ($trie, $nodes, $result_record) = @_;
+
+    # A sequence cannot be formed when one of its hierarchy nodes has no
+    # explicit slugs. Endpoint pairs above still allow a qualified match that
+    # skips such an intermediate node.
+    return if grep { !@{ $_->{slugs} } } @$nodes;
+
+    my @mentioned_depths = map { $_->{depth} } @$nodes;
+    _insert_slug_combinations(
+        $trie,
+        $nodes,
+        $result_record,
+        \@mentioned_depths,
+        0,
+        [],
+    );
+}
+
+sub _insert_slug_combinations {
+    my ($trie, $nodes, $record, $mentioned_depths, $index, $chosen) = @_;
+
+    if ($index == @$nodes) {
+        my $alias = join '-', @$chosen;
+        _add_trie_candidate($trie, $alias, $record, $mentioned_depths);
+        return;
+    }
+
+    for my $slug (@{ $nodes->[$index]{slugs} }) {
+        push @$chosen, $slug;
+        _insert_slug_combinations(
+            $trie,
+            $nodes,
+            $record,
+            $mentioned_depths,
+            $index + 1,
+            $chosen,
+        );
+        pop @$chosen;
+    }
+}
+
+sub _make_record {
+    my ($self, $path) = @_;
+
+    my (%fields, @canonical_path);
+    for my $part (@$path) {
+        my ($depth, $value) = @$part;
+        my $field = $self->{levels}{$depth} // "level-$depth";
+        my $canonical = _normalize($value);
+
+        $fields{$field} = $canonical;
+        push @canonical_path, $canonical;
+    }
+
+    return {
+        fields     => \%fields,
+        country_id => $canonical_path[0],
+        depth      => scalar @canonical_path,
+        path       => \@canonical_path,
+    };
+}
+
+# ---------------------------------------------------------------------------
+# Trie matching
+# ---------------------------------------------------------------------------
+
+sub _scan_tokens {
+    my ($self, $tokens) = @_;
+    my @matches;
+    my $position = 0;
+
+    while ($position <= $#$tokens) {
+        my ($top_end, $top_terminal) = _longest_match(
+            $self->{top_down_trie}, $tokens, $position,
+        );
+        my ($bottom_end, $bottom_terminal) = _longest_match(
+            $self->{bottom_up_trie}, $tokens, $position,
+        );
+
+        my $best_end = _later_end($top_end, $bottom_end);
+        if (!defined $best_end) {
+            $position++;
+            next;
+        }
+
+        my @candidates;
+        push @candidates, _terminal_candidates($top_terminal)
+            if defined $top_end && $top_end == $best_end;
+        push @candidates, _terminal_candidates($bottom_terminal)
+            if defined $bottom_end && $bottom_end == $best_end;
+
+        my $alias = join '-', @$tokens[$position .. $best_end];
+        push @matches, {
+            start      => $position,
+            end        => $best_end,
+            alias      => $alias,
+            candidates => [ _dedupe_candidates(@candidates) ],
+        };
+
+        # Consumed tokens are never considered again, even if a suffix is
+        # independently a valid country or region alias.
+        $position = $best_end + 1;
+    }
+
+    return @matches;
+}
+
+sub _later_end {
+    my ($left, $right) = @_;
+    return $right unless defined $left;
+    return $left unless defined $right;
+    return $left > $right ? $left : $right;
+}
+
+sub _longest_match {
+    my ($trie, $tokens, $start) = @_;
+    my $node = $trie;
+    my ($best_end, $best_terminal);
+
+    for my $index ($start .. $#$tokens) {
+        my $token = $tokens->[$index];
+        last unless exists $node->{$token};
+
+        $node = $node->{$token};
+        if ($node->{_candidates}) {
+            $best_end = $index;
+            $best_terminal = $node;
+        }
+    }
+
+    return ($best_end, $best_terminal);
+}
+
+sub _terminal_candidates {
+    my ($terminal) = @_;
+    return () unless $terminal && $terminal->{_candidates};
+
+    return map {
+        my $stored = $terminal->{_candidates}{$_};
+        {
+            record           => $stored->{record},
+            mentioned_depths => { %{ $stored->{mentioned_depths} } },
+        }
+    } sort keys %{ $terminal->{_candidates} };
+}
+
+sub _add_trie_candidate {
+    my ($trie, $alias, $record, $mentioned_depths) = @_;
+    my $node = $trie;
+
+    for my $token (split /-+/, $alias) {
+        $node = ($node->{$token} ||= {});
+    }
+
+    my $record_key = _record_key($record);
+    my $candidate = $node->{_candidates}{$record_key} ||= {
+        record            => $record,
+        mentioned_depths => {},
+    };
+
+    $candidate->{mentioned_depths}{$_} = 1 for @$mentioned_depths;
+}
+
+# ---------------------------------------------------------------------------
+# Context and hierarchy resolution
+# ---------------------------------------------------------------------------
+
+sub _apply_country_context {
+    my ($matches) = @_;
+    my @anchors;
+
+    for my $match (@$matches) {
+        my @country_mentions = grep {
+            $_->{mentioned_depths}{1}
+        } @{ $match->{candidates} };
+
+        next unless @country_mentions;
+
+        # A one-token alias such as "Georgia" can mean either a country or a
+        # state. Do not treat that ambiguous token as a country anchor.
+        my $is_single_token = $match->{start} == $match->{end};
+        my $has_non_country_candidate = grep {
+            $_->{record}{depth} > 1
+        } @{ $match->{candidates} };
+        next if $is_single_token && $has_non_country_candidate;
+
+        my %country_ids = map {
+            $_->{record}{country_id} => 1
+        } @country_mentions;
+
+        push @anchors, {
+            match       => $match,
+            country_ids => [ sort keys %country_ids ],
         };
     }
 
-    my @tokens = grep { length } split /-+/, $slug;
-    my @anchors = $self->_country_anchors(\@tokens);
+    my %used_country_anchors;
 
-    my (@locations, @unresolved);
-    my $cursor = 0;
-    my $last_country;
+    for my $target (@$matches) {
+        my @nearby_anchors = grep {
+            _match_id($_->{match}) ne _match_id($target)
+        } @anchors;
+        next unless @nearby_anchors;
 
-    for my $anchor (@anchors) {
-        my @segment = @tokens[$cursor .. $anchor->{start} - 1]
-            if $anchor->{start} > $cursor;
-        @segment = () unless @segment;
+        my %all_country_ids = map {
+            $_ => 1
+        } map { @{ $_->{country_ids} } } @nearby_anchors;
 
-        my ($found, $unknown) = $self->_parse_area_segment(\@segment, $anchor->{country});
-        push @locations, @$found;
-        push @unresolved, @$unknown;
+        my @selected_anchors;
+        if (keys(%all_country_ids) == 1) {
+            @selected_anchors = @nearby_anchors;
+        }
+        else {
+            my @ranked = map {
+                [ _distance($target, $_->{match}), $_ ]
+            } @nearby_anchors;
+            @ranked = sort { $a->[0] <=> $b->[0] } @ranked;
 
-        if (defined $anchor->{country}) {
-            # The country itself is explicit. If no state/city could be extracted,
-            # retain country-level information rather than losing a valid country hit.
-            if (!grep { $_->{country} eq $anchor->{country} } @$found) {
-                push @locations, { country => $anchor->{country} };
-            }
-            $last_country = $anchor->{country};
-        } else {
-            # A country alias that identifies multiple countries is not safe to guess.
-            push @unresolved, $anchor->{alias};
+            my $nearest_distance = $ranked[0][0];
+            @selected_anchors = map { $_->[1] }
+                grep { $_->[0] == $nearest_distance } @ranked;
         }
 
-        $cursor = $anchor->{end} + 1;
+        my %context_countries = map {
+            $_ => 1
+        } map { @{ $_->{country_ids} } } @selected_anchors;
+
+        my @compatible = grep {
+            $context_countries{ $_->{record}{country_id} }
+        } @{ $target->{candidates} };
+
+        # Context narrows a match only when at least one candidate is
+        # compatible. Otherwise retain the original interpretations.
+        next unless @compatible;
+
+        $target->{candidates} = [ _dedupe_candidates(@compatible) ];
+        $used_country_anchors{ _match_id($_->{match}) } = 1
+            for @selected_anchors;
     }
 
-    # Parse a trailing segment too. This supports country-first strings such as
-    # "germany-berlin" while ignoring trailing words like "remote" and "or".
-    if ($cursor <= $#tokens) {
-        my @tail = @tokens[$cursor .. $#tokens];
-        my ($found, $unknown) = $self->_parse_area_segment(\@tail, $last_country);
-        push @locations, @$found;
-        push @unresolved, @$unknown;
+    return \%used_country_anchors;
+}
+
+sub _apply_area_hierarchy_contexts {
+    my ($matches) = @_;
+
+    # A separate parent alias can disambiguate a child alias when the input
+    # contains intervening text that prevents a single composite match.
+    for my $child_match (@$matches) {
+        my @parent_matches;
+
+        for my $possible_parent (@$matches) {
+            next if _match_id($possible_parent) eq _match_id($child_match);
+
+            my @parent_records = grep {
+                my $parent = $_->{record};
+                scalar grep {
+                    _is_ancestor($parent, $_->{record})
+                } @{ $child_match->{candidates} }
+            } @{ $possible_parent->{candidates} };
+
+            next unless @parent_records;
+
+            push @parent_matches, {
+                distance => _distance($child_match, $possible_parent),
+                records  => [ map { $_->{record} } @parent_records ],
+            };
+        }
+
+        next unless @parent_matches;
+
+        @parent_matches = sort {
+            $a->{distance} <=> $b->{distance}
+        } @parent_matches;
+
+        my $nearest_distance = $parent_matches[0]{distance};
+        my @nearest_parents = map { @{ $_->{records} } }
+            grep { $_->{distance} == $nearest_distance } @parent_matches;
+        @nearest_parents = _dedupe_records(@nearest_parents);
+
+        my @compatible_children = grep {
+            my $child = $_->{record};
+            scalar grep { _is_ancestor($_, $child) } @nearest_parents
+        } @{ $child_match->{candidates} };
+
+        $child_match->{candidates} = [ _dedupe_candidates(@compatible_children) ]
+            if @compatible_children;
     }
 
-    @locations = @{ _dedupe_locations(\@locations) };
-    @unresolved = _unique(@unresolved);
+    # Preserve only parent interpretations that actually qualify a matched
+    # child. This is useful when an alias is ambiguous at several levels.
+    for my $parent_match (@$matches) {
+        my @compatible_parents = grep {
+            my $parent = $_->{record};
+            my $has_child = 0;
 
-    my $status = @unresolved
-        ? (@locations ? 'partial' : 'unresolved')
-        : (@locations ? 'resolved' : 'empty');
+            for my $child_match (@$matches) {
+                next if _match_id($child_match) eq _match_id($parent_match);
+
+                if (grep { _is_ancestor($parent, $_->{record}) }
+                    @{ $child_match->{candidates} }) {
+                    $has_child = 1;
+                    last;
+                }
+            }
+
+            $has_child;
+        } @{ $parent_match->{candidates} };
+
+        $parent_match->{candidates} = [ _dedupe_candidates(@compatible_parents) ]
+            if @compatible_parents;
+    }
+}
+
+sub _remove_redundant_parents {
+    my ($matches) = @_;
+
+    for my $parent_match (@$matches) {
+        my @kept;
+
+        CANDIDATE:
+        for my $parent_candidate (@{ $parent_match->{candidates} }) {
+            my $parent = $parent_candidate->{record};
+
+            for my $child_match (@$matches) {
+                next if _match_id($child_match) eq _match_id($parent_match);
+
+                for my $child_candidate (@{ $child_match->{candidates} }) {
+                    my $child = $child_candidate->{record};
+                    next unless $child->{depth} > $parent->{depth};
+                    next unless _is_ancestor($parent, $child);
+                    next CANDIDATE;
+                }
+            }
+
+            push @kept, $parent_candidate;
+        }
+
+        $parent_match->{candidates} = \@kept;
+    }
+
+    @$matches = grep { @{ $_->{candidates} } } @$matches;
+}
+
+sub _is_ancestor {
+    my ($parent, $child) = @_;
+
+    return 0 if $parent->{depth} >= $child->{depth};
+
+    for my $index (0 .. $#{ $parent->{path} }) {
+        return 0 if $parent->{path}[$index] ne $child->{path}[$index];
+    }
+
+    return 1;
+}
+
+sub _is_country_only_match {
+    my ($match) = @_;
+    return !grep { $_->{record}{depth} > 1 } @{ $match->{candidates} };
+}
+
+# ---------------------------------------------------------------------------
+# Result construction and helpers
+# ---------------------------------------------------------------------------
+
+sub _unmatched_tokens {
+    my ($tokens, $matches) = @_;
+    my @covered = (0) x @$tokens;
+
+    for my $match (@$matches) {
+        $covered[$_] = 1 for $match->{start} .. $match->{end};
+    }
+
+    my @unknown;
+    for my $index (0 .. $#$tokens) {
+        next if $covered[$index];
+        next if $IGNORED_TOKEN{ $tokens->[$index] };
+        push @unknown, $tokens->[$index];
+    }
+
+    my %seen;
+    return grep { !$seen{$_}++ } @unknown;
+}
+
+sub _build_result {
+    my ($matches, $unresolved) = @_;
+    my (@locations, @equivocals);
+
+    for my $match (@$matches) {
+        my @records = _most_specific_records(
+            _dedupe_records(map { $_->{record} } @{ $match->{candidates} || [] })
+        );
+        next unless @records;
+
+        my @public = map {
+            +{
+                %{ $_->{fields} },
+                'matched-slug' => $match->{alias},
+            }
+        } @records;
+
+        if (@public > 1) {
+            push @equivocals, \@public;
+        }
+        else {
+            push @locations, $public[0];
+        }
+    }
+
+    @locations = _dedupe_public(@locations);
+
+    my $has_location = @locations || @equivocals;
+    my $status = @$unresolved
+        ? ($has_location ? 'partial' : 'unresolved')
+        : ($has_location ? 'resolved' : 'empty');
 
     return {
         status     => $status,
         locations  => \@locations,
-        unresolved => \@unresolved,
+        equivocals => \@equivocals,
+        unresolved => [ @$unresolved ],
     };
 }
 
-sub _build_indexes {
-    my ($self, $data) = @_;
+sub _most_specific_records {
+    my (@records) = @_;
+    my @specific;
 
-    my @country_aliases;
-
-    for my $country (sort keys %$data) {
-        my $country_data = $data->{$country};
-        next unless ref($country_data) eq 'HASH';
-
-        my $country_key = _normalize($country);
-        _add_candidate($self->{exact}, $country_key, { country => $country_key });
-        push @country_aliases, [$country_key, $country_key];
-
-        for my $alias (@{ _as_array($country_data->{slugs}) }) {
-            my $normal = _normalize($alias);
-            next unless length $normal;
-            _add_candidate($self->{exact}, $normal, { country => $country_key });
-
-            # A root slug such as "vietnam-remote" is an exact alias, not a
-            # country anchor inside a larger concatenated string.
-            next if $normal =~ /(?:^|-)(?:remote|hybrid|onsite|on-site)(?:-|$)/;
-            push @country_aliases, [$normal, $country_key];
-        }
-
-        for my $state (sort keys %$country_data) {
-            next if $state eq 'slugs';
-            my $state_data = $country_data->{$state};
-            next unless ref($state_data) eq 'HASH';
-
-            my $state_key = _normalize($state);
-            my $candidate = { country => $country_key, state => $state_key };
-
-            _add_candidate($self->{exact}, $state_key, $candidate);
-            _add_candidate($self->{area_by_alias}, $state_key,
-                { %$candidate, kind => 'state' });
-
-            for my $alias (@{ _as_array($state_data->{slugs}) }) {
-                my $normal = _normalize($alias);
-                next unless length $normal;
-
-                _add_candidate($self->{exact}, $normal, $candidate);
-                _add_candidate($self->{area_by_alias}, $normal,
-                    { %$candidate, kind => 'place' });
-
-                # Also index a child slug with its trailing country alias removed.
-                # Example: "hanoi-vietnam" becomes the area alias "hanoi".
-                my $short = _strip_country_suffix($normal, $country_key, \@country_aliases);
-                if (defined $short && length $short) {
-                    _add_candidate($self->{area_by_alias}, $short,
-                        { %$candidate, kind => 'place' });
-                }
-            }
-        }
-    }
-
-    # Country aliases are collected before the tries are built, so child slugs
-    # encountered early can still be stripped using every country's aliases.
-    # Rebuild area aliases to add suffix-stripped variants with the full alias list.
-    for my $country (sort keys %$data) {
-        my $country_data = $data->{$country};
-        next unless ref($country_data) eq 'HASH';
-        my $country_key = _normalize($country);
-
-        for my $state (grep { $_ ne 'slugs' } sort keys %$country_data) {
-            my $state_data = $country_data->{$state};
-            next unless ref($state_data) eq 'HASH';
-            my $candidate = {
-                country => $country_key,
-                state   => _normalize($state),
-                kind    => 'place',
-            };
-            for my $alias (@{ _as_array($state_data->{slugs}) }) {
-                my $normal = _normalize($alias);
-                my $short = _strip_country_suffix($normal, $country_key, \@country_aliases);
-                _add_candidate($self->{area_by_alias}, $short, $candidate)
-                    if defined($short) && length($short);
-            }
-        }
-    }
-
-    # Only add a short country alias as a parser anchor if it is not itself a
-    # generic connector/reserved word.
-    for my $entry (@country_aliases) {
-        my ($alias, $country) = @$entry;
-        next unless length $alias;
-        _trie_add($self->{country_trie}, $alias, { country => $country });
-    }
-
-    for my $alias (keys %{ $self->{area_by_alias} }) {
-        next unless length $alias;
-        for my $candidate (@{ $self->{area_by_alias}{$alias} }) {
-            my @parts = split /-/, $alias;
-            my $short_state_code = @parts == 1 && length($alias) == 2
-                && defined $candidate->{state};
-            next if _is_reserved_only_alias($alias) && !$short_state_code;
-            _trie_add($self->{area_trie}, $alias, $candidate);
-        }
-    }
-}
-
-sub _country_anchors {
-    my ($self, $tokens) = @_;
-    my @raw;
-
-    for (my $i = 0; $i < @$tokens;) {
-        my ($end, $values) = _longest_trie_match($self->{country_trie}, $tokens, $i);
-        if (defined $end) {
-            my @countries = _unique(map { $_->{country} } @$values);
-            push @raw, {
-                start     => $i,
-                end       => $end,
-                countries => \@countries,
-                alias     => join('-', @$tokens[$i .. $end]),
-            };
-            $i = $end + 1;
-        } else {
-            $i++;
-        }
-    }
-
-    # Disambiguate country/state homonyms. For example, "georgia" can be a
-    # country, but in "atlanta-georgia-united-states" it is a US state.
-    my @anchors;
     CANDIDATE:
-    for my $candidate (@raw) {
-        my $alias = $candidate->{alias};
-        my $area_values = $self->{area_by_alias}{$alias} || [];
-
-        for my $area (@$area_values) {
-            my $area_country = $area->{country};
-            next if grep { $_ eq $area_country } @{ $candidate->{countries} };
-
-            my $later_country = 0;
-            for my $later (@raw) {
-                next unless $later->{start} > $candidate->{end};
-                $later_country = 1
-                    if grep { $_ eq $area_country } @{ $later->{countries} };
-            }
-            next unless $later_country;
-
-            # Require positive local context before treating the homonym as a
-            # state. "Atlanta-Georgia-USA" is supported; "Georgia-USA" alone
-            # could still mean two countries.
-            my $prior_support = 0;
-            for my $start (0 .. $candidate->{start} - 1) {
-                my ($end, $prior_values) = _longest_trie_match(
-                    $self->{area_trie}, $tokens, $start
-                );
-                next unless defined($end) && $end < $candidate->{start};
-                $prior_support = 1 if grep {
-                    ($_->{country} // '') eq $area_country
-                        && ($_->{state} // '') eq ($area->{state} // '')
-                        && ($_->{kind} // '') eq 'place'
-                } @$prior_values;
-                last if $prior_support;
-            }
-            next CANDIDATE if $prior_support;
+    for my $record (@records) {
+        for my $other (@records) {
+            next if _record_key($other) eq _record_key($record);
+            next unless $other->{depth} > $record->{depth};
+            next unless _is_ancestor($record, $other);
+            next CANDIDATE;
         }
-        my %resolved = %$candidate;
-        if (@{ $candidate->{countries} } == 1) {
-            $resolved{country} = $candidate->{countries}[0];
-        }
-        push @anchors, \%resolved;
+
+        push @specific, $record;
     }
 
-    # If two surviving anchors overlap, retain the first (longest-at-position
-    # matching already removes most overlaps).
-    return @anchors;
+    return @specific;
 }
 
-sub _parse_area_segment {
-    my ($self, $tokens, $expected_country) = @_;
-    my (@found, @unknown);
-    return (\@found, \@unknown) unless @$tokens;
+sub _empty_result {
+    return {
+        status     => 'empty',
+        locations  => [],
+        equivocals => [],
+        unresolved => [],
+    };
+}
 
-    my @clean = @$tokens;
-    return (\@found, \@unknown) unless @clean;
+sub _dedupe_candidates {
+    my %by_record;
 
-    my $i = 0;
-    my $previous_was_place = 0;
+    for my $candidate (@_) {
+        my $key = _record_key($candidate->{record});
+        my $stored = $by_record{$key} ||= {
+            record            => $candidate->{record},
+            mentioned_depths => {},
+        };
 
-    while ($i < @clean) {
-        my ($end, $values, $alias) = _longest_area_match(
-            $self->{area_trie}, \@clean, $i, $previous_was_place
-        );
-
-        if (defined $end) {
-            my @candidates = @$values;
-            my @countries = _unique(map { $_->{country} } @candidates);
-            my @matching = @candidates;
-
-            # A unique city/state mapping is stronger than the position of a
-            # later country anchor. Use the anchor only to disambiguate homonyms.
-            if (@countries > 1) {
-                @matching = defined($expected_country)
-                    ? grep { $_->{country} eq $expected_country } @candidates
-                    : ();
-            }
-
-            if (!@matching) {
-                push @unknown, $alias;
-                $previous_was_place = 0;
-            } else {
-                push @found, map {
-                    my %copy = (country => $_->{country});
-                    $copy{state} = $_->{state} if defined $_->{state};
-                    \%copy;
-                } @matching;
-                $previous_was_place = grep { ($_->{kind} // '') eq 'place' } @matching;
-            }
-            $i = $end + 1;
-        } else {
-            # Connectors and workplace words are ignored only after attempting
-            # an alias match, so aliases such as "hanoi-or-ho-chi-minh-city"
-            # remain matchable. A two-letter state code is only accepted after
-            # a recognized place alias.
-            push @unknown, $clean[$i] unless _is_connector($clean[$i]);
-            $previous_was_place = 0 unless _is_connector($clean[$i]);
-            $i++;
-        }
+        $stored->{mentioned_depths}{$_} = 1
+            for keys %{ $candidate->{mentioned_depths} || {} };
     }
 
-    return (_dedupe_locations(\@found), \@unknown);
+    return map { $by_record{$_} } sort keys %by_record;
 }
 
-sub _longest_area_match {
-    my ($trie, $tokens, $start, $previous_was_place) = @_;
-    my $node = $trie;
-    my ($best_end, $best_values, $best_alias);
-
-    for (my $i = $start; $i < @$tokens; $i++) {
-        last unless exists $node->{ $tokens->[$i] };
-        $node = $node->{ $tokens->[$i] };
-        next unless $node->{_values};
-
-        my @values = @{ $node->{_values} };
-        # A standalone two-letter state code is only meaningful after a place
-        # name. A longer composite alias (for example "new-york-ny") is safe.
-        next if $i == $start && length($tokens->[$i]) == 2 && !$previous_was_place;
-
-        $best_end = $i;
-        $best_values = \@values;
-        $best_alias = join('-', @$tokens[$start .. $i]);
-    }
-
-    return ($best_end, $best_values, $best_alias);
-}
-
-sub _longest_trie_match {
-    my ($trie, $tokens, $start) = @_;
-    my $node = $trie;
-    my ($best_end, $best_values);
-
-    for (my $i = $start; $i < @$tokens; $i++) {
-        last unless exists $node->{ $tokens->[$i] };
-        $node = $node->{ $tokens->[$i] };
-        if ($node->{_values}) {
-            $best_end = $i;
-            $best_values = $node->{_values};
-        }
-    }
-    return ($best_end, $best_values);
-}
-
-sub _trie_add {
-    my ($trie, $alias, $value) = @_;
-    my @parts = split /-+/, $alias;
-    my $node = $trie;
-    for my $part (@parts) {
-        $node = ($node->{$part} ||= {});
-    }
-    $node->{_values} ||= [];
-    push @{ $node->{_values} }, $value
-        unless grep {
-            ($_->{country} // '') eq ($value->{country} // '')
-                && ($_->{state} // '') eq ($value->{state} // '')
-                && ($_->{kind} // '') eq ($value->{kind} // '')
-        } @{ $node->{_values} };
-}
-
-sub _add_candidate {
-    my ($index, $alias, $candidate) = @_;
-    return unless defined($alias) && length($alias);
-    $index->{$alias} ||= [];
-    push @{ $index->{$alias} }, $candidate
-        unless grep {
-            ($_->{country} // '') eq ($candidate->{country} // '')
-                && ($_->{state} // '') eq ($candidate->{state} // '')
-                && ($_->{kind} // '') eq ($candidate->{kind} // '')
-        } @{ $index->{$alias} };
-}
-
-sub _strip_country_suffix {
-    my ($slug, $country, $country_aliases) = @_;
-    return undef unless defined $slug;
-
+sub _dedupe_records {
     my %seen;
-    my @aliases = sort {
-        scalar(split /-/, $b->[0]) <=> scalar(split /-/, $a->[0])
-            || length($b->[0]) <=> length($a->[0])
-    } grep { $_->[1] eq $country } @$country_aliases;
+    return grep { !$seen{ _record_key($_) }++ } @_;
+}
 
-    for my $entry (@aliases) {
-        my $suffix = $entry->[0];
-        next if $seen{$suffix}++;
-        return '' if $slug eq $suffix;
-        return substr($slug, 0, length($slug) - length($suffix) - 1)
-            if $slug =~ /-\Q$suffix\E$/;
+sub _dedupe_public {
+    my %seen;
+    my @unique;
+
+    for my $location (@_) {
+        my $signature = join "\x1e", map {
+            $_ . '=' . ($location->{$_} // '')
+        } sort keys %$location;
+
+        push @unique, $location unless $seen{$signature}++;
     }
-    return $slug;
+
+    return @unique;
+}
+
+sub _record_key {
+    my ($record) = @_;
+    return join "\x1e", @{ $record->{path} };
+}
+
+sub _as_array {
+    return [] unless defined $_[0];
+    return ref($_[0]) eq 'ARRAY' ? $_[0] : [ $_[0] ];
 }
 
 sub _normalize {
     my ($value) = @_;
     return '' unless defined $value;
+
     $value = lc $value;
     $value =~ s/ß/ss/g;
-    $value =~ s/æ/ae/g;
-    $value =~ s/ø/o/g;
-    $value =~ s/ł/l/g;
-    $value =~ s/đ/d/g;
-    $value =~ s/ð/d/g;
-    $value =~ s/þ/th/g;
     $value = NFD($value);
     $value =~ s/\pM//g;
     $value =~ s/[^a-z0-9]+/-/g;
     $value =~ s/^-|-$//g;
     $value =~ s/-{2,}/-/g;
+
     return $value;
 }
 
-sub _is_connector {
-    my ($token) = @_;
-    return $token =~ /\A(?:remote|within|or|and|hybrid|onsite|on-site|in|multiple|locations)\z/;
+sub _distance {
+    my ($left, $right) = @_;
+
+    return 0 if _overlaps($left, $right);
+    return $left->{start} - $right->{end} - 1
+        if $right->{end} < $left->{start};
+    return $right->{start} - $left->{end} - 1;
 }
 
-sub _is_reserved_only_alias {
-    my ($alias) = @_;
-    my @tokens = split /-/, $alias;
-    return @tokens && !grep { !_is_connector($_) } @tokens;
+sub _overlaps {
+    my ($left, $right) = @_;
+    return $left->{start} <= $right->{end}
+        && $right->{start} <= $left->{end};
 }
 
-sub _as_array {
-    my ($value) = @_;
-    return [] unless defined $value;
-    return $value if ref($value) eq 'ARRAY';
-    return [$value];
-}
-
-sub _unique {
-    my %seen;
-    return grep { defined($_) && !$seen{$_}++ } @_;
-}
-
-sub _dedupe_locations {
-    my ($locations) = @_;
-    my %seen;
-    my @out;
-    for my $loc (@$locations) {
-        next unless ref($loc) eq 'HASH' && defined $loc->{country};
-        my $key = $loc->{country} . "\x1f" . ($loc->{state} // '');
-        next if $seen{$key}++;
-        my %copy = (country => $loc->{country});
-        $copy{state} = $loc->{state} if defined $loc->{state};
-        push @out, \%copy;
-    }
-    return \@out;
+sub _match_id {
+    my ($match) = @_;
+    return join ':', $match->{start}, $match->{end}, $match->{alias};
 }
 
 1;

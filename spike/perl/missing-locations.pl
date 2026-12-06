@@ -65,16 +65,30 @@ print "=== GROUP totals ===\n";
 my @sortGroup = sort { $group_count{$b} <=> $group_count{$a} } keys %group_count;
 for my $g ( @sortGroup) {
 	$total += $group_count{$g};
-	next if ($group_count{$g} < 5);
-	my $result = $parser->parse($g);
 
+	my $result = $parser->parse($g);
+	my $output;
 	if($$result{'status'} eq 'partial' || $$result{'status'} eq 'resolved' ){
 		$resolved += $group_count{$g};
+		my @locList = ();
+		for my $loc (@{$$result{'locations'}}) {
+			push @locList, $$loc{'country'} . (exists $$loc{'state'}? ':' . $$loc{'state'}: '');
+		}
+		for my $eqvocal (@{$$result{'equivocals'}}) {
+			for my $loc (@$eqvocal) {
+				push @locList, $$loc{'country'} . (exists $$loc{'state'}? ':' . $$loc{'state'}: '');
+			}
+		}
+		$output = join('|', @locList);
 	}
 	else {
-   		printf "%-40s %d\n", $g, ($group_count{$g} // 0);
-		#print Dumper $result;
 		$missing += $group_count{$g};
+   		$output = $$result{'status'};
+	}
+
+	if ($group_count{$g} > 5){
+		printf("%-40s %d\n", $g, ($group_count{$g} // 0));
+		print "$output\n" 
 	}
 }
 

@@ -1,121 +1,389 @@
 use strict;
 use warnings;
 use utf8;
+
 use Test::More;
 use FindBin;
 use lib "$FindBin::Bin/../../../src/perl/lib";
 use LocationSlugParser;
 
 my $data = {
-    germany => {
-        berlin => { slugs => [qw(berlin)] },
-        hesse => { slugs => ['frankfurt-am-main'] },
-        hamburg => { slugs => [qw(hamburg)] },
-        'north-rhine-westphalia' => { slugs => [qw(koln cologne)] },
-        bavaria => { slugs => [qw(munchen munich)] },
-        'baden-wurttemberg' => { slugs => [qw(stuttgart)] },
-        slugs => [qw(germany deutschland)],
-    },
-    spain => {
-        catalonia => { slugs => [qw(barcelona)] },
-        slugs => [qw(spain espana)],
-    },
-    vietnam => {
-        hanoi => { slugs => [qw(hanoi hanoi-vietnam hanoi-or-ho-chi-minh-city)] },
-        'ho-chi-minh-city' => { slugs => [qw(ho-chi-minh-city ho-chi-minh ho-chi-minh-vietnam hanoi-or-ho-chi-minh-city)] },
-        slugs => [qw(vietnam vietnam-remote)],
+    georgia => {
+        slugs => [qw(georgia ge)],
     },
     'united-states' => {
-        'north-carolina' => { slugs => [qw(charlotte)] },
-        colorado => { slugs => [qw(denver broomfield colorado-springs fort-collins)] },
-        'new-york' => { slugs => [qw(new-york new-york-city ny)] },
-        georgia => { slugs => [qw(atlanta)] },
-        california => { slugs => [qw(san-francisco long-beach torrance costa-mesa irvine ca)] },
-        washington => { slugs => [qw(bellevue seattle)] },
-        maryland => { slugs => [qw(bethesda)] },
-        massachusetts => { slugs => [qw(boston waltham)] },
-        nevada => { slugs => [qw(las-vegas)] },
-        pennsylvania => { slugs => [qw(pittsburgh)] },
-        virginia => { slugs => [qw(reston)] },
-        oregon => { slugs => [qw(portland or)] },
-        slugs => [qw(united-states usa us u-s)],
+        slugs => [qw(united-states usa us)],
+        georgia => { slugs => [qw(georgia us-ga)] },
+        illinois => {
+            slugs => [qw(illinois il)],
+            springfield => { slugs => [qw(springfield)] },
+        },
+        massachusetts => {
+            slugs => [qw(massachusetts ma)],
+            springfield => { slugs => [qw(springfield)] },
+        },
+        california => {
+            slugs => [qw(california)],
+            'san-jose' => { slugs => [qw(san-jose-ca)] },
+        },
     },
-    netherlands => {
-        'north-holland' => { slugs => [qw(amsterdam)] },
-        'south-holland' => { slugs => [qw(rotterdam)] },
-        slugs => [qw(netherlands)],
+    'costa-rica' => {
+        slugs => [qw(costa-rica cr)],
+        'san-jose' => { slugs => [qw(san-jose)] },
     },
-    romania => { bucharest => { slugs => [qw(bucuresti bucharest)] }, slugs => [qw(romania)] },
-    austria => { vienna => { slugs => [qw(vienna)] }, slugs => [qw(austria)] },
-    bulgaria => { slugs => [qw(bulgaria)] },
-    croatia => { slugs => [qw(croatia)] },
-    cyprus => { slugs => [qw(cyprus)] },
-    argentina => { slugs => [qw(argentina)] },
-    brazil => { slugs => [qw(brazil)] },
-    chile => { slugs => [qw(chile)] },
-    canada => { slugs => [qw(canada)] },
-    georgia => { slugs => [qw(georgia)] },
+    germany => {
+        slugs => [qw(germany deutschland)],
+        berlin => { slugs => [qw(berlin)] },
+        hamburg => { slugs => [qw(hamburg)] },
+        hesse => {
+            slugs => [qw(hesse)],
+            'frankfurt-am-main' => { slugs => [qw(frankfurt-am-main frankfurt)] },
+        },
+        bavaria => {
+            slugs => [qw(bavaria)],
+            munich => { slugs => [qw(munchen)] },
+        },
+        'baden-wurttemberg' => {
+            slugs => [qw(baden-wurttemberg)],
+            stuttgart => { slugs => [qw(stuttgart)] },
+        },
+        'north-rhine-westphalia' => {
+            slugs => [qw(north-rhine-westphalia)],
+            cologne => { slugs => [qw(koln)] },
+        },
+    },
+    france => {
+        slugs => [qw(france)],
+        paris => { slugs => [qw(paris)] },
+    },
+    vietnam => {
+        slugs => [qw(vietnam)],
+        hanoi => { slugs => [qw(hanoi hanoi-or-ho-chi-minh-city)] },
+        'ho-chi-minh-city' => {
+            slugs => [qw(ho-chi-minh-city hanoi-or-ho-chi-minh-city)],
+        },
+    },
 };
 
-my $parser = LocationSlugParser->new(data => $data);
+my $parser = LocationSlugParser->new(
+    data   => $data,
+    levels => { 1 => 'country', 2 => 'state', 3 => 'city' },
+);
 
-sub pairs {
-    my ($result) = @_;
-    return [ sort map {
-        $_->{country} . (defined $_->{state} ? ':' . $_->{state} : '')
-    } @{ $result->{locations} } ];
+sub only_location {
+    my ($result, $description) = @_;
+    is(scalar @{ $result->{locations} }, 1, "$description: exactly one location");
+    is(scalar @{ $result->{equivocals} }, 0, "$description: no equivocal group");
+    return $result->{locations}[0];
 }
 
-is_deeply(pairs($parser->parse('barcelona-spain-berlin-berlin-germany')),
-    [qw(germany:berlin spain:catalonia)], 'multiple countries with cities');
+# Country names are context for a place, not additional place results.
+my $frankfurt_suffix = $parser->parse('frankfurt-am-main-germany');
+my $frankfurt1 = only_location($frankfurt_suffix, 'full place name with country suffix');
+is($frankfurt1->{country}, 'germany', 'country suffix is included in the resolved place');
+is($frankfurt1->{state}, 'hesse', 'state path is retained');
+is($frankfurt1->{city}, 'frankfurt-am-main', 'city path is retained');
+is($frankfurt1->{'matched-slug'}, 'frankfurt-am-main-germany', 'composite alias is reported');
 
-is_deeply(pairs($parser->parse('barcelona-spain-berlin-berlin-germany-bucuresti-bucharest-romania-vienna-vienna-austria')),
-    [qw(austria:vienna germany:berlin romania:bucharest spain:catalonia)],
-    'multiple city-country groups in one slug');
+my $frankfurt_prefix = $parser->parse('germany-frankfurt-am-main');
+my $frankfurt2 = only_location($frankfurt_prefix, 'full place name with country prefix');
+is($frankfurt2->{city}, 'frankfurt-am-main', 'country prefix resolves the same place');
 
-is_deeply(pairs($parser->parse('berlin-frankfurt-am-main-hamburg-koln-munchen-stuttgart')),
-    [qw(germany:baden-wurttemberg germany:bavaria germany:berlin germany:hamburg germany:hesse germany:north-rhine-westphalia)],
-    'multiple cities without country anchors');
+my $frankfurt_short = $parser->parse('frankfurt-germany');
+my $frankfurt3 = only_location($frankfurt_short, 'short place alias with country');
+is($frankfurt3->{city}, 'frankfurt-am-main', 'short city alias maps to its canonical place');
 
-is_deeply(pairs($parser->parse('amsterdam-north-holland-netherlands')),
-    [qw(netherlands:north-holland)], 'single multi-part location');
+# A concatenated list of places must remain separate places, not one partial
+# composite or fragments of the same place.
+my $multi = $parser->parse(
+    'berlin-frankfurt-am-main-hamburg-koln-munchen-stuttgart'
+);
+is($multi->{status}, 'resolved', 'concatenated list resolves completely');
+is(scalar @{ $multi->{locations} }, 6, 'all six places are returned');
+is_deeply(
+    [ map { $_->{city} // $_->{state} } @{ $multi->{locations} } ],
+    [
+        'berlin',
+        'frankfurt-am-main',
+        'hamburg',
+        'cologne',
+        'munich',
+        'stuttgart',
+    ],
+    'longest area matches preserve complete place names and input order',
+);
 
-is_deeply(pairs($parser->parse('bellevue-washington-united-states')),
-    [qw(united-states:washington)], 'city and state with country anchor');
+# A single country anchor can qualify multiple places in the same string.
+my $multi_with_country = $parser->parse(
+    'berlin-frankfurt-am-main-hamburg-germany'
+);
+is($multi_with_country->{status}, 'resolved', 'multiple places plus country resolve');
+is(scalar @{ $multi_with_country->{locations} }, 3, 'country is not emitted as a fourth location');
+is_deeply(
+    [ map { $_->{country} } @{ $multi_with_country->{locations} } ],
+    [qw(germany germany germany)],
+    'country context is attached to each place',
+);
 
-is_deeply(pairs($parser->parse('charlotte-north-carolina-united-states-denver-colorado-united-states-new-york-new-york-united-states')),
-    [qw(united-states:colorado united-states:new-york united-states:north-carolina)],
-    'multiple US locations');
+# Multiple country anchors disambiguate their closest location groups.
+my $country_pairs = $parser->parse('berlin-germany-paris-france');
+is($country_pairs->{status}, 'resolved', 'two country/place pairs resolve');
+is(scalar @{ $country_pairs->{locations} }, 2, 'country anchors are not duplicate locations');
+is_deeply(
+    [ map { $_->{city} // $_->{state} } @{ $country_pairs->{locations} } ],
+    [qw(berlin paris)],
+    'each place is associated with its nearby country',
+);
 
-is_deeply(pairs($parser->parse('bulgaria-croatia-cyprus')),
-    [qw(bulgaria croatia cyprus)], 'consecutive country list');
+# A parent state is redundant when a more specific child place is present.
+my $parent_and_city = $parser->parse('hesse-frankfurt-am-main');
+is($parent_and_city->{status}, 'resolved', 'redundant parent token is still counted as recognised');
+my $frankfurt4 = only_location($parent_and_city, 'state plus its city');
+is($frankfurt4->{city}, 'frankfurt-am-main', 'the child city is retained');
 
-is_deeply(pairs($parser->parse('remote-argentina-remote-brazil')),
-    [qw(argentina brazil)], 'remote country list');
+# Same text can name a country or an area. Keep all candidates together.
+my $georgia = $parser->parse('georgia');
+is($georgia->{status}, 'resolved', 'ambiguity alone does not make parse partial');
+is(scalar @{ $georgia->{locations} }, 0, 'ambiguous candidates are not flattened');
+is(scalar @{ $georgia->{equivocals} }, 1, 'one equivocal group is returned');
+is(scalar @{ $georgia->{equivocals}[0] }, 2, 'both Georgia candidates are retained');
+is_deeply(
+    [ sort map { $_->{country} } @{ $georgia->{equivocals}[0] } ],
+    [qw(georgia united-states)],
+    'country and state interpretations are preserved',
+);
 
-is_deeply(pairs($parser->parse('hanoi-or-ho-chi-minh-city')),
-    [qw(vietnam:hanoi vietnam:ho-chi-minh-city)], 'ambiguous same-country alias preserves both options');
+my $georgia_us = $parser->parse('georgia-usa');
+my $georgia_state = only_location($georgia_us, 'country-qualified ambiguous area');
+is($georgia_state->{country}, 'united-states', 'USA disambiguates Georgia as the US state');
+is($georgia_state->{state}, 'georgia', 'the state path is returned');
 
-is_deeply(pairs($parser->parse('atlanta-georgia-united-states')),
-    [qw(united-states:georgia)], 'Georgia state is not mistaken for Georgia country');
+my $georgia_us_with_extra = $parser->parse('georgia-usa-remote');
+my $georgia_state2 = only_location($georgia_us_with_extra, 'country-qualified area with ignored qualifier');
+is($georgia_state2->{country}, 'united-states', 'the same-span country candidate is suppressed after disambiguation');
 
-is_deeply(pairs($parser->parse('georgia-united-states')),
-    [qw(georgia united-states)], 'ambiguous Georgia remains two explicit country candidates without city context');
+# A state name or abbreviation disambiguates a city shared by several states.
+my $springfield_ambiguous = $parser->parse('springfield');
+is(scalar @{ $springfield_ambiguous->{equivocals} }, 1, 'Springfield without state remains ambiguous');
+is(scalar @{ $springfield_ambiguous->{equivocals}[0] }, 2, 'both Springfield candidates are retained');
+my $springfield_il = $parser->parse('springfield-il');
+is($springfield_il->{status}, 'resolved', 'the state token remains recognised after its redundant row is removed');
+my $springfield_location = only_location($springfield_il, 'Springfield with state abbreviation');
+is($springfield_location->{country}, 'united-states', 'state context retains country');
+is($springfield_location->{state}, 'illinois', 'state abbreviation selects Illinois');
+is($springfield_location->{city}, 'springfield', 'state is combined with the city result');
 
-is_deeply(pairs($parser->parse('san-francisco-ca-new-york-ny-portland-or-or-remote-within-canada-or-united-states')),
-    [qw(canada united-states united-states:california united-states:new-york united-states:oregon)],
-    'two-letter state abbreviations are contextual and remote country alternatives are retained');
+# Exact aliases should beat shorter aliases and never use substring matching.
+my $san_jose_cr = $parser->parse('san-jose');
+my $san_jose_only = only_location($san_jose_cr, 'short San Jose alias');
+is($san_jose_only->{country}, 'costa-rica', 'short slug matches only its explicit dictionary mapping');
 
-my $partial = $parser->parse('knownville-germany');
-is($partial->{status}, 'partial', 'unknown city retains known country and reports unresolved text');
-is_deeply(pairs($partial), [qw(germany)], 'unknown city still retains explicit country');
+my $san_jose_ca = $parser->parse('san-jose-ca');
+my $san_jose = only_location($san_jose_ca, 'explicit longer San Jose slug');
+is($san_jose->{country}, 'united-states', 'long alias resolves to its exact country');
+is($san_jose->{state}, 'california', 'long alias resolves to its exact state');
 
-is($parser->parse('remote')->{status}, 'empty', 'remote-only string has no geographic scope');
+# The original country-qualified area aliases remain supported in both orders.
+my $uae_parser = LocationSlugParser->new(
+    data => {
+        'united-arab-emirates' => {
+            slugs => [qw(united-arab-emirates uae emirate)],
+            dubai => {
+                slugs => ['dubai'],
+                dubai => { slugs => [qw(dubai dubai-dubai)] },
+            },
+            'abu-dhabi' => { slugs => ['abu-dhabi'] },
+        },
+    },
+);
+for my $qualified_slug (
+    'dubai-dubai-united-arab-emirates',
+    'dubai-uae',
+    'uae-abu-dhabi',
+    'abu-dhabi-united-arab-emirates',
+) {
+    my $qualified = $uae_parser->parse($qualified_slug);
+    is(scalar @{ $qualified->{locations} }, 1, "$qualified_slug resolves as one location");
+    is(scalar @{ $qualified->{equivocals} }, 0, "$qualified_slug has no duplicate country/area group");
+}
 
-my $exact = $parser->parse('hanoi-vietnam');
-is_deeply(pairs($exact), [qw(vietnam:hanoi)], 'exact full slug fast path');
+# A dictionary slug may intentionally represent an OR-alternative group.
+my $hanoi_or_hcm = $parser->parse('hanoi-or-ho-chi-minh-city');
+is(scalar @{ $hanoi_or_hcm->{equivocals} }, 1, 'OR slug remains one ambiguous group');
+is(scalar @{ $hanoi_or_hcm->{equivocals}[0] }, 2, 'both city candidates are retained');
 
-is_deeply(pairs($parser->parse('ho-chi-minh-city-ho-chi-minh-city-vietnam')),
-    [qw(vietnam:ho-chi-minh-city)], 'long exact child slug fast path');
+# Arbitrary hierarchy depths remain supported.
+my $deep_parser = LocationSlugParser->new(
+    data => {
+        germany => {
+            slugs => ['germany'],
+            bavaria => {
+                slugs => ['bavaria'],
+                'upper-bavaria' => {
+                    slugs => ['upper-bavaria'],
+                    munich => {
+                        slugs => ['munich'],
+                        schwabing => { slugs => ['schwabing'] },
+                    },
+                },
+            },
+        },
+    },
+    levels => { 1 => 'country', 2 => 'state', 4 => 'city' },
+);
+
+my $munich = $deep_parser->parse('munich')->{locations}[0];
+is($munich->{country}, 'germany', 'deep hierarchy country is retained');
+is($munich->{state}, 'bavaria', 'deep hierarchy state is retained');
+is($munich->{'level-3'}, 'upper-bavaria', 'unnamed depth gets a level-N field');
+is($munich->{city}, 'munich', 'configured city depth is used');
+is($deep_parser->parse('schwabing')->{locations}[0]{'level-5'}, 'schwabing', 'deeper unnamed level is retained');
+
+# The most specific path wins when a dictionary repeats a name at parent and child levels.
+my $repeated_name_parser = LocationSlugParser->new(
+    data => {
+        'united-arab-emirates' => {
+            slugs => ['united-arab-emirates'],
+            dubai => {
+                slugs => ['dubai'],
+                dubai => { slugs => [qw(dubai dubai-dubai)] },
+            },
+        },
+    },
+);
+my $dubai_result = $repeated_name_parser->parse('dubai');
+is(scalar @{ $dubai_result->{locations} }, 1, 'repeated hierarchy name produces one location');
+is(scalar @{ $dubai_result->{equivocals} }, 0, 'parent/child repetition is not treated as ambiguity');
+is($dubai_result->{locations}[0]{'level-3'}, 'dubai', 'the most specific repeated-name path is retained');
+
+# Status and ignored workplace terms.
+is($parser->parse('munchen-unknown')->{status}, 'partial', 'known plus unknown is partial');
+is($parser->parse('unknown')->{status}, 'unresolved', 'unknown-only input is unresolved');
+is($parser->parse('remote-germany')->{status}, 'resolved', 'remote is ignored as a workplace qualifier');
+is($parser->parse('')->{status}, 'empty', 'empty input is empty');
+
+# Canonical JSON keys are returned, but are not independently searchable.
+my $keys_only = LocationSlugParser->new(
+    data => { norland => { slugs => ['nld'], city => { slugs => ['city-alias'] } } },
+);
+is($keys_only->parse('norland')->{status}, 'unresolved', 'JSON key without an explicit slug is not indexed');
+is($keys_only->parse('city')->{status}, 'unresolved', 'child key without an explicit slug is not indexed');
+
+# Accents are normalised consistently between input and dictionary aliases.
+my $accent_parser = LocationSlugParser->new(
+    data => { germany => { slugs => ['germany'], munich => { slugs => ['munchen'] } } },
+);
+is($accent_parser->parse('München')->{locations}[0]{state}, 'munich', 'accented input normalises to slug');
+
+
+# Longest-match regression cases: each composite alias consumes all of its
+# tokens, so a suffix cannot be reused as a separate country alias.
+my $sequence_parser = LocationSlugParser->new(
+    data => {
+        canada => { slugs => [qw(canada ca)] },
+        montserrat => { slugs => [qw(montserrat ms)] },
+        tunisia => { slugs => [qw(tunisia tn)] },
+        'united-states' => {
+            slugs => [qw(united-states usa us)],
+            california => {
+                slugs => [qw(california ca)],
+                'san-francisco' => { slugs => ['san-francisco'] },
+            },
+            'new-york' => {
+                slugs => [qw(new-york ny)],
+                'new-york-city' => { slugs => ['new-york-city'] },
+            },
+            mississippi => {
+                slugs => [qw(mississippi ms)],
+                southaven => { slugs => ['southaven'] },
+            },
+            tennessee => {
+                slugs => [qw(tennessee tn)],
+                memphis => { slugs => ['memphis'] },
+            },
+        },
+    },
+    levels => { 1 => 'country', 2 => 'state', 3 => 'city' },
+);
+
+my $sf_nyc = $sequence_parser->parse(
+    'san-francisco-ca-new-york-city-ny'
+);
+is($sf_nyc->{status}, 'resolved', 'two longest city/state sequences resolve');
+is(scalar @{ $sf_nyc->{locations} }, 2, 'consumed state abbreviations are not reused as countries');
+is_deeply(
+    [ map { $_->{'matched-slug'} } @{ $sf_nyc->{locations} } ],
+    [ 'san-francisco-ca', 'new-york-city-ny' ],
+    'each result reports the complete matched sequence',
+);
+is_deeply(
+    [ map { $_->{state} } @{ $sf_nyc->{locations} } ],
+    [ 'california', 'new-york' ],
+    'the complete sequences resolve to their correct states',
+);
+ok(
+    !(grep { $_->{country} eq 'canada' } @{ $sf_nyc->{locations} }),
+    'the CA suffix is not reused as Canada',
+);
+
+my $huntington = $sequence_parser->parse(
+    'huntington-beach-california-united-states'
+);
+is($huntington->{status}, 'partial', 'unmatched city words remain partial');
+is_deeply(
+    $huntington->{unresolved}, [qw(huntington beach)],
+    'only the unmatched city words remain unresolved',
+);
+is(scalar @{ $huntington->{locations} }, 1, 'state and country form one match');
+is(
+    $huntington->{locations}[0]{'matched-slug'},
+    'california-united-states',
+    'state-country sequence is reported as the complete matched slug',
+);
+is($huntington->{locations}[0]{state}, 'california', 'state-country sequence resolves California');
+
+my $southaven_memphis = $sequence_parser->parse('southaven-ms-memphis-tn');
+is($southaven_memphis->{status}, 'resolved', 'both city/state sequences resolve');
+is(scalar @{ $southaven_memphis->{locations} }, 2, 'state abbreviations are not reused as countries');
+is_deeply(
+    [ map { $_->{'matched-slug'} } @{ $southaven_memphis->{locations} } ],
+    [ 'southaven-ms', 'memphis-tn' ],
+    'both city/state sequences are consumed exactly once',
+);
+ok(
+    !(grep { $_->{country} eq 'montserrat' || $_->{country} eq 'tunisia' }
+        @{ $southaven_memphis->{locations} }),
+    'MS and TN are not emitted as separate country matches',
+);
+
+# Tries start at every hierarchy level, not only at the country root.
+my $deep_sequences = LocationSlugParser->new(
+    data => {
+        germany => {
+            slugs => ['germany'],
+            bavaria => {
+                slugs => ['bavaria'],
+                'upper-bavaria' => {
+                    slugs => ['upper-bavaria'],
+                    munich => { slugs => ['munich'] },
+                },
+            },
+        },
+    },
+    levels => { 1 => 'country', 2 => 'state', 4 => 'city' },
+);
+for my $phrase (
+    'bavaria-upper-bavaria-munich',
+    'munich-upper-bavaria-bavaria',
+) {
+    my $result = $deep_sequences->parse($phrase);
+    is(scalar @{ $result->{locations} }, 1, "$phrase matches from an interior hierarchy level");
+    is(
+        $result->{locations}[0]{'matched-slug'},
+        $phrase,
+        "$phrase is retained as the complete match",
+    );
+    is($result->{locations}[0]{city}, 'munich', 'the deepest hierarchy node is returned');
+}
 
 done_testing;
