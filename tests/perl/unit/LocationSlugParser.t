@@ -4,7 +4,7 @@ use utf8;
 
 use Test::More;
 use FindBin;
-use lib "$FindBin::Bin/../../../src/perl/lib";
+use lib "$FindBin::Bin/../lib";
 use LocationSlugParser;
 
 my $data = {
@@ -384,6 +384,91 @@ for my $phrase (
         "$phrase is retained as the complete match",
     );
     is($result->{locations}[0]{city}, 'munich', 'the deepest hierarchy node is returned');
+}
+
+# A. Repeated or synonymous aliases of the same place resolve exactly once.
+my $synonym_parser = LocationSlugParser->new(
+    data => {
+        'united-states' => { slugs => [qw(united-states usa us)] },
+        germany         => { slugs => [qw(germany deutschland)] },
+        singapore       => {
+            slugs     => ['singapore'],
+            singapore => { slugs => ['singapore'] },
+        },
+    },
+);
+for my $case (
+    [ 'usa-us'                       => 'united-states' ],
+    [ 'united-states-usa-us'         => 'united-states' ],
+    [ 'germany-deutschland'          => 'germany'       ],
+    [ 'singapore-singapore-singapore' => 'singapore'    ],
+) {
+    my ($input, $country) = @$case;
+    my $result = $synonym_parser->parse($input);
+    is($result->{status}, 'resolved', "$input is resolved");
+    is(scalar @{ $result->{locations} }, 1, "$input yields exactly one location");
+    is(scalar @{ $result->{equivocals} }, 0, "$input yields no equivocal group");
+    is($result->{locations}[0]{country}, $country, "$input resolves to $country");
+}
+
+# B. Different aliases of one place are de-duplicated on the record path.
+for my $input ('munchen-munchen', 'munchen-munich', 'munich-munchen-germany') {
+    my $dedup_parser = LocationSlugParser->new(
+        data => { germany => {
+            slugs  => ['germany'],
+            munich => { slugs => [qw(munchen munich)] },
+        } },
+    );
+    my $result = $dedup_parser->parse($input);
+    is(scalar @{ $result->{locations} }, 1, "$input reports the place once");
+    is($result->{locations}[0]{state}, 'munich', "$input resolves to munich");
+}
+
+# C. Any ordered subset of a path's ancestors may be omitted.
+my $gap_parser = LocationSlugParser->new(
+    data => {
+        germany => {
+            slugs => ['germany'],
+            bavaria => {
+                slugs => ['bavaria'],
+                'upper-bavaria' => {
+                    slugs => ['upper-bavaria'],
+                    munich => {
+                        slugs     => ['munich'],
+                        schwabing => { slugs => ['schwabing'] },
+                    },
+                },
+            },
+        },
+    },
+    levels => { 1 => 'country', 2 => 'state', 3 => 'district',
+                4 => 'city',    5 => 'quarter' },
+);
+for my $case (
+    [ 'germany-bavaria-upper-bavaria-munich-schwabing' => 'quarter'  ],
+    [ 'germany-bavaria-upper-bavaria-munich'           => 'city'     ],
+    [ 'germany-bavaria-upper-bavaria'                  => 'district' ],
+    [ 'bavaria-upper-bavaria-munich-schwabing'         => 'quarter'  ],
+    [ 'upper-bavaria-munich-schwabing'                 => 'quarter'  ],
+    [ 'germany-bavaria-munich-schwabing'               => 'quarter'  ],
+    [ 'germany-munich-schwabing'                       => 'quarter'  ],
+    [ 'germany-bavaria-schwabing'                      => 'quarter'  ],
+    [ 'germany-upper-bavaria-munich-schwabing'         => 'quarter'  ],
+    [ 'germany-upper-bavaria-schwabing'                => 'quarter'  ],
+    [ 'bavaria-schwabing'                              => 'quarter'  ],
+    [ 'upper-bavaria-schwabing'                        => 'quarter'  ],
+    [ 'schwabing-munich-germany'                       => 'quarter'  ],
+    [ 'schwabing-bavaria'                              => 'quarter'  ],
+) {
+    my ($input, $deepest) = @$case;
+    my $result = $gap_parser->parse($input);
+    is($result->{status}, 'resolved', "$input is resolved");
+    is(scalar @{ $result->{locations} }, 1, "$input yields one path");
+    is(scalar @{ $result->{equivocals} }, 0, "$input is not ambiguous");
+    is($result->{locations}[0]{'matched-slug'}, $input, "$input is consumed completely");
+    my @fields = qw(country state district city quarter);
+    my ($last) = grep { exists $result->{locations}[0]{$_} } reverse @fields;
+    is($last, $deepest, "$input ends at the $deepest level");
 }
 
 done_testing;
