@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for DepCache module (port of tests/perl/unit/depcache.t)."""
+"""Unit tests for DepCache module."""
 
 import hashlib
 import tempfile

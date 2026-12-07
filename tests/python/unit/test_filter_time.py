@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for filter-time.py CLI (port of tests/perl/unit/filter-time.t)."""
+"""Tests for filter-time.py CLI."""
 
 import subprocess
 import sys

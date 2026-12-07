@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Location slug parser (port of src/perl/lib/LocationSlugParser.pm, v0.5.0).
+"""Location slug parser.
 
 Matches hyphen-joined location strings against a hierarchical dictionary of
 countries/states/cities, using top-down and bottom-up tries so that any ordered

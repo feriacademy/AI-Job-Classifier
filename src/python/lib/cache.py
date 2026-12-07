@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SQLite caching layer for LLM classifications (port of src/perl/lib/Cache.pm & DepCache.pm)."""
+"""SQLite caching layer for LLM classifications."""
 
 import hashlib
 import sqlite3

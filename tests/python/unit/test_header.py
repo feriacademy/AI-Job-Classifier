@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for filter-time.py header handling (port of tests/perl/unit/header.t)."""
+"""Tests for filter-time.py header handling."""
 
 import subprocess
 import sys

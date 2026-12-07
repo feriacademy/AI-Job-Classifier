@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for filter-dep.py (port of tests/perl/unit/filter-dep.t)."""
+"""Tests for filter-dep.py."""
 
 import json
 import subprocess

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Classify job workplace arrangement via Ollama (port of src/perl/guess-wp.pl)."""
+"""Classify job workplace arrangement via Ollama."""
 
 import hashlib
 import json

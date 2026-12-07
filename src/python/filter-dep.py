@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Filter rows by department group membership or unknowns (port of src/perl/filter-dep.pl)."""
+"""Filter rows by department group membership or unknowns."""
 
 import argparse
 import sys

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Classify job department via Ollama (port of src/perl/guess-dep.pl)."""
+"""Classify job department via Ollama."""
 
 import hashlib
 import json

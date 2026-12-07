@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared Ollama HTTP chat helper (port of LWP usage in guess-dep.pl / guess-wp.pl)."""
+"""Shared Ollama HTTP chat helper."""
 
 import json
 import urllib.error

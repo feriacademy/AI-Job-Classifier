@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for guess-dep.py caching (port of tests/perl/unit/guess-dep-cache.t)."""
+"""Tests for guess-dep.py caching."""
 
 import json
 import subprocess

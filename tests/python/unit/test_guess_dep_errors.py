@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for guess-dep.py error handling (port of tests/perl/unit/guess-dep-errors.t)."""
+"""Tests for guess-dep.py error handling."""
 
 import json
 import subprocess

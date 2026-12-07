@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parse location strings in CSV via LocationSlugParser (port of src/perl/parse-location.pl)."""
+"""Parse location strings in CSV via LocationSlugParser."""
 
 import argparse
 import json

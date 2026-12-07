@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Filter rows by location regex match (port of src/perl/filter-loc.pl)."""
+"""Filter rows by location regex match."""
 
 import os
 import re

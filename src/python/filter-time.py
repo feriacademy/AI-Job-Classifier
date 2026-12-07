@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Filter rows by publication recency (port of src/perl/filter-time.pl)."""
+"""Filter rows by publication recency."""
 
 import os
 import sys

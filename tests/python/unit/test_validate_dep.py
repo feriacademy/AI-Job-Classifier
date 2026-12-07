@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for validate-dep.py (port of tests/perl/unit/validate-dep.t)."""
+"""Tests for validate-dep.py."""
 
 import json
 import subprocess

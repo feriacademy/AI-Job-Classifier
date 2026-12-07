@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for malformed input handling across filters (port of tests/perl/unit/malformed-input.t)."""
+"""Tests for malformed input handling across filters."""
 
 import json
 import subprocess

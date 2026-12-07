@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for guess-dep.py (port of tests/perl/unit/guess-dep.t)."""
+"""Tests for guess-dep.py."""
 
 import json
 import subprocess

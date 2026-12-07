@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate department group name or slug (port of src/perl/validate-dep.pl)."""
+"""Validate department group name or slug."""
 
 import argparse
 import sys

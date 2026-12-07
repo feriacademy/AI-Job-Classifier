@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for filter-loc.py (port of tests/perl/unit/filter-loc.t)."""
+"""Tests for filter-loc.py."""
 
 import subprocess
 import sys

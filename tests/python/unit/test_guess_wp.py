@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for guess-wp.py (port of tests/perl/unit/guess-wp.t)."""
+"""Tests for guess-wp.py."""
 
 import csv
 import io

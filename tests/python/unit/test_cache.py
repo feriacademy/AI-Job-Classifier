@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for Cache module (port of tests/perl/unit/cache.t)."""
+"""Unit tests for Cache module."""
 
 import tempfile
 import unittest
