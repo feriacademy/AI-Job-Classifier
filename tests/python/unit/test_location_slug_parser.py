@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for LocationSlugParser (port of tests/perl/unit/LocationSlugParser.t)."""
+"""Tests for LocationSlugParser."""
 
 import sys
 import unittest

@@ -2,9 +2,11 @@
 """Unit tests for csv_line module."""
 
 import io
-import unittest
 import sys
-sys.path.insert(0, '/workspace/AI-Job-Classifier/src/python')
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'src' / 'python'))
 
 from lib.csv_line import parse_line, write_line
 

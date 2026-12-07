@@ -1,11 +1,11 @@
 # Python Tests
 
-Run all tests:
+Run all tests (from the repo root):
 ```bash
-cd /workspace/AI-Job-Classifier && python3 -m unittest discover -s tests/python -t . -v
+python3 -m unittest discover -s tests/python -t . -v
 ```
 
-Run a single test file:
+Run a single test file (from the repo root):
 ```bash
-cd /workspace/AI-Job-Classifier && python3 -m unittest tests.python.unit.test_filter_time -v
+python3 -m unittest tests.python.unit.test_filter_time -v
 ```
