@@ -38,7 +38,7 @@ _write("$data_dir/dep-defenition.json", encode_json({
 }));
 _write("$data_dir/dep-examples-v1.json", encode_json([]));
 _write("$data_dir/dep-prompt-v2.md",     "Classify the job.\n");
-_write("$data_dir/wp-world.json", encode_json({
+_write("$data_dir/wp-base-world-53.json", encode_json({
     world   => { slugs => [ 'world'   ] },
     germany => { slugs => [ 'germany' ] },
     remote  => { slugs => [ 'world', 'remote' ] },

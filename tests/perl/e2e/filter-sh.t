@@ -44,7 +44,7 @@ _write("$data_dir/dep-examples-v1.json", encode_json([]));
 _write("$data_dir/dep-prompt-v2.md",     "Classify the job.\n");
 
 # Minimal wp-world.json for parse-location.pl.
-_write("$data_dir/wp-world.json", encode_json({
+_write("$data_dir/wp-base-world-53.json", encode_json({
     'world'   => { slugs => [ 'world'   ] },
     'germany' => { slugs => [ 'germany' ] },
     'united-states'  => { slugs => [ 'united-states' ] }

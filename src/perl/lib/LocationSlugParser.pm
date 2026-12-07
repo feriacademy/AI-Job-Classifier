@@ -1,95 +1,5 @@
 package LocationSlugParser;
 
-=pod
-# LocationSlugParser
-
-`LocationSlugParser` parses concatenated location slugs against a hierarchical
-location dictionary. It supports aliases at every hierarchy level, multi-place
-strings, country and parent context, and ambiguous aliases.
-
-## Usage
-
-```perl
-use LocationSlugParser;
-
-my $parser = LocationSlugParser->new(
-    file   => 'locations.json',
-    levels => {
-        1 => 'country',
-        2 => 'state',
-        3 => 'city',
-    },
-);
-
-my $result = $parser->parse('san-francisco-ca-new-york-city-ny');
-```
-
-A hash reference can be passed instead of a file:
-
-```perl
-my $parser = LocationSlugParser->new(
-    data   => $location_data,
-    levels => { 1 => 'country', 2 => 'state', 3 => 'city' },
-);
-```
-
-Only values in explicit `slugs` arrays are searchable. JSON object keys define
-the canonical hierarchy returned in each result; they are not added as aliases.
-
-## Matching behaviour
-
-The parser builds two tries from the dictionary:
-
-- A top-down trie for ancestor-to-descendant sequences.
-- A bottom-up trie for descendant-to-ancestor sequences.
-
-Each trie contains single-node aliases and hierarchy sequences beginning at any
-level. It includes contiguous path sequences (for example,
-`country-state-city` and `city-state-country`) and direct ancestor/descendant
-pairs. The latter preserve qualified forms such as `city-country` when an
-intermediate state or region exists in the hierarchy.
-
-Input is scanned from left to right. At each unmatched token, both tries are
-checked and the longest match is selected. The scanner then advances past the
-entire matched span. **A token consumed by one match is never reused in a later
-match.** This prevents suffixes such as `ca`, `ms`, and `tn` from being
-misinterpreted as separate country aliases after they have already been used as
-part of a city/state sequence.
-
-The `matched-slug` result field contains the complete normalized input sequence
-that was consumed, not just one of the component aliases.
-
-## Results
-
-The parser returns:
-
-```perl
-{
-    status     => 'resolved', # resolved, partial, unresolved, or empty
-    locations  => [ ... ],
-    equivocals => [ ... ],
-    unresolved => [ ... ],
-}
-```
-
-A match with multiple valid interpretations is kept in one `equivocals` group.
-A known match plus unrecognised tokens produces `partial`; unrecognised-only
-input produces `unresolved`. Workplace qualifiers such as `remote` are ignored
-when they are not part of a recognised slug.
-
-Parent locations are collapsed when a more specific child location is also
-matched. Explicit country and parent aliases can provide context to disambiguate
-nearby matches without creating duplicate parent results.
-
-## Tests
-
-Run the test suite from this directory:
-
-```sh
-prove -v t/LocationSlugParser.t
-```
-=cut
-
 use strict;
 use warnings;
 use utf8;
@@ -245,46 +155,23 @@ sub _node_slugs {
 
 sub _index_path_sequences {
     my ($self, $path) = @_;
-    my $last = $#$path;
 
-    # Every explicit slug can match on its own at any hierarchy level.
-    my $current = $path->[$last];
-    _insert_sequence($self->{top_down_trie},  [ $current ], $current->{record});
-    _insert_sequence($self->{bottom_up_trie}, [ $current ], $current->{record});
+    my $current   = $path->[-1];
+    my @ancestors = @$path[0 .. $#$path - 1];
 
-    # Add every contiguous ancestor-to-descendant sequence in both orders.
-    # For example: country-state-city and city-state-country.
-    for my $start (0 .. $last - 1) {
-        my @top_down = @$path[$start .. $last];
-        my @bottom_up = reverse @top_down;
+    # A place may be written with any subset of its ancestors (hierarchy
+    # order preserved) in front of, or behind, its own alias. Mask 0 is the
+    # node on its own; the full mask is the complete path. For example, for
+    # country > state > district > city > quarter this accepts
+    # "country-city-quarter" and "state-quarter" as well as the full path.
+    for my $mask (0 .. (1 << @ancestors) - 1) {
+        my @chosen   = grep { $mask & (1 << $_) } 0 .. $#ancestors;
+        my @top_down = (@ancestors[@chosen], $current);
 
+        _insert_sequence($self->{top_down_trie}, \@top_down, $current->{record});
         _insert_sequence(
-            $self->{top_down_trie},
-            \@top_down,
-            $current->{record},
+            $self->{bottom_up_trie}, [ reverse @top_down ], $current->{record},
         );
-        _insert_sequence(
-            $self->{bottom_up_trie},
-            \@bottom_up,
-            $current->{record},
-        );
-
-        # Preserve qualified aliases such as city-country when the hierarchy
-        # has intermediate levels (for example city -> state -> country).
-        # These endpoint pairs are also indexed in both directions.
-        if ($last - $start > 1) {
-            my @endpoints = ($path->[$start], $current);
-            _insert_sequence(
-                $self->{top_down_trie},
-                \@endpoints,
-                $current->{record},
-            );
-            _insert_sequence(
-                $self->{bottom_up_trie},
-                [ reverse @endpoints ],
-                $current->{record},
-            );
-        }
     }
 }
 
@@ -488,6 +375,11 @@ sub _apply_country_context {
     my %used_country_anchors;
 
     for my $target (@$matches) {
+        # A match that can only be a country has nothing to disambiguate. If
+        # it were narrowed by another country alias ("usa-us"), the two
+        # would consume each other and both be dropped.
+        next if _is_country_only_match($target);
+
         my @nearby_anchors = grep {
             _match_id($_->{match}) ne _match_id($target)
         } @anchors;
@@ -675,13 +567,18 @@ sub _unmatched_tokens {
 
 sub _build_result {
     my ($matches, $unresolved) = @_;
-    my (@locations, @equivocals);
+    my (@locations, @equivocals, %seen);
 
     for my $match (@$matches) {
         my @records = _most_specific_records(
             _dedupe_records(map { $_->{record} } @{ $match->{candidates} || [] })
         );
         next unless @records;
+
+        # Different aliases of the same place ("munich-munchen",
+        # "usa-us") resolve to one result; the first alias is reported.
+        my $signature = join "\x1d", sort map { _record_key($_) } @records;
+        next if $seen{$signature}++;
 
         my @public = map {
             +{
@@ -697,8 +594,6 @@ sub _build_result {
             push @locations, $public[0];
         }
     }
-
-    @locations = _dedupe_public(@locations);
 
     my $has_location = @locations || @equivocals;
     my $status = @$unresolved
@@ -761,21 +656,6 @@ sub _dedupe_candidates {
 sub _dedupe_records {
     my %seen;
     return grep { !$seen{ _record_key($_) }++ } @_;
-}
-
-sub _dedupe_public {
-    my %seen;
-    my @unique;
-
-    for my $location (@_) {
-        my $signature = join "\x1e", map {
-            $_ . '=' . ($location->{$_} // '')
-        } sort keys %$location;
-
-        push @unique, $location unless $seen{$signature}++;
-    }
-
-    return @unique;
 }
 
 sub _record_key {
