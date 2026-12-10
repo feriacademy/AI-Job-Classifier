@@ -203,8 +203,8 @@ def main(argv=None):
                     },
                 }
                 result = chat(opts['url'], payload)
-                arrangement = norm(result.get('arrangement', 'unknown'))
-                scope = norm(result.get('scope', 'unknown'))
+                arrangement = result.get('arrangement', 'unknown')
+                scope = result.get('scope', 'unknown')
                 countries = result.get('countries', [])
                 regions = result.get('regions', [])
                 reason = result.get('reason', '')

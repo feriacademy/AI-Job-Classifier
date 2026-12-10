@@ -167,10 +167,8 @@ sub llm_classify {
     my $ollamaResult = eval { $json->decode($response->decoded_content) };
     die "Ollama JSON decode error: $@" if $@;
     die "Ollama result is not a hash" unless ref $ollamaResult eq 'HASH';
-    die "Ollama returned no message content\n"
-        unless exists $ollamaResult->{message}{content};
+    die "Ollama returned no message content\n" unless exists $ollamaResult->{message}{content};
 
-    my $json = JSON::PP->new;  # input is an already-decoded char string: no ->utf8
     my $result = eval { $json->decode($ollamaResult->{message}{content}) };
     die "Result JSON decode error: $@" if $@;
     die "Result is not a hash" unless ref $result eq 'HASH';
@@ -253,8 +251,8 @@ sub read_text {
 
 sub read_json {
     my ($p) = @_;
-    my $json = read_text($p);
-    return JSON::PP->new->decode($json);  # $json already decoded (:encoding(UTF-8))
+    my $content = read_text($p);
+    return $json->decode($content);
 }
 
 sub slurp_raw {

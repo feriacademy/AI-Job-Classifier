@@ -9,10 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 
-from csv_line import parse_line, write_line  # noqa: E402
-from text_norm import norm  # noqa: E402
-from cache import DepCache  # noqa: E402
-from ollama import chat  # noqa: E402
+from csv_line import parse_line, write_line
+from text_norm import norm
+from cache import DepCache
+from ollama import chat
 
 USAGE = ("Usage: guess-dep.py -url 'http://localhost:11434/api/chat' "
          '-m model -e examples.json -d departments.json -p prompt.md '
@@ -182,9 +182,6 @@ def main(argv=None):
                 }
                 result = chat(opts['url'], payload, no_content_status=True)
                 group = result.get('group', '')
-                reason = result.get('reason', '')
-                # Normalize enum field for slug-safe matching; keep reason as-is
-                group = norm(result.get('group', '')) if result.get('group') else ''
                 reason = result.get('reason', '')
                 cache.set(title, department, team, group, reason)
                 count += 1

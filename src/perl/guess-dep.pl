@@ -246,8 +246,8 @@ sub read_text {
 
 sub read_json {
     my ($path) = @_;
-    my $json = read_text($path);
-    return JSON::PP->new->decode($json);  # $json already decoded (:encoding(UTF-8))
+    my $content = read_text($path);
+    return $json>decode($content);
 }
 
 sub slurp_raw {
