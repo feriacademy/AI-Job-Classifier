@@ -20,11 +20,14 @@ while (@ARGV) {
 die "Usage: validate-dep.pl -dep FILE -g DEPARTMENT\n"
     unless defined $depfile && defined $department;
 
+my $json = JSON::PP->new->utf8;
+
 open my $fh, '<:encoding(UTF-8)', $depfile
     or do { print STDERR "error: cannot open $depfile: $!\n"; exit 2 };
 local $/;
-my $data = eval { decode_json(<$fh>) };
+my $data = eval { $json->decode(<$fh>) };
 close $fh;
+
 if ($@ || ref($data) ne 'HASH') {
     print STDERR "error: $depfile is not a JSON object\n";
     exit 2;

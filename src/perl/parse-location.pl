@@ -3,7 +3,7 @@ use strict;
 use warnings;
 use utf8;
 
-use JSON::PP qw(encode_json decode_json);
+use JSON::PP;
 use Text::CSV_XS;
 use Text::Unidecode qw(unidecode);
 
@@ -38,11 +38,12 @@ while (@ARGV) {
 $col--; # perl list start from zero
 die "Usage: filter-loc.pl -f <geo location json file> -c <col>\n" unless defined $file && defined $col;
 
-my $hash = read_json($file);
-my $parser = LocationSlugParser->new(data => $hash);
-
 my $csv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
 my $outCsv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
+my $json = JSON::PP->new->utf8;
+
+my $hash = read_json($file);
+my $parser = LocationSlugParser->new(data => $hash);
 
 while (my $line = <STDIN>) {
     my $ok = eval {
@@ -116,5 +117,5 @@ sub read_text {
     return $t;
 }
 
-sub read_json { decode_json(read_text($_[0])) }
+sub read_json { $json->decode(read_text($_[0])) }
 

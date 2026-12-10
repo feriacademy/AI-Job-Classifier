@@ -4,7 +4,7 @@ use strict;
 use warnings;
 use utf8;
 
-use JSON::PP qw(encode_json decode_json);
+use JSON::PP;
 use Data::Dumper;
 use Text::CSV_XS;
 
@@ -15,8 +15,7 @@ use TextNormalizer;
 binmode STDIN,  ':encoding(UTF-8)';
 binmode STDOUT, ':encoding(UTF-8)';
 
-my ($file, $filter);
-my ($json, $col);
+my ($file, $filter, $col);
 
 while (@ARGV) {
     my $arg = shift;
@@ -25,15 +24,17 @@ while (@ARGV) {
     $col    = shift if $arg =~ /^-c$/;
 }
 $col = $col - 1 if defined $col; # convert 1-based CLI arg to 0-based Perl index
+my $json = JSON::PP->new->utf8;
 
+my $fileContent;
 {
 	open my $fh, "<:encoding(UTF-8)", $file or die "Cannot open $file: $!";
 	local $/;
-	$json = <$fh>;
+	$fileContent = <$fh>;
 	close $fh;
 }
 
-my $data = decode_json($json);  # hash reference if the JSON root is an object
+my $data = $json->decode($fileContent);  # hash reference if the JSON root is an object
 
 my %Group = ();
 # Keys AND values normalized at load; caller's $filter is normalized too (see line ~42).

@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 
 from csv_line import parse_line, write_line  # noqa: E402
+from text_norm import norm  # noqa: E402
 from cache import Cache  # noqa: E402
 from ollama import chat  # noqa: E402
 
@@ -202,8 +203,8 @@ def main(argv=None):
                     },
                 }
                 result = chat(opts['url'], payload)
-                arrangement = result.get('arrangement', 'unknown')
-                scope = result.get('scope', 'unknown')
+                arrangement = norm(result.get('arrangement', 'unknown'))
+                scope = norm(result.get('scope', 'unknown'))
                 countries = result.get('countries', [])
                 regions = result.get('regions', [])
                 reason = result.get('reason', '')

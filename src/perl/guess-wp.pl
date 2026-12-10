@@ -5,16 +5,15 @@ use utf8;
 
 use Time::HiRes qw(sleep);
 use IO::Handle;
-use JSON::PP qw(decode_json encode_json);
+use JSON::PP;
 use Text::CSV_XS;
 use LWP::UserAgent;
 use Digest::SHA qw(sha1_hex);
 use Cwd qw(realpath);
-use Data::Dumper;
 
 use FindBin;
 use lib "$FindBin::Bin/lib";
-use TextNormalizer;
+use TextNormalizer qw(slugify stripSlugify normalize);
 use Cache;
 
 binmode STDIN,  ':encoding(UTF-8)';
@@ -71,6 +70,7 @@ push @$messages, @{ create_examples($examples) };
 
 my $csv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
 my $outCsv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
+my $json = JSON::PP->new->utf8;
 
 my $misses = 0;
 while (my $line = <STDIN>) {
@@ -159,27 +159,28 @@ sub llm_classify {
     my $response = $ua->post(
         $ollamaURL,
         'Content-Type' => 'application/json',
-        Content        => encode_json($requestData),
+        Content        => $json->encode($requestData),
     );
     die "Ollama request failed: " . $response->status_line . "\n"
         unless $response->is_success;
 
-    my $ollamaResult = eval { decode_json($response->decoded_content) };
+    my $ollamaResult = eval { $json->decode($response->decoded_content) };
     die "Ollama JSON decode error: $@" if $@;
     die "Ollama result is not a hash" unless ref $ollamaResult eq 'HASH';
     die "Ollama returned no message content\n"
         unless exists $ollamaResult->{message}{content};
 
-    my $result = eval { decode_json($ollamaResult->{message}{content}) };
+    my $json = JSON::PP->new;  # input is an already-decoded char string: no ->utf8
+    my $result = eval { $json->decode($ollamaResult->{message}{content}) };
     die "Result JSON decode error: $@" if $@;
     die "Result is not a hash" unless ref $result eq 'HASH';
 
     return (
-        $result->{arrangement} // 'unknown',
-        $result->{scope}       // 'unknown',
-        $result->{countries}   // [],
-        $result->{regions}     // [],
-        $result->{reason}      // '',
+        $result->{arrangement} // "unknown",
+        $result->{scope}       // "unknown",
+        $result->{countries} // [],
+        $result->{regions}   // [],
+        $result->{reason}      // "",
     );
 }
 
@@ -209,7 +210,7 @@ sub create_examples {
                 $ex->{title} // '', $ex->{location} // '',
                 $ex->{isRemote} // '', $ex->{workplaceType} // '',
             ) },
-            { role => 'assistant', content => encode_json({
+            { role => 'assistant', content => $json->encode({
                 reason      => $ex->{reason}      // '',
                 arrangement => $ex->{arrangement} // 'unknown',
                 scope       => $ex->{scope}       // 'unknown',
@@ -250,7 +251,11 @@ sub read_text {
     return $t;
 }
 
-sub read_json { decode_json(read_text($_[0])) }
+sub read_json {
+    my ($p) = @_;
+    my $json = read_text($p);
+    return JSON::PP->new->decode($json);  # $json already decoded (:encoding(UTF-8))
+}
 
 sub slurp_raw {
     my ($p) = @_;

@@ -1,11 +1,11 @@
-#!/bin/perl -w
+#!/usr/bin/perl -w
 
 use strict;
 use warnings;
 use utf8;
 
 use Time::HiRes qw(sleep);
-use JSON::PP qw(decode_json encode_json);
+use JSON::PP;
 use Text::CSV_XS;
 use LWP::UserAgent;
 use Data::Dumper;
@@ -14,7 +14,7 @@ use Cwd qw(realpath);
 
 use FindBin;
 use lib "$FindBin::Bin/lib";
-use TextNormalizer;
+use TextNormalizer qw(slugify stripSlugify normalize);
 use DepCache;
 
 binmode STDIN,  ':encoding(UTF-8)';
@@ -41,6 +41,10 @@ $titleCol--; $depCol--; $teamCol--;
 die "Usage: guess-dep.pl -url 'http://localhost:11434/api/chat' -m model -e examples.json -d departments.json -p prompt.md [-db CACHE] < jobs.csv\n"
     unless defined $model && defined $ollamaURL && defined $examplesPath && defined $departmentPath && defined $promptPath;
 
+my $csv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
+my $outCsv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
+my $json = JSON::PP->new->utf8;
+
 my $examples   = read_json($examplesPath);
 my $departments = read_json($departmentPath);
 my $prompt     = read_text($promptPath);
@@ -64,9 +68,6 @@ my $schema = create_schema($departments);
 my $messages = system_prompt($prompt, $departments);
 my $exmeg = create_examples($examples);
 push @$messages, @$exmeg;
-
-my $csv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
-my $outCsv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 
 my $count = 1;
 while (my $line = <STDIN>) {
@@ -127,7 +128,6 @@ sub llm_classify {
             role    => 'user',
             content => job_text($title, $department, $team),
         };
-	#print STDERR Dumper $finalMsg;
     my @requestMessages = (@$messages, $finalMsg);
     my $requestData = {
         model    => $model,
@@ -146,14 +146,14 @@ sub llm_classify {
     my $response = $ua->post(
         $ollamaURL,
         'Content-Type' => 'application/json',
-        Content        => encode_json($requestData),
+        Content        => $json->encode($requestData),
     );
 
     if (! $response->is_success) {
         die "Ollama request failed: " . $response->status_line . "\n";
     }
 
-    my $ollamaResult = eval { decode_json($response->decoded_content) };
+    my $ollamaResult = eval { $json->decode($response->decoded_content) };
     die "Ollama JSON decode error: $@" if $@;
     die "Ollama result is not a hash" unless ref $ollamaResult eq 'HASH';
 
@@ -161,11 +161,11 @@ sub llm_classify {
         die "Ollama returned no message content: " . $response->status_line . "\n";
     }
 
-    my $result = eval { decode_json($ollamaResult->{message}{content}) };
+    my $result = eval { $json->decode($ollamaResult->{message}{content}) };
     die "Result JSON decode error: $@" if $@;
     die "Result is not a hash" unless ref $result eq 'HASH';
-	#print STDERR Dumper $result;
-    return ($result->{group} // '', $result->{reason} // '');
+
+    return (slugify($result->{group} // ""), normalize($result->{reason} // ""));
 }
 
 sub system_prompt {
@@ -197,7 +197,7 @@ sub create_examples {
             },
             {
                 role => 'assistant',
-                content => encode_json({
+                content => $json->encode({
                     reason => $example->{reason} // '',
                     group  => $example->{group} // 'unclassified',
                 }),
@@ -246,7 +246,8 @@ sub read_text {
 
 sub read_json {
     my ($path) = @_;
-    return decode_json(read_text($path));
+    my $json = read_text($path);
+    return JSON::PP->new->decode($json);  # $json already decoded (:encoding(UTF-8))
 }
 
 sub slurp_raw {
@@ -255,7 +256,6 @@ sub slurp_raw {
     local $/; my $b = <$fh>; close $fh;
     return $b;
 }
-
 
 sub rel_to_root {
     my ($p) = @_;
