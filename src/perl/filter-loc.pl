@@ -4,9 +4,12 @@ use strict;
 use warnings;
 use utf8;
 
-use JSON::PP qw(encode_json decode_json);
 use Data::Dumper;
 use Text::CSV_XS;
+
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer;
 
 binmode STDIN,  ':encoding(UTF-8)';
 binmode STDOUT, ':encoding(UTF-8)';
@@ -46,7 +49,7 @@ sub process_line {
     $csv->parse($clean) or die "Invalid CSV: $clean\n";
 
     my @list = $csv->fields;
-    my $str = norm ($list[$col] // '');
+    my $str = slugify ($list[$col] // '');
 
 	#print STDERR Dumper "loc: $str";
 
@@ -57,12 +60,4 @@ sub process_line {
     return undef;
 }
 
-sub norm {
-	my ($str) = @_;
-    $str = lc $str;
-    $str =~ s/[^a-z\s]/ /g;
-    $str =~ s/^\s+|\s+$//g;
-    $str =~ s/\s+/-/g;
-	return $str;
-}
 

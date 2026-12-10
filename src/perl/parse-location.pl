@@ -1,13 +1,15 @@
-#!/usr/bin/env perl
+#!/bin/perl -w
 use strict;
 use warnings;
 use utf8;
-use FindBin;
-use lib "$FindBin::Bin/lib";
 
-use JSON::PP qw(encode_json decode_json);
+use JSON::PP;
 use Text::CSV_XS;
 use Text::Unidecode qw(unidecode);
+
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer qw(slugify stripSlugify);
 use LocationSlugParser;
 
 binmode STDIN,  ':encoding(UTF-8)';
@@ -36,11 +38,12 @@ while (@ARGV) {
 $col--; # perl list start from zero
 die "Usage: filter-loc.pl -f <geo location json file> -c <col>\n" unless defined $file && defined $col;
 
-my $hash = read_json($file);
-my $parser = LocationSlugParser->new(data => $hash);
-
 my $csv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
 my $outCsv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
+my $json = JSON::PP->new->utf8;
+
+my $hash = read_json($file);
+my $parser = LocationSlugParser->new(data => $hash);
 
 while (my $line = <STDIN>) {
     my $ok = eval {
@@ -64,7 +67,7 @@ while (my $line = <STDIN>) {
 sub parse_location {
 	my ($locString) = @_;
 	my $output;
-	my $result = $parser->parse(rm_norm($locString));
+	my $result = $parser->parse(stripSlugify($locString, $rmrgx));
 
 	if($$result{'status'} eq 'partial' || $$result{'status'} eq 'resolved' ){
 		my @locList = ();
@@ -86,9 +89,9 @@ sub parse_location {
 
 sub parse_arrangment {
 	my ($location, $isRemote, $wpType) = @_;
-	$location = norm($location);
-	$wpType = norm($wpType);
-	$isRemote = norm($isRemote);
+	$location = slugify($location);
+	$wpType = slugify($wpType);
+	$isRemote = slugify($isRemote);
 
 	my %list = ();
 	$list{'remote'} = 1 if($location =~ s/\b(?:$rergx)\b//gi);
@@ -106,27 +109,6 @@ sub parse_arrangment {
 	return join('|',keys %list);
 }
 
-sub rm_norm {
-	my ($line) = @_;
-	return '' if !defined $line || $line eq "";
-
-	$line = lc(unidecode($line));
-	$line =~ s/\b(?:$rmrgx)\b//gi;
-    $line =~ s/[^a-z]/ /g;
-    $line =~ s/^\s+|\s+$//g;
-    $line =~ s/\s+/-/g;
-	return $line;
-}
-
-sub norm {
-	my ($line) = @_;
-	return '' if !defined $line || $line eq "";
-	$line = lc(unidecode($line));
-    $line =~ s/[^a-z]/ /g;
-    $line =~ s/^\s+|\s+$//g;
-    $line =~ s/\s+/-/g;
-	return $line;
-}
 
 sub read_text {
     my ($p) = @_;
@@ -135,5 +117,15 @@ sub read_text {
     return $t;
 }
 
-sub read_json { decode_json(read_text($_[0])) }
+sub read_json { json_decode(read_text($_[0])) }
 
+# JSON::PP->utf8 wants UTF-8 *bytes*. HTTP responses and :encoding(UTF-8)
+# filehandles may hand us decoded character strings instead, so re-encode
+# those first; feeding wide chars straight to the decoder throws
+# "Wide character in subroutine entry".
+sub json_decode {
+    my ($text) = @_;
+    return undef unless defined $text;
+    utf8::encode($text) if utf8::is_utf8($text);
+    return $json->decode($text);
+}

@@ -3,17 +3,18 @@
 use strict;
 use warnings;
 use utf8;
-use FindBin;
-use lib "$FindBin::Bin/lib";
 
 use Time::HiRes qw(sleep);
-use JSON::PP qw(decode_json encode_json);
+use JSON::PP;
 use Text::CSV_XS;
 use LWP::UserAgent;
 use Data::Dumper;
 use Digest::SHA qw(sha1_hex);
 use Cwd qw(realpath);
 
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer qw(slugify stripSlugify normalize);
 use DepCache;
 
 binmode STDIN,  ':encoding(UTF-8)';
@@ -40,6 +41,10 @@ $titleCol--; $depCol--; $teamCol--;
 die "Usage: guess-dep.pl -url 'http://localhost:11434/api/chat' -m model -e examples.json -d departments.json -p prompt.md [-db CACHE] < jobs.csv\n"
     unless defined $model && defined $ollamaURL && defined $examplesPath && defined $departmentPath && defined $promptPath;
 
+my $csv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
+my $outCsv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
+my $json = JSON::PP->new->utf8;
+
 my $examples   = read_json($examplesPath);
 my $departments = read_json($departmentPath);
 my $prompt     = read_text($promptPath);
@@ -63,9 +68,6 @@ my $schema = create_schema($departments);
 my $messages = system_prompt($prompt, $departments);
 my $exmeg = create_examples($examples);
 push @$messages, @$exmeg;
-
-my $csv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
-my $outCsv = Text::CSV_XS->new({binary    => 1, auto_diag => 1,});
 
 my $count = 1;
 while (my $line = <STDIN>) {
@@ -126,7 +128,6 @@ sub llm_classify {
             role    => 'user',
             content => job_text($title, $department, $team),
         };
-	#print STDERR Dumper $finalMsg;
     my @requestMessages = (@$messages, $finalMsg);
     my $requestData = {
         model    => $model,
@@ -145,14 +146,14 @@ sub llm_classify {
     my $response = $ua->post(
         $ollamaURL,
         'Content-Type' => 'application/json',
-        Content        => encode_json($requestData),
+        Content        => $json->encode($requestData),
     );
 
     if (! $response->is_success) {
         die "Ollama request failed: " . $response->status_line . "\n";
     }
 
-    my $ollamaResult = eval { decode_json($response->decoded_content) };
+    my $ollamaResult = eval { json_decode($response->decoded_content) };
     die "Ollama JSON decode error: $@" if $@;
     die "Ollama result is not a hash" unless ref $ollamaResult eq 'HASH';
 
@@ -160,17 +161,17 @@ sub llm_classify {
         die "Ollama returned no message content: " . $response->status_line . "\n";
     }
 
-    my $result = eval { decode_json($ollamaResult->{message}{content}) };
+    my $result = eval { json_decode($ollamaResult->{message}{content}) };
     die "Result JSON decode error: $@" if $@;
     die "Result is not a hash" unless ref $result eq 'HASH';
-	#print STDERR Dumper $result;
-    return ($result->{group} // '', $result->{reason} // '');
+
+    return (slugify($result->{group} // ""), normalize($result->{reason} // ""));
 }
 
 sub system_prompt {
     my ($prompt, $departments) = @_;
     my @groups = keys %$departments;
-    my $groupsStr = join("\n", map { "- " . norm($_).": \"$_; ".$departments->{$_}."\"" } @groups);
+    my $groupsStr = join("\n", map { "- " . slugify($_).": \"$_; ".$departments->{$_}."\"" } @groups);
     my $systemPrompt = $prompt . "\n\nGroups:\n" . $groupsStr; 
     my $messages = [{
         role    => 'system',
@@ -196,7 +197,7 @@ sub create_examples {
             },
             {
                 role => 'assistant',
-                content => encode_json({
+                content => $json->encode({
                     reason => $example->{reason} // '',
                     group  => $example->{group} // 'unclassified',
                 }),
@@ -207,7 +208,7 @@ sub create_examples {
 
 sub create_schema {
     my ($departments) = @_;
-    my @groups = map {norm($_)} keys %$departments;
+    my @groups = map {slugify($_)} keys %$departments;
     my $schema = {
         type       => 'object',
         properties => {
@@ -223,7 +224,7 @@ sub create_slug {
     my ($hash) = @_;
     my $slugs = {};
     for my $key (keys %$hash) {
-        $$slugs{norm($key)} = 1;
+        $$slugs{slugify($key)} = 1;
     }
     return $slugs;
 }
@@ -245,7 +246,8 @@ sub read_text {
 
 sub read_json {
     my ($path) = @_;
-    return decode_json(read_text($path));
+    my $content = read_text($path);
+    return json_decode($content);
 }
 
 sub slurp_raw {
@@ -255,15 +257,6 @@ sub slurp_raw {
     return $b;
 }
 
-sub norm {
-	my ($str) = @_;
-    $str = lc $str;
-    $str =~ s/[^a-z\s]/ /g;
-    $str =~ s/^\s+|\s+$//g;
-    $str =~ s/\s+/-/g;
-	return $str;
-}
-
 sub rel_to_root {
     my ($p) = @_;
     my $root = realpath("$FindBin::Bin/../..") or die "cannot resolve repo root: $!";
@@ -271,4 +264,15 @@ sub rel_to_root {
     my $rel  = $abs;
     $rel =~ s{^\Q$root\E/+}{};                 # strip "<root>/"
     return $rel;
+}
+
+# JSON::PP->utf8 wants UTF-8 *bytes*. HTTP responses and :encoding(UTF-8)
+# filehandles may hand us decoded character strings instead, so re-encode
+# those first; feeding wide chars straight to the decoder throws
+# "Wide character in subroutine entry".
+sub json_decode {
+    my ($text) = @_;
+    return undef unless defined $text;
+    utf8::encode($text) if utf8::is_utf8($text);
+    return $json->decode($text);
 }

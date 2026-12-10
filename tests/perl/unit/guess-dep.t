@@ -1,9 +1,11 @@
 #!/usr/bin/perl
 use strict;
 use warnings;
+use utf8;
 use Test::More;
 use File::Temp qw(tempdir);
 use JSON::PP qw(encode_json decode_json);
+use Encode qw(encode);
 use Text::CSV_XS;
 use HTTP::Daemon;
 use HTTP::Response;
@@ -39,9 +41,9 @@ close $p;
 
 # 13-column input; distinct markers in cols 4/5/6.
 my $row = join(',',
-    'ats', 'Acme', '42', 'Senior Backend Engineer', '', 'Backend', 'ft', 'Berlin', 'false', 'onsite', '2026-11-01T00:00:00+00:00', 'http://x', '1',
+    'ats', 'Acme', '42', 'Senior Backend Engineer 🚀 München', '', 'Backend', 'ft', 'Berlin', 'false', 'onsite', '2026-11-01T00:00:00+00:00', 'http://x', '1',
 );
-open my $in, '>', $infile or die "infile: $!";
+open my $in, '>:encoding(UTF-8)', $infile or die "infile: $!";
 print $in "$row\n";
 close $in;
 
@@ -67,16 +69,19 @@ if ($pid == 0) {
     print $rf $req->content;
     close $rf;
 
-    my $reply = encode_json({
+    # Literal UTF-8 body (non-ASCII not \u-escaped) + charset header, which is
+    # what a real Ollama reply looks like: LWP then hands the script decoded
+    # character strings, so decoding them with a utf8-flagged decoder blows up.
+    my $reply = encode('UTF-8', JSON::PP->new->ascii(0)->encode({
         message => {
-            content => encode_json({
+            content => JSON::PP->new->ascii(0)->encode({
                 group  => 'engineering-technology',
-                reason => 'title mentions backend engineering',
+                reason => 'backend role with café vibe',
             }),
         },
-    });
+    }));
     $conn->send_response(HTTP::Response->new(
-        200, 'OK', ['Content-Type' => 'application/json'], $reply,
+        200, 'OK', ['Content-Type' => 'application/json; charset=utf-8'], $reply,
     ));
     $conn->close;
     exit 0;
@@ -117,14 +122,15 @@ SKIP: {
     skip 'no output row', 3 unless @lines;
 
     my $csv = Text::CSV_XS->new({ binary => 1 });
+    utf8::decode($lines[0]);
     $csv->parse($lines[0]) or die 'output parse failed: ' . $csv->error_diag;
     my @fields = $csv->fields;
 
     is(scalar @fields, 15, 'output has 15 columns (13 input + group + reason)');
     is($fields[13], 'engineering-technology',
         'group appended as col 14');
-    is($fields[14], 'title mentions backend engineering',
-        'reason appended as col 15');
+    is($fields[14], 'backend role with cafe vibe',
+        'reason appended as col 15, unicode normalized to ASCII');
 }
 
 ok(-f $reqfile, 'mock received a request');
@@ -132,15 +138,17 @@ ok(-f $reqfile, 'mock received a request');
 SKIP: {
     skip 'no captured request', 3 unless -f $reqfile;
 
-    open my $rf, '<', $reqfile or die $!;
+    open my $rf, '<:encoding(UTF-8)', $reqfile or die $!;
     local $/; my $raw = <$rf>;
     close $rf;
 
-    my $sent = eval { decode_json($raw) };
+    # Decode the captured raw JSON as UTF-8
+    # Decode the captured raw JSON as UTF-8 (decoded string)
+    my $sent = eval { JSON::PP->new->decode($raw) };
     is($@, '', 'request body is valid JSON') or skip 'request not JSON', 2;
 
     my $user = ($sent->{messages}[-1])->{content};
-    like($user, qr/^Title: Senior Backend Engineer$/m,
+    like($user, qr/^Title: Senior Backend Engineer 🚀 München$/m,
         'sent correct title');
     like($user, qr/^Department: $/m,
         'sent correct (empty) department');

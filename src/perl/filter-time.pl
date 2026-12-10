@@ -4,7 +4,6 @@ use strict;
 use warnings;
 use utf8;
 
-use JSON::PP qw(encode_json decode_json);
 use Data::Dumper;
 use Text::CSV_XS;
 

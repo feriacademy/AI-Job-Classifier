@@ -1,18 +1,19 @@
-#!/usr/bin/perl -w
+#!/bin/perl -w
 use strict;
 use warnings;
 use utf8;
-use FindBin;
-use lib "$FindBin::Bin/lib";
 
 use Time::HiRes qw(sleep);
 use IO::Handle;
-use JSON::PP qw(decode_json encode_json);
+use JSON::PP;
 use Text::CSV_XS;
 use LWP::UserAgent;
 use Digest::SHA qw(sha1_hex);
 use Cwd qw(realpath);
-use Data::Dumper;
+
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer qw(slugify stripSlugify normalize);
 use Cache;
 
 binmode STDIN,  ':encoding(UTF-8)';
@@ -44,6 +45,10 @@ die "Usage: guess-wp.pl -url URL -m MODEL -e EXAMPLES -w WORKPLACE -p PROMPT [-d
     unless defined $model && defined $ollamaURL && defined $examplesPath
         && defined $workplacePath && defined $promptPath;
 
+my $csv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
+my $outCsv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
+my $json = JSON::PP->new->utf8;
+
 my $examples  = read_json($examplesPath);
 my $workplace = read_json($workplacePath);
 my $prompt    = read_text($promptPath);
@@ -66,9 +71,6 @@ my $cache = Cache->new(
 my $schema   = create_schema($workplace);
 my $messages = system_prompt($prompt, $workplace);
 push @$messages, @{ create_examples($examples) };
-
-my $csv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
-my $outCsv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
 
 my $misses = 0;
 while (my $line = <STDIN>) {
@@ -157,27 +159,26 @@ sub llm_classify {
     my $response = $ua->post(
         $ollamaURL,
         'Content-Type' => 'application/json',
-        Content        => encode_json($requestData),
+        Content        => $json->encode($requestData),
     );
     die "Ollama request failed: " . $response->status_line . "\n"
         unless $response->is_success;
 
-    my $ollamaResult = eval { decode_json($response->decoded_content) };
+    my $ollamaResult = eval { json_decode($response->decoded_content) };
     die "Ollama JSON decode error: $@" if $@;
     die "Ollama result is not a hash" unless ref $ollamaResult eq 'HASH';
-    die "Ollama returned no message content\n"
-        unless exists $ollamaResult->{message}{content};
+    die "Ollama returned no message content\n" unless exists $ollamaResult->{message}{content};
 
-    my $result = eval { decode_json($ollamaResult->{message}{content}) };
+    my $result = eval { json_decode($ollamaResult->{message}{content}) };
     die "Result JSON decode error: $@" if $@;
     die "Result is not a hash" unless ref $result eq 'HASH';
 
     return (
-        $result->{arrangement} // 'unknown',
-        $result->{scope}       // 'unknown',
-        $result->{countries}   // [],
-        $result->{regions}     // [],
-        $result->{reason}      // '',
+        $result->{arrangement} // "unknown",
+        $result->{scope}       // "unknown",
+        $result->{countries} // [],
+        $result->{regions}   // [],
+        normalize($result->{reason} // ""),
     );
 }
 
@@ -207,7 +208,7 @@ sub create_examples {
                 $ex->{title} // '', $ex->{location} // '',
                 $ex->{isRemote} // '', $ex->{workplaceType} // '',
             ) },
-            { role => 'assistant', content => encode_json({
+            { role => 'assistant', content => $json->encode({
                 reason      => $ex->{reason}      // '',
                 arrangement => $ex->{arrangement} // 'unknown',
                 scope       => $ex->{scope}       // 'unknown',
@@ -248,7 +249,11 @@ sub read_text {
     return $t;
 }
 
-sub read_json { decode_json(read_text($_[0])) }
+sub read_json {
+    my ($p) = @_;
+    my $content = read_text($p);
+    return json_decode($content);
+}
 
 sub slurp_raw {
     my ($p) = @_;
@@ -263,4 +268,15 @@ sub rel_to_root {
     my $abs  = realpath($p)                    or return $p;
     return $abs unless index($abs, "$root/") == 0;
     return substr($abs, length($root) + 1);
+}
+
+# JSON::PP->utf8 wants UTF-8 *bytes*. HTTP responses and :encoding(UTF-8)
+# filehandles may hand us decoded character strings instead, so re-encode
+# those first; feeding wide chars straight to the decoder throws
+# "Wide character in subroutine entry".
+sub json_decode {
+    my ($text) = @_;
+    return undef unless defined $text;
+    utf8::encode($text) if utf8::is_utf8($text);
+    return $json->decode($text);
 }

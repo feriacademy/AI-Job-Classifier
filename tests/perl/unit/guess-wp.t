@@ -1,11 +1,13 @@
 #!/usr/bin/perl
 use strict;
 use warnings;
+use utf8;
 use Test::More;
 use File::Temp qw(tempdir);
 use FindBin;
 use Cwd qw(abs_path realpath);
 use JSON::PP qw(encode_json decode_json);
+use Encode qw(encode);
 use POSIX qw(WNOHANG);
 use Time::HiRes qw(time);
 use HTTP::Daemon;
@@ -46,7 +48,9 @@ _write($workplace, encode_json({
 }));
 
 # 4 columns: title, location, isRemote, workplaceType
-_write($infile, "Backend Eng,Berlin,true,Remote\n");
+open my $infh, '>:encoding(UTF-8)', $infile or die $!;
+print $infh "Backend Eng Zürich,Berlin,true,Remote\n";
+close $infh;
 
 # Mock Ollama — serves fixed replies, one per request.
 my $daemon = HTTP::Daemon->new(LocalAddr => '127.0.0.1', LocalPort => 0)
@@ -56,7 +60,7 @@ my $url = $daemon->url . 'api/chat';
 my @responses = (
     # Run 1: valid DE classification
     { arrangement => 'remote', scope => 'countries',
-      countries => ['DE'], regions => [], reason => 'Germany listed' },
+      countries => ['DE'], regions => [], reason => 'Zürich in Switzerland 🇨🇭' },
     # Run 3 (invalid-ISO sanitization): XX is unknown to workplace.json
     { arrangement => 'remote', scope => 'countries',
       countries => ['XX','DE'], regions => [], reason => 'DE + junk' },
@@ -72,9 +76,13 @@ if ($pid == 0) {
         my $c = $daemon->accept or exit 1;
         $c->get_request or exit 1;
         my $resp = shift @responses;
-        my $body = encode_json({ message => { content => encode_json($resp) } });
+        # Literal UTF-8 (not \u-escaped) + charset header: what a real Ollama
+        # reply looks like once LWP hands the script decoded character strings.
+        my $body = encode('UTF-8', JSON::PP->new->ascii(0)->encode({
+            message => { content => JSON::PP->new->ascii(0)->encode($resp) },
+        }));
         $c->send_response(HTTP::Response->new(
-            200, 'OK', ['Content-Type' => 'application/json'], $body));
+            200, 'OK', ['Content-Type' => 'application/json; charset=utf-8'], $body));
         $c->close;
     }
     exit 0;
@@ -107,7 +115,6 @@ sub parse_row {
 # --- Run 1: cache miss, valid DE output -----------------------------
 my ($rc1, $out1) = run_script('mock:1');
 is($rc1, 0, 'run 1: exits 0');
-print Dumper $out1;
 my @lines1 = grep { /\S/ } split /\n/, $out1;
 is(scalar @lines1, 1, 'run 1: one output row');
 my @f1 = parse_row($lines1[0]);
@@ -116,7 +123,8 @@ is($f1[4],  'remote',     'run 1: arrangement');
 is($f1[5],  'countries',  'run 1: scope');
 is($f1[6],  'DE',         'run 1: countries');
 is($f1[7],  '',           'run 1: regions empty');
-is($f1[8],  'Germany listed', 'run 1: reason');
+is($f1[8],  'zurich in switzerland',
+    'run 1: reason, unicode normalized to ASCII');
 
 # --- Run 2: cache hit, model not called -----------------------------
 my ($rc2, $out2) = run_script('mock:1');

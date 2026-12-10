@@ -9,9 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 
-from csv_line import parse_line, write_line, norm  # noqa: E402
-from cache import DepCache  # noqa: E402
-from ollama import chat  # noqa: E402
+from csv_line import parse_line, write_line
+from text_norm import norm
+from cache import DepCache
+from ollama import chat
 
 USAGE = ("Usage: guess-dep.py -url 'http://localhost:11434/api/chat' "
          '-m model -e examples.json -d departments.json -p prompt.md '

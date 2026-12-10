@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 
 from csv_line import parse_line, write_line  # noqa: E402
+from text_norm import norm  # noqa: E402
 from cache import Cache  # noqa: E402
 from ollama import chat  # noqa: E402
 
