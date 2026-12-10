@@ -25,7 +25,7 @@ my $json = JSON::PP->new->utf8;
 open my $fh, '<:encoding(UTF-8)', $depfile
     or do { print STDERR "error: cannot open $depfile: $!\n"; exit 2 };
 local $/;
-my $data = eval { $json->decode(<$fh>) };
+my $data = eval { json_decode(scalar <$fh>) };
 close $fh;
 
 if ($@ || ref($data) ne 'HASH') {
@@ -43,3 +43,13 @@ print STDERR "available groups:\n";
 print STDERR "  - $_\n" for sort keys %$data;
 exit 1;
 
+# JSON::PP->utf8 wants UTF-8 *bytes*. HTTP responses and :encoding(UTF-8)
+# filehandles may hand us decoded character strings instead, so re-encode
+# those first; feeding wide chars straight to the decoder throws
+# "Wide character in subroutine entry".
+sub json_decode {
+    my ($text) = @_;
+    return undef unless defined $text;
+    utf8::encode($text) if utf8::is_utf8($text);
+    return $json->decode($text);
+}

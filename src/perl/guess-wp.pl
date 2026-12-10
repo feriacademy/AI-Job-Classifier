@@ -164,12 +164,12 @@ sub llm_classify {
     die "Ollama request failed: " . $response->status_line . "\n"
         unless $response->is_success;
 
-    my $ollamaResult = eval { $json->decode($response->decoded_content) };
+    my $ollamaResult = eval { json_decode($response->decoded_content) };
     die "Ollama JSON decode error: $@" if $@;
     die "Ollama result is not a hash" unless ref $ollamaResult eq 'HASH';
     die "Ollama returned no message content\n" unless exists $ollamaResult->{message}{content};
 
-    my $result = eval { $json->decode($ollamaResult->{message}{content}) };
+    my $result = eval { json_decode($ollamaResult->{message}{content}) };
     die "Result JSON decode error: $@" if $@;
     die "Result is not a hash" unless ref $result eq 'HASH';
 
@@ -178,7 +178,7 @@ sub llm_classify {
         $result->{scope}       // "unknown",
         $result->{countries} // [],
         $result->{regions}   // [],
-        $result->{reason}      // "",
+        normalize($result->{reason} // ""),
     );
 }
 
@@ -252,7 +252,7 @@ sub read_text {
 sub read_json {
     my ($p) = @_;
     my $content = read_text($p);
-    return $json->decode($content);
+    return json_decode($content);
 }
 
 sub slurp_raw {
@@ -268,4 +268,15 @@ sub rel_to_root {
     my $abs  = realpath($p)                    or return $p;
     return $abs unless index($abs, "$root/") == 0;
     return substr($abs, length($root) + 1);
+}
+
+# JSON::PP->utf8 wants UTF-8 *bytes*. HTTP responses and :encoding(UTF-8)
+# filehandles may hand us decoded character strings instead, so re-encode
+# those first; feeding wide chars straight to the decoder throws
+# "Wide character in subroutine entry".
+sub json_decode {
+    my ($text) = @_;
+    return undef unless defined $text;
+    utf8::encode($text) if utf8::is_utf8($text);
+    return $json->decode($text);
 }

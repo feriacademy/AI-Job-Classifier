@@ -34,7 +34,7 @@ my $fileContent;
 	close $fh;
 }
 
-my $data = $json->decode($fileContent);  # hash reference if the JSON root is an object
+my $data = json_decode($fileContent);  # hash reference if the JSON root is an object
 
 my %Group = ();
 # Keys AND values normalized at load; caller's $filter is normalized too (see line ~42).
@@ -86,4 +86,13 @@ sub process_line {
     return undef;
 }
 
-
+# JSON::PP->utf8 wants UTF-8 *bytes*. HTTP responses and :encoding(UTF-8)
+# filehandles may hand us decoded character strings instead, so re-encode
+# those first; feeding wide chars straight to the decoder throws
+# "Wide character in subroutine entry".
+sub json_decode {
+    my ($text) = @_;
+    return undef unless defined $text;
+    utf8::encode($text) if utf8::is_utf8($text);
+    return $json->decode($text);
+}

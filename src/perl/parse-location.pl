@@ -117,5 +117,15 @@ sub read_text {
     return $t;
 }
 
-sub read_json { $json->decode(read_text($_[0])) }
+sub read_json { json_decode(read_text($_[0])) }
 
+# JSON::PP->utf8 wants UTF-8 *bytes*. HTTP responses and :encoding(UTF-8)
+# filehandles may hand us decoded character strings instead, so re-encode
+# those first; feeding wide chars straight to the decoder throws
+# "Wide character in subroutine entry".
+sub json_decode {
+    my ($text) = @_;
+    return undef unless defined $text;
+    utf8::encode($text) if utf8::is_utf8($text);
+    return $json->decode($text);
+}
