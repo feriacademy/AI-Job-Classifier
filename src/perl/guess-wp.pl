@@ -2,8 +2,6 @@
 use strict;
 use warnings;
 use utf8;
-use FindBin;
-use lib "$FindBin::Bin/lib";
 
 use Time::HiRes qw(sleep);
 use IO::Handle;
@@ -13,6 +11,10 @@ use LWP::UserAgent;
 use Digest::SHA qw(sha1_hex);
 use Cwd qw(realpath);
 use Data::Dumper;
+
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer;
 use Cache;
 
 binmode STDIN,  ':encoding(UTF-8)';

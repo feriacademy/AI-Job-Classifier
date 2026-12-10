@@ -2,12 +2,14 @@
 use strict;
 use warnings;
 use utf8;
-use FindBin;
-use lib "$FindBin::Bin/lib";
 
 use JSON::PP qw(encode_json decode_json);
 use Text::CSV_XS;
 use Text::Unidecode qw(unidecode);
+
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer qw(slugify stripSlugify);
 use LocationSlugParser;
 
 binmode STDIN,  ':encoding(UTF-8)';
@@ -64,7 +66,7 @@ while (my $line = <STDIN>) {
 sub parse_location {
 	my ($locString) = @_;
 	my $output;
-	my $result = $parser->parse(rm_norm($locString));
+	my $result = $parser->parse(stripSlugify($locString, $rmrgx));
 
 	if($$result{'status'} eq 'partial' || $$result{'status'} eq 'resolved' ){
 		my @locList = ();
@@ -86,9 +88,9 @@ sub parse_location {
 
 sub parse_arrangment {
 	my ($location, $isRemote, $wpType) = @_;
-	$location = norm($location);
-	$wpType = norm($wpType);
-	$isRemote = norm($isRemote);
+	$location = slugify($location);
+	$wpType = slugify($wpType);
+	$isRemote = slugify($isRemote);
 
 	my %list = ();
 	$list{'remote'} = 1 if($location =~ s/\b(?:$rergx)\b//gi);
@@ -106,27 +108,6 @@ sub parse_arrangment {
 	return join('|',keys %list);
 }
 
-sub rm_norm {
-	my ($line) = @_;
-	return '' if !defined $line || $line eq "";
-
-	$line = lc(unidecode($line));
-	$line =~ s/\b(?:$rmrgx)\b//gi;
-    $line =~ s/[^a-z]/ /g;
-    $line =~ s/^\s+|\s+$//g;
-    $line =~ s/\s+/-/g;
-	return $line;
-}
-
-sub norm {
-	my ($line) = @_;
-	return '' if !defined $line || $line eq "";
-	$line = lc(unidecode($line));
-    $line =~ s/[^a-z]/ /g;
-    $line =~ s/^\s+|\s+$//g;
-    $line =~ s/\s+/-/g;
-	return $line;
-}
 
 sub read_text {
     my ($p) = @_;

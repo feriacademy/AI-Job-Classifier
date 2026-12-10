@@ -3,8 +3,6 @@
 use strict;
 use warnings;
 use utf8;
-use FindBin;
-use lib "$FindBin::Bin/lib";
 
 use Time::HiRes qw(sleep);
 use JSON::PP qw(decode_json encode_json);
@@ -14,6 +12,9 @@ use Data::Dumper;
 use Digest::SHA qw(sha1_hex);
 use Cwd qw(realpath);
 
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer;
 use DepCache;
 
 binmode STDIN,  ':encoding(UTF-8)';
@@ -170,7 +171,7 @@ sub llm_classify {
 sub system_prompt {
     my ($prompt, $departments) = @_;
     my @groups = keys %$departments;
-    my $groupsStr = join("\n", map { "- " . norm($_).": \"$_; ".$departments->{$_}."\"" } @groups);
+    my $groupsStr = join("\n", map { "- " . slugify($_).": \"$_; ".$departments->{$_}."\"" } @groups);
     my $systemPrompt = $prompt . "\n\nGroups:\n" . $groupsStr; 
     my $messages = [{
         role    => 'system',
@@ -207,7 +208,7 @@ sub create_examples {
 
 sub create_schema {
     my ($departments) = @_;
-    my @groups = map {norm($_)} keys %$departments;
+    my @groups = map {slugify($_)} keys %$departments;
     my $schema = {
         type       => 'object',
         properties => {
@@ -223,7 +224,7 @@ sub create_slug {
     my ($hash) = @_;
     my $slugs = {};
     for my $key (keys %$hash) {
-        $$slugs{norm($key)} = 1;
+        $$slugs{slugify($key)} = 1;
     }
     return $slugs;
 }
@@ -255,14 +256,6 @@ sub slurp_raw {
     return $b;
 }
 
-sub norm {
-	my ($str) = @_;
-    $str = lc $str;
-    $str =~ s/[^a-z\s]/ /g;
-    $str =~ s/^\s+|\s+$//g;
-    $str =~ s/\s+/-/g;
-	return $str;
-}
 
 sub rel_to_root {
     my ($p) = @_;

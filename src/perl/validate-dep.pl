@@ -4,6 +4,10 @@ use warnings;
 use utf8;
 use JSON::PP qw(decode_json);
 
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer;
+
 binmode STDIN,  ':encoding(UTF-8)';
 binmode STDOUT, ':encoding(UTF-8)';
 
@@ -26,9 +30,9 @@ if ($@ || ref($data) ne 'HASH') {
     exit 2;
 }
 
-my $want = norm($department);
+my $want = normalize($department);
 for my $k (keys %$data) {
-    exit 0 if norm($k) eq $want;
+    exit 0 if normalize($k) eq $want;
 }
 
 print STDERR "error: --dep '$department' (slug '$want') not found in $depfile\n";
@@ -36,11 +40,3 @@ print STDERR "available groups:\n";
 print STDERR "  - $_\n" for sort keys %$data;
 exit 1;
 
-sub norm {
-    my $s = shift // '';
-    $s = lc $s;
-    $s =~ s/[^a-z\s]/ /g;
-    $s =~ s/^\s+|\s+$//g;
-    $s =~ s/\s+/-/g;
-    return $s;
-}

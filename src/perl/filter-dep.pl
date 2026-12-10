@@ -8,6 +8,10 @@ use JSON::PP qw(encode_json decode_json);
 use Data::Dumper;
 use Text::CSV_XS;
 
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TextNormalizer;
+
 binmode STDIN,  ':encoding(UTF-8)';
 binmode STDOUT, ':encoding(UTF-8)';
 
@@ -34,9 +38,9 @@ my $data = decode_json($json);  # hash reference if the JSON root is an object
 my %Group = ();
 # Keys AND values normalized at load; caller's $filter is normalized too (see line ~42).
 for my $key (keys %$data) {
-    my $gslug = norm($key);
+    my $gslug = slugify($key);
 	for my $mem (@{$$data{$key}}) {
-		$Group{norm($mem)} = $gslug;
+		$Group{slugify($mem)} = $gslug;
 	}
 	$Group{$gslug} = $gslug;
 }
@@ -45,7 +49,7 @@ for my $key (keys %$data) {
 
 my $csv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
 
-$filter = norm ($filter // "");
+$filter = slugify ($filter // "");
 undef $filter if ($filter eq ""); 
 
 while (my $line = <STDIN>) {
@@ -70,7 +74,7 @@ sub process_line {
 
     $csv->parse($clean) or die "Invalid CSV line: $clean";
     my @list = $csv->fields;
-    my $str = norm($list[$col] // '' );
+    my $str = slugify($list[$col] // '' );
 	#print STDERR Dumper "dep: $str";
     if (defined $filter && exists $Group->{$str} && $Group->{$str} eq $filter) {
         return "$clean\n";
@@ -81,12 +85,4 @@ sub process_line {
     return undef;
 }
 
-sub norm {
-	my ($str) = @_;
-    $str = lc $str;                       # normalize FIRST
-    $str =~ s/[^a-z\s]/ /g;
-    $str =~ s/^\s+|\s+$//g;
-    $str =~ s/\s+/-/g;
-	return $str;
-}
 
