@@ -1,4 +1,4 @@
-#!/usr/bin/perl -w
+#!/bin/perl -w
 use strict;
 use warnings;
 use utf8;
@@ -45,6 +45,10 @@ die "Usage: guess-wp.pl -url URL -m MODEL -e EXAMPLES -w WORKPLACE -p PROMPT [-d
     unless defined $model && defined $ollamaURL && defined $examplesPath
         && defined $workplacePath && defined $promptPath;
 
+my $csv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
+my $outCsv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
+my $json = JSON::PP->new->utf8;
+
 my $examples  = read_json($examplesPath);
 my $workplace = read_json($workplacePath);
 my $prompt    = read_text($promptPath);
@@ -67,10 +71,6 @@ my $cache = Cache->new(
 my $schema   = create_schema($workplace);
 my $messages = system_prompt($prompt, $workplace);
 push @$messages, @{ create_examples($examples) };
-
-my $csv    = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
-my $outCsv = Text::CSV_XS->new({ binary => 1, auto_diag => 1 });
-my $json = JSON::PP->new->utf8;
 
 my $misses = 0;
 while (my $line = <STDIN>) {

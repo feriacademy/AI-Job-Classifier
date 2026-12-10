@@ -1,4 +1,4 @@
-#!/usr/bin/perl -w
+#!/bin/perl -w
 
 use strict;
 use warnings;
@@ -247,7 +247,7 @@ sub read_text {
 sub read_json {
     my ($path) = @_;
     my $content = read_text($path);
-    return $json>decode($content);
+    return $json->decode($content);
 }
 
 sub slurp_raw {

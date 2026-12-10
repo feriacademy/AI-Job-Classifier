@@ -107,7 +107,6 @@ sub parse_row {
 # --- Run 1: cache miss, valid DE output -----------------------------
 my ($rc1, $out1) = run_script('mock:1');
 is($rc1, 0, 'run 1: exits 0');
-print Dumper $out1;
 my @lines1 = grep { /\S/ } split /\n/, $out1;
 is(scalar @lines1, 1, 'run 1: one output row');
 my @f1 = parse_row($lines1[0]);

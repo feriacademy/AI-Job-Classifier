@@ -1,4 +1,4 @@
-#!/usr/bin/env perl
+#!/bin/perl -w
 use strict;
 use warnings;
 use utf8;
